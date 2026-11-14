@@ -1,6 +1,285 @@
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
+/***/ "../webextension-contextmenu/dist/webextension-contextmenu.js":
+/*!********************************************************************!*\
+  !*** ../webextension-contextmenu/dist/webextension-contextmenu.js ***!
+  \********************************************************************/
+/***/ (function(module) {
+
+(function webpackUniversalModuleDefinition(root, factory) {
+	if(true)
+		module.exports = factory();
+	else // removed by dead control flow
+{}
+})(this, () => {
+return /******/ (() => { // webpackBootstrap
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./node_modules/webextension-polyfill/dist/browser-polyfill.min.js"
+/*!*************************************************************************!*\
+  !*** ./node_modules/webextension-polyfill/dist/browser-polyfill.min.js ***!
+  \*************************************************************************/
+(module, exports) {
+
+var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;(function(a,b){if(true)!(__WEBPACK_AMD_DEFINE_ARRAY__ = [module], __WEBPACK_AMD_DEFINE_FACTORY__ = (b),
+		__WEBPACK_AMD_DEFINE_RESULT__ = (typeof __WEBPACK_AMD_DEFINE_FACTORY__ === 'function' ?
+		(__WEBPACK_AMD_DEFINE_FACTORY__.apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__)) : __WEBPACK_AMD_DEFINE_FACTORY__),
+		__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__));else // removed by dead control flow
+// removed by dead control flow
+{ var c; }})("undefined"==typeof globalThis?"undefined"==typeof self?this:self:globalThis,function(a){"use strict";if(!(globalThis.chrome&&globalThis.chrome.runtime&&globalThis.chrome.runtime.id))throw new Error("This script should only be loaded in a browser extension.");if(!(globalThis.browser&&globalThis.browser.runtime&&globalThis.browser.runtime.id)){a.exports=(a=>{const b={alarms:{clear:{minArgs:0,maxArgs:1},clearAll:{minArgs:0,maxArgs:0},get:{minArgs:0,maxArgs:1},getAll:{minArgs:0,maxArgs:0}},bookmarks:{create:{minArgs:1,maxArgs:1},get:{minArgs:1,maxArgs:1},getChildren:{minArgs:1,maxArgs:1},getRecent:{minArgs:1,maxArgs:1},getSubTree:{minArgs:1,maxArgs:1},getTree:{minArgs:0,maxArgs:0},move:{minArgs:2,maxArgs:2},remove:{minArgs:1,maxArgs:1},removeTree:{minArgs:1,maxArgs:1},search:{minArgs:1,maxArgs:1},update:{minArgs:2,maxArgs:2}},browserAction:{disable:{minArgs:0,maxArgs:1,fallbackToNoCallback:!0},enable:{minArgs:0,maxArgs:1,fallbackToNoCallback:!0},getBadgeBackgroundColor:{minArgs:1,maxArgs:1},getBadgeText:{minArgs:1,maxArgs:1},getPopup:{minArgs:1,maxArgs:1},getTitle:{minArgs:1,maxArgs:1},openPopup:{minArgs:0,maxArgs:0},setBadgeBackgroundColor:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setBadgeText:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setIcon:{minArgs:1,maxArgs:1},setPopup:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setTitle:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0}},browsingData:{remove:{minArgs:2,maxArgs:2},removeCache:{minArgs:1,maxArgs:1},removeCookies:{minArgs:1,maxArgs:1},removeDownloads:{minArgs:1,maxArgs:1},removeFormData:{minArgs:1,maxArgs:1},removeHistory:{minArgs:1,maxArgs:1},removeLocalStorage:{minArgs:1,maxArgs:1},removePasswords:{minArgs:1,maxArgs:1},removePluginData:{minArgs:1,maxArgs:1},settings:{minArgs:0,maxArgs:0}},commands:{getAll:{minArgs:0,maxArgs:0}},contextMenus:{remove:{minArgs:1,maxArgs:1},removeAll:{minArgs:0,maxArgs:0},update:{minArgs:2,maxArgs:2}},cookies:{get:{minArgs:1,maxArgs:1},getAll:{minArgs:1,maxArgs:1},getAllCookieStores:{minArgs:0,maxArgs:0},remove:{minArgs:1,maxArgs:1},set:{minArgs:1,maxArgs:1}},devtools:{inspectedWindow:{eval:{minArgs:1,maxArgs:2,singleCallbackArg:!1}},panels:{create:{minArgs:3,maxArgs:3,singleCallbackArg:!0},elements:{createSidebarPane:{minArgs:1,maxArgs:1}}}},downloads:{cancel:{minArgs:1,maxArgs:1},download:{minArgs:1,maxArgs:1},erase:{minArgs:1,maxArgs:1},getFileIcon:{minArgs:1,maxArgs:2},open:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},pause:{minArgs:1,maxArgs:1},removeFile:{minArgs:1,maxArgs:1},resume:{minArgs:1,maxArgs:1},search:{minArgs:1,maxArgs:1},show:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0}},extension:{isAllowedFileSchemeAccess:{minArgs:0,maxArgs:0},isAllowedIncognitoAccess:{minArgs:0,maxArgs:0}},history:{addUrl:{minArgs:1,maxArgs:1},deleteAll:{minArgs:0,maxArgs:0},deleteRange:{minArgs:1,maxArgs:1},deleteUrl:{minArgs:1,maxArgs:1},getVisits:{minArgs:1,maxArgs:1},search:{minArgs:1,maxArgs:1}},i18n:{detectLanguage:{minArgs:1,maxArgs:1},getAcceptLanguages:{minArgs:0,maxArgs:0}},identity:{launchWebAuthFlow:{minArgs:1,maxArgs:1}},idle:{queryState:{minArgs:1,maxArgs:1}},management:{get:{minArgs:1,maxArgs:1},getAll:{minArgs:0,maxArgs:0},getSelf:{minArgs:0,maxArgs:0},setEnabled:{minArgs:2,maxArgs:2},uninstallSelf:{minArgs:0,maxArgs:1}},notifications:{clear:{minArgs:1,maxArgs:1},create:{minArgs:1,maxArgs:2},getAll:{minArgs:0,maxArgs:0},getPermissionLevel:{minArgs:0,maxArgs:0},update:{minArgs:2,maxArgs:2}},pageAction:{getPopup:{minArgs:1,maxArgs:1},getTitle:{minArgs:1,maxArgs:1},hide:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setIcon:{minArgs:1,maxArgs:1},setPopup:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setTitle:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},show:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0}},permissions:{contains:{minArgs:1,maxArgs:1},getAll:{minArgs:0,maxArgs:0},remove:{minArgs:1,maxArgs:1},request:{minArgs:1,maxArgs:1}},runtime:{getBackgroundPage:{minArgs:0,maxArgs:0},getPlatformInfo:{minArgs:0,maxArgs:0},openOptionsPage:{minArgs:0,maxArgs:0},requestUpdateCheck:{minArgs:0,maxArgs:0},sendMessage:{minArgs:1,maxArgs:3},sendNativeMessage:{minArgs:2,maxArgs:2},setUninstallURL:{minArgs:1,maxArgs:1}},sessions:{getDevices:{minArgs:0,maxArgs:1},getRecentlyClosed:{minArgs:0,maxArgs:1},restore:{minArgs:0,maxArgs:1}},storage:{local:{clear:{minArgs:0,maxArgs:0},get:{minArgs:0,maxArgs:1},getBytesInUse:{minArgs:0,maxArgs:1},remove:{minArgs:1,maxArgs:1},set:{minArgs:1,maxArgs:1}},managed:{get:{minArgs:0,maxArgs:1},getBytesInUse:{minArgs:0,maxArgs:1}},sync:{clear:{minArgs:0,maxArgs:0},get:{minArgs:0,maxArgs:1},getBytesInUse:{minArgs:0,maxArgs:1},remove:{minArgs:1,maxArgs:1},set:{minArgs:1,maxArgs:1}}},tabs:{captureVisibleTab:{minArgs:0,maxArgs:2},create:{minArgs:1,maxArgs:1},detectLanguage:{minArgs:0,maxArgs:1},discard:{minArgs:0,maxArgs:1},duplicate:{minArgs:1,maxArgs:1},executeScript:{minArgs:1,maxArgs:2},get:{minArgs:1,maxArgs:1},getCurrent:{minArgs:0,maxArgs:0},getZoom:{minArgs:0,maxArgs:1},getZoomSettings:{minArgs:0,maxArgs:1},goBack:{minArgs:0,maxArgs:1},goForward:{minArgs:0,maxArgs:1},highlight:{minArgs:1,maxArgs:1},insertCSS:{minArgs:1,maxArgs:2},move:{minArgs:2,maxArgs:2},query:{minArgs:1,maxArgs:1},reload:{minArgs:0,maxArgs:2},remove:{minArgs:1,maxArgs:1},removeCSS:{minArgs:1,maxArgs:2},sendMessage:{minArgs:2,maxArgs:3},setZoom:{minArgs:1,maxArgs:2},setZoomSettings:{minArgs:1,maxArgs:2},update:{minArgs:1,maxArgs:2}},topSites:{get:{minArgs:0,maxArgs:0}},webNavigation:{getAllFrames:{minArgs:1,maxArgs:1},getFrame:{minArgs:1,maxArgs:1}},webRequest:{handlerBehaviorChanged:{minArgs:0,maxArgs:0}},windows:{create:{minArgs:0,maxArgs:1},get:{minArgs:1,maxArgs:2},getAll:{minArgs:0,maxArgs:1},getCurrent:{minArgs:0,maxArgs:1},getLastFocused:{minArgs:0,maxArgs:1},remove:{minArgs:1,maxArgs:1},update:{minArgs:2,maxArgs:2}}};if(0===Object.keys(b).length)throw new Error("api-metadata.json has not been included in browser-polyfill");class c extends WeakMap{constructor(a,b=void 0){super(b),this.createItem=a}get(a){return this.has(a)||this.set(a,this.createItem(a)),super.get(a)}}const d=a=>a&&"object"==typeof a&&"function"==typeof a.then,e=(b,c)=>(...d)=>{a.runtime.lastError?b.reject(new Error(a.runtime.lastError.message)):c.singleCallbackArg||1>=d.length&&!1!==c.singleCallbackArg?b.resolve(d[0]):b.resolve(d)},f=a=>1==a?"argument":"arguments",g=(a,b)=>function(c,...d){if(d.length<b.minArgs)throw new Error(`Expected at least ${b.minArgs} ${f(b.minArgs)} for ${a}(), got ${d.length}`);if(d.length>b.maxArgs)throw new Error(`Expected at most ${b.maxArgs} ${f(b.maxArgs)} for ${a}(), got ${d.length}`);return new Promise((f,g)=>{if(b.fallbackToNoCallback)try{c[a](...d,e({resolve:f,reject:g},b))}catch(e){console.warn(`${a} API method doesn't seem to support the callback parameter, `+"falling back to call it without a callback: ",e),c[a](...d),b.fallbackToNoCallback=!1,b.noCallback=!0,f()}else b.noCallback?(c[a](...d),f()):c[a](...d,e({resolve:f,reject:g},b))})},h=(a,b,c)=>new Proxy(b,{apply(b,d,e){return c.call(d,a,...e)}});let i=Function.call.bind(Object.prototype.hasOwnProperty);const j=(a,b={},c={})=>{let d=Object.create(null),e=Object.create(a);return new Proxy(e,{has(b,c){return c in a||c in d},get(e,f){if(f in d)return d[f];if(!(f in a))return;let k=a[f];if("function"==typeof k){if("function"==typeof b[f])k=h(a,a[f],b[f]);else if(i(c,f)){let b=g(f,c[f]);k=h(a,a[f],b)}else k=k.bind(a);}else if("object"==typeof k&&null!==k&&(i(b,f)||i(c,f)))k=j(k,b[f],c[f]);else if(i(c,"*"))k=j(k,b[f],c["*"]);else return Object.defineProperty(d,f,{configurable:!0,enumerable:!0,get(){return a[f]},set(b){a[f]=b}}),k;return d[f]=k,k},set(b,c,e){return c in d?d[c]=e:a[c]=e,!0},defineProperty(a,b,c){return Reflect.defineProperty(d,b,c)},deleteProperty(a,b){return Reflect.deleteProperty(d,b)}})},k=a=>({addListener(b,c,...d){b.addListener(a.get(c),...d)},hasListener(b,c){return b.hasListener(a.get(c))},removeListener(b,c){b.removeListener(a.get(c))}}),l=new c(a=>"function"==typeof a?function(b){const c=j(b,{},{getContent:{minArgs:0,maxArgs:0}});a(c)}:a),m=new c(a=>"function"==typeof a?function(b,c,e){let f,g,h=!1,i=new Promise(a=>{f=function(b){h=!0,a(b)}});try{g=a(b,c,f)}catch(a){g=Promise.reject(a)}const j=!0!==g&&d(g);if(!0!==g&&!j&&!h)return!1;const k=a=>{a.then(a=>{e(a)},a=>{let b;b=a&&(a instanceof Error||"string"==typeof a.message)?a.message:"An unexpected error occurred",e({__mozWebExtensionPolyfillReject__:!0,message:b})}).catch(a=>{console.error("Failed to send onMessage rejected reply",a)})};return j?k(g):k(i),!0}:a),n=({reject:b,resolve:c},d)=>{a.runtime.lastError?a.runtime.lastError.message==="The message port closed before a response was received."?c():b(new Error(a.runtime.lastError.message)):d&&d.__mozWebExtensionPolyfillReject__?b(new Error(d.message)):c(d)},o=(a,b,c,...d)=>{if(d.length<b.minArgs)throw new Error(`Expected at least ${b.minArgs} ${f(b.minArgs)} for ${a}(), got ${d.length}`);if(d.length>b.maxArgs)throw new Error(`Expected at most ${b.maxArgs} ${f(b.maxArgs)} for ${a}(), got ${d.length}`);return new Promise((a,b)=>{const e=n.bind(null,{resolve:a,reject:b});d.push(e),c.sendMessage(...d)})},p={devtools:{network:{onRequestFinished:k(l)}},runtime:{onMessage:k(m),onMessageExternal:k(m),sendMessage:o.bind(null,"sendMessage",{minArgs:1,maxArgs:3})},tabs:{sendMessage:o.bind(null,"sendMessage",{minArgs:2,maxArgs:3})}},q={clear:{minArgs:1,maxArgs:1},get:{minArgs:1,maxArgs:1},set:{minArgs:1,maxArgs:1}};return b.privacy={network:{"*":q},services:{"*":q},websites:{"*":q}},j(a,p,b)})(chrome)}else a.exports=globalThis.browser});
+//# sourceMappingURL=browser-polyfill.min.js.map
+
+// webextension-polyfill v.0.12.0 (https://github.com/mozilla/webextension-polyfill)
+
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	const __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __nested_webpack_require_11503__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			const e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId].call(module.exports, module, module.exports, __nested_webpack_require_11503__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter/value functions for harmony exports
+/******/ 		__nested_webpack_require_11503__.d = (exports, definition) => {
+/******/ 			if(Array.isArray(definition)) {
+/******/ 				var i = 0;
+/******/ 				while(i < definition.length) {
+/******/ 					var key = definition[i++];
+/******/ 					var binding = definition[i++];
+/******/ 					if(!__nested_webpack_require_11503__.o(exports, key)) {
+/******/ 						if(binding === 0) {
+/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
+/******/ 						} else {
+/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
+/******/ 						}
+/******/ 					} else if(binding === 0) { i++; }
+/******/ 				}
+/******/ 			} else {
+/******/ 				for(var key in definition) {
+/******/ 					if(__nested_webpack_require_11503__.o(definition, key) && !__nested_webpack_require_11503__.o(exports, key)) {
+/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 					}
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__nested_webpack_require_11503__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__nested_webpack_require_11503__.r = (exports) => {
+/******/ 			if(Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+let __nested_webpack_exports__ = {};
+// This entry needs to be wrapped in an IIFE because it needs to be in strict mode.
+(() => {
+"use strict";
+/*!**********************!*\
+  !*** ./src/index.js ***!
+  \**********************/
+__nested_webpack_require_11503__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_11503__.d(__nested_webpack_exports__, {
+/* harmony export */   "default": () => (/* export default binding */ __WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+const browser = __nested_webpack_require_11503__(/*! webextension-polyfill/dist/browser-polyfill.min */ "./node_modules/webextension-polyfill/dist/browser-polyfill.min.js");
+
+const { assign, entries } = Object;
+
+const EMPTY_FN = () => {};
+
+const PROPS_EXTRACTORS = {
+  callback: {
+    check: (props) => isFunction(props),
+    value: (props) => props,
+    def: EMPTY_FN,
+  },
+  other: {
+    check: (props, index) => isOtherProps(props, index),
+    value: (props, index) => props[0] || props,
+    def: {},
+  },
+  submenu: {
+    check: (props, index) => isSubmenu(props, index),
+    value: (props) => props,
+    def: false,
+  },
+  radio: {
+    check: (props) => isRadio(props),
+    value: (props) => ({ type: "radio", checked: !!props[0] }),
+    def: {},
+  },
+  checkbox: {
+    check: (props) => isBoolean(props),
+    value: (props) => ({ type: "checkbox", checked: props }),
+    def: {},
+  },
+};
+
+let LISTENER = EMPTY_FN;
+
+/* harmony default export */ async function __WEBPACK_DEFAULT_EXPORT__(menu) {
+  await browser.contextMenus.removeAll();
+  browser.contextMenus.onClicked.removeListener(LISTENER);
+
+  const { ids, callbacks } = createMenu(menu);
+
+  LISTENER = (info, tab) => callbacks[info.menuItemId](info, tab);
+  browser.contextMenus.onClicked.addListener(LISTENER);
+
+  return ids;
+}
+
+function createMenu(menu, parentId) {
+  const callbacks = {};
+  const ids = {};
+
+  let idCount = 0;
+  for (let [title, options] of entries(menu)) {
+    const id = `${parentId || "id"}-${idCount++}`;
+    ids[title] = { id };
+    const properties = assign(
+      { id, contexts: ["all"] },
+      parentId ? { parentId } : {},
+    );
+    if (options === null) {
+      browser.contextMenus.create({ ...properties, type: "separator" });
+      continue;
+    }
+
+    const { submenu, callback, radio, checkbox, other } =
+      extractOptionProps(options);
+    callbacks[id] = callback;
+    [radio, checkbox, other].forEach((props) => assign(properties, props));
+
+    browser.contextMenus.create({ title, ...properties });
+
+    if (submenu) {
+      const sumMenu = createMenu(submenu, id);
+      assign(callbacks, sumMenu.callbacks);
+      assign(ids[title], sumMenu.ids);
+    }
+  }
+
+  return { ids, callbacks };
+}
+
+function extractOptionProps(props) {
+  const properties = {};
+
+  entries(PROPS_EXTRACTORS).forEach(
+    ([type, { check, value, def }]) =>
+      (properties[type] = check(props) ? value(props) : def),
+  );
+
+  if (!isRadio(props) && !isOtherProps(props) && isArray(props)) {
+    entries(PROPS_EXTRACTORS).forEach(([type, { check, value }]) => {
+      for (let index in props) {
+        const prop = props[index];
+        if (check(prop, +index)) {
+          properties[type] = value(prop);
+          return;
+        }
+      }
+    });
+  }
+
+  return properties;
+}
+
+function isOtherProps(value, index) {
+  return (
+    (isArray(value) && value.length === 1 && isObject(value[0])) ||
+    (isObject(value) && index > 0)
+  );
+}
+
+function isSubmenu(value, index) {
+  return !index && isObject(value);
+}
+
+function isRadio(value) {
+  return (
+    isArray(value) &&
+    (value.length === 0 || (value.length === 1 && isBoolean(value[0])))
+  );
+}
+
+function isBoolean(val) {
+  return val === false || val === true;
+}
+
+function isObject(obj) {
+  return getObjectType(obj) === "[object Object]";
+}
+
+function isArray(obj) {
+  return getObjectType(obj) === "[object Array]";
+}
+
+function isFunction(obj) {
+  return typeof obj === "function";
+}
+
+function getObjectType(obj) {
+  return Object.prototype.toString.call(obj);
+}
+
+})();
+
+__nested_webpack_exports__ = __nested_webpack_exports__["default"];
+/******/ 	return __nested_webpack_exports__;
+/******/ })()
+;
+});
+
+/***/ }),
+
 /***/ "./node_modules/webextension-polyfill/dist/browser-polyfill.js":
 /*!*********************************************************************!*\
   !*** ./node_modules/webextension-polyfill/dist/browser-polyfill.js ***!
@@ -1706,13 +1985,14 @@ function openSettings() {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   onContextMenuClicked: () => (/* binding */ onContextMenuClicked),
 /* harmony export */   setupContextMenu: () => (/* binding */ setupContextMenu)
 /* harmony export */ });
-/* harmony import */ var _shared_consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../shared/consts */ "./src/shared/consts.js");
-/* harmony import */ var _shared_state__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../shared/state */ "./src/shared/state.js");
-/* harmony import */ var _actions__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./actions */ "./src/background/actions/index.js");
-/* harmony import */ var _actions_gallery__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./actions/gallery */ "./src/background/actions/gallery.js");
+/* harmony import */ var webextension_contextmenu__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-contextmenu */ "../webextension-contextmenu/dist/webextension-contextmenu.js");
+/* harmony import */ var webextension_contextmenu__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_contextmenu__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _shared_consts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../shared/consts */ "./src/shared/consts.js");
+/* harmony import */ var _shared_state__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../shared/state */ "./src/shared/state.js");
+/* harmony import */ var _actions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./actions */ "./src/background/actions/index.js");
+/* harmony import */ var _actions_gallery__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./actions/gallery */ "./src/background/actions/gallery.js");
 const browser = __webpack_require__(/*! webextension-polyfill */ "./node_modules/webextension-polyfill/dist/browser-polyfill.js");
 
 
@@ -1720,246 +2000,134 @@ const browser = __webpack_require__(/*! webextension-polyfill */ "./node_modules
 
 
 
+
 const EVENT_MEANINGS = {
-  contextmenu: 'Right-click',
-  mousedown: 'Shift + Left-click',
-  dblclick: 'Double-click',
+  contextmenu: "Right-click",
+  mousedown: "Shift + Left-click",
+  dblclick: "Double-click",
 };
 
-const TRY_ORIGINAL_STATES = ['Disabled', 'Download original'];
+const TRY_ORIGINAL_STATES = ["Disabled", "Download original"];
 const NAMING_STATES = ["Title", "URL", "Original"];
 const DOWNLOAD_ALL_OPTIONS = ["Raw", "As archive"];
 
-const CONTEXT_MENU = {
-  MAIN: { ID: 'MAIN', TITLE: (isActive, tryOriginal) => {
-      return `Save on Click ${isActive ? '(active)' : ''} ${tryOriginal ? '(+)' : ''}`
-    }
-  },
-  SWITCH: { ID: 'S', TITLE: (bool) => bool ? 'Disable' : 'Enable' },
-  FOLDER_SUBMENU: { ID: 'F', TITLE: (currentFolder) => 'Save folder: /' + currentFolder },
-  MANAGE_FOLDERS: { ID: 'N', TITLE: 'Manage folders' },
-  METHOD_SUBMENU: { ID: 'M', TITLE: (currentMethod) => 'Save method: ' + EVENT_MEANINGS[currentMethod] },
-  NAMING_SUBMENU: { ID: 'G', TITLE: (currentNaming) => `Save naming: ${currentNaming}` },
-  DOWNLOAD_ALL_SUBMENU: { ID: 'D', TITLE: "Download all from the page" },
-  TRY_DOWNLOAD_ORIGINAL: { ID: 'O', TITLE: (currentTryOriginal) => buildTryOriginalTitle(currentTryOriginal) },
-  SHOW_PICTURES_GALERY: { ID: 'P', TITLE: 'Show page pictures' },
-  CUSTOMIZE: { ID: 'C', TITLE: 'Customize special rules' },
-  SEPARATOR1: { ID: 'SEPARATOR1' },
-  SEPARATOR2: { ID: 'SEPARATOR2' },
-  SEPARATOR3: { ID: 'SEPARATOR3' },
-  SEPARATOR4: { ID: 'SEPARATOR4' },
-  SEPARATOR5: { ID: 'SEPARATOR5' },
+const TITLE = {
+  MAIN: (isActive, isTryOriginal) =>
+    `Save on Click ${isActive ? "(active)" : ""} ${isTryOriginal ? "(+)" : ""}`,
+  SWITCH: (isActive) => (isActive ? "Disable" : "Enable"),
+  FOLDER_SUBMENU: (currentFolder) => "Save folder: /" + currentFolder,
+  METHOD_SUBMENU: (currentMethod) =>
+    "Save method: " + EVENT_MEANINGS[currentMethod],
+  NAMING_SUBMENU: (currentNaming) => `Save naming: ${currentNaming}`,
+  DOWNLOAD_ALL_SUBMENU: "Download all from the page",
+  TRY_DOWNLOAD_ORIGINAL: (isTryOriginal) =>
+    `Try download original ${isTryOriginal ? "(+)" : ""}`,
+  SHOW_PICTURES_GALERY: "Show page pictures",
+  SETTINGS: "Settings",
 };
 
-function buildTryOriginalTitle (currentTryOriginal) {
-  return `Try download original ${currentTryOriginal ? '(+)' : ''}`;
+function separator(str) {
+  return `${Date.now()}${str}`;
 }
 
-function setupContextMenu ({ active, saveFolders, saveFolder, saveMethod, saveNaming, tryOriginal }) {
-  browser.contextMenus.removeAll().then(() => {
-    browser.contextMenus.create({ id: CONTEXT_MENU.MAIN.ID, title: CONTEXT_MENU.MAIN.TITLE(active, tryOriginal), contexts: ["all"] });
-    browser.contextMenus.create({ id: CONTEXT_MENU.SWITCH.ID, parentId: CONTEXT_MENU.MAIN.ID, title: CONTEXT_MENU.SWITCH.TITLE(active), contexts: ["all"] });
-    setupTryDownloadOrignalSubmenu(tryOriginal);
-    
-    browser.contextMenus.create({
-      id: CONTEXT_MENU.SEPARATOR5.ID,
-      parentId: CONTEXT_MENU.MAIN.ID,
-      type: "separator",
-    });
-
-    browser.contextMenus.create({ id: CONTEXT_MENU.SEPARATOR4.ID, parentId: CONTEXT_MENU.MAIN.ID, type: 'separator' });
-
-    setupFolderSubmenu(saveFolders, saveFolder);
-    setupMethodSubmenu(saveMethod);
-    setupNamingSubmnenu(saveNaming);
-
-    browser.contextMenus.create({
-      id: CONTEXT_MENU.SEPARATOR1.ID,
-      parentId: CONTEXT_MENU.MAIN.ID,
-      type: "separator",
-    });
-
-    setupDownloadAllSubmenu();
-
-    browser.contextMenus.create({
-      id: CONTEXT_MENU.SHOW_PICTURES_GALERY.ID,
-      parentId: CONTEXT_MENU.MAIN.ID,
-      title: CONTEXT_MENU.SHOW_PICTURES_GALERY.TITLE,
-      contexts: ["all"],
-    });
-    browser.contextMenus.create({
-      id: CONTEXT_MENU.SEPARATOR2.ID,
-      parentId: CONTEXT_MENU.MAIN.ID,
-      type: "separator",
-    });
-    browser.contextMenus.create({
-      id: CONTEXT_MENU.CUSTOMIZE.ID,
-      parentId: CONTEXT_MENU.MAIN.ID,
-      title: CONTEXT_MENU.CUSTOMIZE.TITLE,
-      contexts: ["all"],
-    });
-  });
-}
-
-function setupMethodSubmenu (currentSaveMethod) {
-  browser.contextMenus.create({ id: CONTEXT_MENU.METHOD_SUBMENU.ID, parentId: CONTEXT_MENU.MAIN.ID, title: CONTEXT_MENU.METHOD_SUBMENU.TITLE(currentSaveMethod), contexts: ["all"] });
-
-  Object.keys(EVENT_MEANINGS).forEach((method, i) => {
-    const title = EVENT_MEANINGS[method];
-    const isActive = method === currentSaveMethod;
-    browser.contextMenus.create({ id: CONTEXT_MENU.METHOD_SUBMENU.ID + i, parentId: CONTEXT_MENU.METHOD_SUBMENU.ID, title, contexts: ["all"], type: 'radio', checked: isActive });
-  }); 
-}
-
-function setupNamingSubmnenu (currentNaming) {
-  browser.contextMenus.create({
-    id: CONTEXT_MENU.NAMING_SUBMENU.ID,
-    parentId: CONTEXT_MENU.MAIN.ID,
-    title: CONTEXT_MENU.NAMING_SUBMENU.TITLE(currentNaming),
-    contexts: ["all"],
-  });
-
-  NAMING_STATES.forEach((naming, i) => {
-
-    const isActive = naming === currentNaming;
-    browser.contextMenus.create({
-      id: CONTEXT_MENU.NAMING_SUBMENU.ID + i,
-      parentId: CONTEXT_MENU.NAMING_SUBMENU.ID,
-      title: naming,
-      contexts: ["all"],
-      type: "radio",
-      checked: isActive,
-    });
-  }); 
-}
-
-function setupDownloadAllSubmenu () {
-  browser.contextMenus.create({
-    id: CONTEXT_MENU.DOWNLOAD_ALL_SUBMENU.ID,
-    parentId: CONTEXT_MENU.MAIN.ID,
-    title: CONTEXT_MENU.DOWNLOAD_ALL_SUBMENU.TITLE,
-    contexts: ["all"],
-  });
-
-  DOWNLOAD_ALL_OPTIONS.forEach((title, i) => {
-    browser.contextMenus.create({
-      id: CONTEXT_MENU.DOWNLOAD_ALL_SUBMENU.ID + i,
-      parentId: CONTEXT_MENU.DOWNLOAD_ALL_SUBMENU.ID,
+async function setupContextMenu({
+  active,
+  saveFolders,
+  saveFolder,
+  saveMethod,
+  saveNaming,
+  tryOriginal,
+}) {
+  const tryOriginalSubmenu = Object.fromEntries(
+    TRY_ORIGINAL_STATES.map((title, i) => [
       title,
-      contexts: ["all"],
-    });
-  });
-}
+      [
+        (i === 0 && !tryOriginal) || (i === 1 && tryOriginal) ? [true] : [],
+        changeTryDownloadOriginal.bind(null, !!i),
+      ],
+    ]),
+  );
 
-function setupTryDownloadOrignalSubmenu (currentTryOriginal) {
-  browser.contextMenus.create({
-    id: CONTEXT_MENU.TRY_DOWNLOAD_ORIGINAL.ID,
-    parentId: CONTEXT_MENU.MAIN.ID,
-    title: buildTryOriginalTitle(currentTryOriginal),
-    contexts: ["all"],
-  });
+  const saveFoldersSubmenu = Object.fromEntries(
+    saveFolders.map((folder, i) => [
+      `/${folder}`,
+      [
+        folder === saveFolder ? [true] : [],
+        changeSaveFolder.bind(null, folder),
+      ],
+    ]),
+  );
 
-  TRY_ORIGINAL_STATES.forEach((title, i) => {
-    const checked = i === 0 && !currentTryOriginal || i === 1 && currentTryOriginal;
-
-    browser.contextMenus.create({
-      id: CONTEXT_MENU.TRY_DOWNLOAD_ORIGINAL.ID + i,
-      parentId: CONTEXT_MENU.TRY_DOWNLOAD_ORIGINAL.ID,
+  const saveMehodSubmenu = Object.fromEntries(
+    Object.entries(EVENT_MEANINGS).map(([method, title]) => [
       title,
-      contexts: ["all"],
-      type: "radio",
-      checked,
-    });
+      [method === saveMethod ? [true] : [], changeSaveMethod.bind(null, method)],
+    ]),
+  );
+
+  const saveNamingSubmenu = Object.fromEntries(
+    NAMING_STATES.map((naming) => [
+      naming,
+      [
+        naming === saveNaming ? [true] : [],
+        changeSaveNaming.bind(null, naming),
+      ],
+    ]),
+  );
+
+  const downloadAllSubmenu = Object.fromEntries(
+    DOWNLOAD_ALL_OPTIONS.map((title, i) => [title, downloadAll.bind(null, i)]),
+  );
+
+  await webextension_contextmenu__WEBPACK_IMPORTED_MODULE_0___default()({
+    [TITLE.MAIN(active, tryOriginal)]: {
+      [TITLE.SWITCH(active)]: onSwitchClicked,
+      [TITLE.TRY_DOWNLOAD_ORIGINAL(tryOriginal)]: tryOriginalSubmenu,
+      [separator(0)]: null,
+      [TITLE.FOLDER_SUBMENU(saveFolder)]: saveFoldersSubmenu,
+      [TITLE.METHOD_SUBMENU(saveMethod)]: saveMehodSubmenu,
+      [TITLE.NAMING_SUBMENU(saveNaming)]: saveNamingSubmenu,
+      [separator(1)]: null,
+      [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAllSubmenu,
+      [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,
+      [separator(2)]: null,
+      [TITLE.SETTINGS]: _actions__WEBPACK_IMPORTED_MODULE_3__.openSettings,
+    },
   });
 }
 
-function setupFolderSubmenu (saveFolders, currentSaveFolder) {
-  browser.contextMenus.create({ id: CONTEXT_MENU.FOLDER_SUBMENU.ID, parentId: CONTEXT_MENU.MAIN.ID, title: CONTEXT_MENU.FOLDER_SUBMENU.TITLE(currentSaveFolder), contexts: ["all"] });
-
-  browser.contextMenus.create({ id: CONTEXT_MENU.MANAGE_FOLDERS.ID, parentId: CONTEXT_MENU.FOLDER_SUBMENU.ID, title: CONTEXT_MENU.MANAGE_FOLDERS.TITLE, contexts: ["all"] });
-  browser.contextMenus.create({
-    id: CONTEXT_MENU.SEPARATOR3.ID,
-    parentId: CONTEXT_MENU.FOLDER_SUBMENU.ID,
-    type: "separator",
-  });
-  saveFolders.forEach((folder, i) => {
-    const isActive = folder === currentSaveFolder;
-    browser.contextMenus.create({ id: CONTEXT_MENU.FOLDER_SUBMENU.ID + i, parentId: CONTEXT_MENU.FOLDER_SUBMENU.ID, title: '/' + folder, contexts: ["all"], type: 'radio', checked: isActive });
-  });
+async function onSwitchClicked() {
+  console.log("clicked!")
+  const active = await (0,_actions__WEBPACK_IMPORTED_MODULE_3__.runUserScript)(!_shared_state__WEBPACK_IMPORTED_MODULE_2__["default"].active(), _shared_state__WEBPACK_IMPORTED_MODULE_2__["default"].saveMethod());
+  _shared_state__WEBPACK_IMPORTED_MODULE_2__["default"].active(active);
+  setupContextMenu(_shared_state__WEBPACK_IMPORTED_MODULE_2__["default"].getContextMenuState());
 }
 
-function onContextMenuClicked (info) {
-  switch (info.menuItemId[0]) {
-    case CONTEXT_MENU.SWITCH.ID:
-      onSwitchClicked();
-      return;
-
-    case CONTEXT_MENU.METHOD_SUBMENU.ID:
-      changeSaveMethod(info.menuItemId[1]);
-      return;
-
-    case CONTEXT_MENU.NAMING_SUBMENU.ID:
-      changeSaveNaming(info.menuItemId[1]);
-      break;
-
-    case CONTEXT_MENU.DOWNLOAD_ALL_SUBMENU.ID:
-      downloadAll(info.menuItemId[1]);
-      break;
-
-    case CONTEXT_MENU.MANAGE_FOLDERS.ID:
-      (0,_actions__WEBPACK_IMPORTED_MODULE_2__.openSettings)();
-      return;
-
-    case CONTEXT_MENU.CUSTOMIZE.ID:
-      (0,_actions__WEBPACK_IMPORTED_MODULE_2__.openSettings)();
-      return;
-
-    case CONTEXT_MENU.TRY_DOWNLOAD_ORIGINAL.ID:
-      changeTryDownloadOriginal(info.menuItemId[1]);
-      return;
-
-    case CONTEXT_MENU.SHOW_PICTURES_GALERY.ID:
-      openPagePictures();
-      return;
-
-    case CONTEXT_MENU.FOLDER_SUBMENU.ID:
-      changeSaveFolder(info.menuItemId[1]);
-      return;
-  }
+function changeTryDownloadOriginal(tryOriginal) {
+  browser.storage.local.set({ tryOriginal });
 }
 
-async function onSwitchClicked () {
-  const active = await (0,_actions__WEBPACK_IMPORTED_MODULE_2__.runUserScript)(!_shared_state__WEBPACK_IMPORTED_MODULE_1__["default"].active(), _shared_state__WEBPACK_IMPORTED_MODULE_1__["default"].saveMethod());
-  _shared_state__WEBPACK_IMPORTED_MODULE_1__["default"].active(active);
-  setupContextMenu( _shared_state__WEBPACK_IMPORTED_MODULE_1__["default"].getContextMenuState() );
+function changeSaveFolder(saveFolder) {
+  browser.storage.local.set({ saveFolder });
 }
 
-function changeTryDownloadOriginal (tryOriginal) {
-  browser.storage.local.set({ tryOriginal: Boolean(+tryOriginal) });
-}
-
-function changeSaveMethod (methodIdx) {
-  const saveMethod = Object.keys(EVENT_MEANINGS)[ methodIdx ];
+function changeSaveMethod(saveMethod) {
   browser.storage.local.set({ saveMethod });
-  (0,_actions__WEBPACK_IMPORTED_MODULE_2__.runUserScript)(_shared_state__WEBPACK_IMPORTED_MODULE_1__["default"].active(), saveMethod);
+  (0,_actions__WEBPACK_IMPORTED_MODULE_3__.runUserScript)(_shared_state__WEBPACK_IMPORTED_MODULE_2__["default"].active(), saveMethod);
 }
 
-function changeSaveNaming (methodIdx) {
-  browser.storage.local.set({ saveNaming: NAMING_STATES[methodIdx] });
+function changeSaveNaming(saveNaming) {
+  browser.storage.local.set({ saveNaming });
 }
 
-async function openPagePictures () {
-  (0,_actions_gallery__WEBPACK_IMPORTED_MODULE_3__.prepareForGalleryPage)(_shared_consts__WEBPACK_IMPORTED_MODULE_0__.COLLECTING_REASON.FOR_GALLERY);
+async function openPagePictures() {
+  (0,_actions_gallery__WEBPACK_IMPORTED_MODULE_4__.prepareForGalleryPage)(_shared_consts__WEBPACK_IMPORTED_MODULE_1__.COLLECTING_REASON.FOR_GALLERY);
 }
 
-function changeSaveFolder (folderIdx) {
-  browser.storage.local.set({ saveFolder: _shared_state__WEBPACK_IMPORTED_MODULE_1__["default"].saveFolders()[ folderIdx ] });
-}
-
-function downloadAll (downloadIdx) {
+function downloadAll(downloadIdx) {
   downloadIdx == 1
-    ? (0,_actions_gallery__WEBPACK_IMPORTED_MODULE_3__.prepareForGalleryPage)(_shared_consts__WEBPACK_IMPORTED_MODULE_0__.COLLECTING_REASON.DOWNLOAD_ON_SITE_AS_ARCHIVE)
-    : (0,_actions_gallery__WEBPACK_IMPORTED_MODULE_3__.prepareForGalleryPage)(_shared_consts__WEBPACK_IMPORTED_MODULE_0__.COLLECTING_REASON.DOWNLOAD_ON_SITE_RAW);
+    ? (0,_actions_gallery__WEBPACK_IMPORTED_MODULE_4__.prepareForGalleryPage)(_shared_consts__WEBPACK_IMPORTED_MODULE_1__.COLLECTING_REASON.DOWNLOAD_ON_SITE_AS_ARCHIVE)
+    : (0,_actions_gallery__WEBPACK_IMPORTED_MODULE_4__.prepareForGalleryPage)(_shared_consts__WEBPACK_IMPORTED_MODULE_1__.COLLECTING_REASON.DOWNLOAD_ON_SITE_RAW);
 }
 
 
@@ -2473,6 +2641,18 @@ function updateFromStorage (storageChanges) {
 /******/ 	}
 /******/ 	
 /************************************************************************/
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	(() => {
+/******/ 		// getDefaultExport function for compatibility with non-harmony modules
+/******/ 		__webpack_require__.n = (module) => {
+/******/ 			var getter = module && module.__esModule ?
+/******/ 				() => (module['default']) :
+/******/ 				() => (module);
+/******/ 			__webpack_require__.d(getter, { a: getter });
+/******/ 			return getter;
+/******/ 		};
+/******/ 	})();
+/******/ 	
 /******/ 	/* webpack/runtime/define property getters */
 /******/ 	(() => {
 /******/ 		// define getter functions for harmony exports
