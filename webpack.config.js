@@ -3,12 +3,12 @@ const CopyPlugin = require("copy-webpack-plugin");
 
 module.exports = {
   entry: {
-    "background-script": "./src/background-script.js",
-    "page-script": "./src/page-script.js",
+    "background-script": "./src/background-script.ts",
+    "page-script": "./src/page-script.ts",
     options: "./src/options.js",
     "images-gallery": "./src/images-gallery/images-gallery.js",
-    "extract-all-images-urls": "./src/page/extract-all-images-urls.js",
-    "download-original-special-case": "./src/page/download-original-special-case.js",
+    "gather-all-thumbnails": "./src/page/scripts/gather-all-thumbnails.ts",
+    "get-original-url": "./src/page/scripts/get-original-url.ts",
   },
 
   output: {
@@ -32,6 +32,29 @@ module.exports = {
   },
 
   devtool: false,
+
+  module: {
+    rules: [
+      {
+        test: /\.(ts|tsx)$/i,
+        loader: "ts-loader",
+        exclude: /node_modules|\.d\.ts$/,
+      },
+      {
+        test: /\.d\.ts$/,
+        loader: "ignore-loader",
+      },
+    ],
+  },
+
+  resolve: {
+    extensions: [".ts", ".js", ".d.ts"],
+    alias: {
+      "@page": path.resolve(__dirname, "src/page"),
+      "@background": path.resolve(__dirname, "src/background"),
+      "@common": path.resolve(__dirname, "src/common"),
+    },
+  },
 
   plugins: [
     new CopyPlugin({

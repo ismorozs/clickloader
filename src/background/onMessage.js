@@ -1,6 +1,6 @@
 const browser = require("webextension-polyfill");
 
-import { COLLECTING_REASON, EXTRACTION_REASON, MESSAGES } from "../shared/consts";
+import { COLLECTING_REASON, EXTRACTION_REASON, MESSAGES } from "../common/consts";
 
 import {
   saveContent,

@@ -1,10 +1,12 @@
 const browser = require("webextension-polyfill/dist/browser-polyfill.min");
 
-import { downloadAllAsArchive } from "./download-all-as-archive";
-import Popup from "./download-popup";
+import Messages from "@common/messages";
 
-const { MESSAGES, COLLECTING_REASON } = require("../shared/consts");
-const { getSpecialRule } = require("../background/actions");
+import { downloadAllAsArchive } from "./download-all-as-archive";
+import Popup from "../ui/download-popup";
+
+const { MESSAGES, COLLECTING_REASON } = require("../../common/consts");
+const { getSpecialRule } = require("../../background/actions");
 
 const REDUNDANT_ELEMENTS = ["SCRIPT", "IFRAME"];
 
@@ -26,7 +28,7 @@ function onMessage (message) {
   }
 }
 
-async function getAllThumbsAndOriginalHrefs ({ specialRules, naming, reason, tabId }) {
+async function getAllThumbsAndOriginalHrefs ({ specialRules, saveNaming, reason, tabId }) {
   const [ , S_THUMB_SELECTOR, S_ORIGINAL_SELECTOR, S_NAMING ] = getSpecialRule(document.location.href, specialRules)
   const imageSelector = S_THUMB_SELECTOR || "[src]";
 
@@ -47,7 +49,7 @@ async function getAllThumbsAndOriginalHrefs ({ specialRules, naming, reason, tab
         isPreloaded,
         originalUrl: isPreloaded && a && a.href,
         imageSelector: S_ORIGINAL_SELECTOR,
-        naming: S_NAMING || naming,
+        naming: S_NAMING || saveNaming,
       };
     });
 

@@ -1,7 +1,7 @@
 const browser = require("webextension-polyfill/dist/browser-polyfill.min");
 
-import { EXTENSION_NAME, LOADING_ERROR_ADVICE, MESSAGES } from "../shared/consts";
-import { createElement, setText, prependLine } from "../shared/markup";
+import { EXTENSION_NAME, LOADING_ERROR_ADVICE, MESSAGES } from "../../common/consts";
+import { createElement, setText, prependLine } from "../../common/markup";
 
 const ERROR_POPUP_HEADER = LOADING_ERROR_ADVICE;
 const STOP_BUTTON_TEXT = {

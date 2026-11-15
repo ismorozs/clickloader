@@ -1,10 +1,9 @@
 const browser = require("webextension-polyfill");
 import createContextMenu from "webextension-contextmenu";
 
-import { COLLECTING_REASON } from "../shared/consts";
-import State from "../shared/state";
-import { runUserScript, openSettings } from "./actions";
-import { prepareForGalleryPage } from "./actions/gallery";
+import { COLLECTING_REASON } from "@common/consts";
+import State from "../common/state";
+import { openSettings, openGalleryPage } from "./actions";
 
 const EVENT_MEANINGS = {
   contextmenu: "Right-click",
@@ -17,32 +16,34 @@ const NAMING_STATES = ["Title", "URL", "Original"];
 const DOWNLOAD_ALL_OPTIONS = ["Raw", "As archive"];
 
 const TITLE = {
-  MAIN: (isActive, isTryOriginal) =>
+  MAIN: (isActive: boolean, isTryOriginal: boolean) =>
     `Save on Click ${isActive ? "(active)" : ""} ${isTryOriginal ? "(+)" : ""}`,
-  SWITCH: (isActive) => (isActive ? "Disable" : "Enable"),
-  FOLDER_SUBMENU: (currentFolder) => "Save folder: /" + currentFolder,
-  METHOD_SUBMENU: (currentMethod) =>
-    "Save method: " + EVENT_MEANINGS[currentMethod],
-  NAMING_SUBMENU: (currentNaming) => `Save naming: ${currentNaming}`,
+  SWITCH: (isActive: boolean) => (isActive ? "Disable" : "Enable"),
+  FOLDER_SUBMENU: (currentFolder: string) => "Save folder: /" + currentFolder,
+  METHOD_SUBMENU: (currentMethod: string) =>
+    "Save method: " + EVENT_MEANINGS[currentMethod as keyof typeof EVENT_MEANINGS],
+  NAMING_SUBMENU: (currentNaming: string) => `Save naming: ${currentNaming}`,
   DOWNLOAD_ALL_SUBMENU: "Download all from the page",
-  TRY_DOWNLOAD_ORIGINAL: (isTryOriginal) =>
+  TRY_DOWNLOAD_ORIGINAL: (isTryOriginal: boolean) =>
     `Try download original ${isTryOriginal ? "(+)" : ""}`,
   SHOW_PICTURES_GALERY: "Show page pictures",
   SETTINGS: "Settings",
 };
 
-function separator(str) {
+function separator(str: number) {
   return `${Date.now()}${str}`;
 }
 
-export async function setupContextMenu({
-  active,
-  saveFolders,
-  saveFolder,
-  saveMethod,
-  saveNaming,
-  tryOriginal,
-}) {
+export async function setupContextMenu() {
+  const {
+    active,
+    saveFolders,
+    saveFolder,
+    saveMethod,
+    saveNaming,
+    tryOriginal,
+  } = State.get();
+
   const tryOriginalSubmenu = Object.fromEntries(
     TRY_ORIGINAL_STATES.map((title, i) => [
       title,
@@ -54,7 +55,7 @@ export async function setupContextMenu({
   );
 
   const saveFoldersSubmenu = Object.fromEntries(
-    saveFolders.map((folder, i) => [
+    saveFolders.map((folder: string) => [
       `/${folder}`,
       [
         folder === saveFolder ? [true] : [],
@@ -86,7 +87,7 @@ export async function setupContextMenu({
 
   await createContextMenu({
     [TITLE.MAIN(active, tryOriginal)]: {
-      [TITLE.SWITCH(active)]: onSwitchClicked,
+      [TITLE.SWITCH(active)]: onSwitchClicked.bind(null, !active),
       [TITLE.TRY_DOWNLOAD_ORIGINAL(tryOriginal)]: tryOriginalSubmenu,
       [separator(0)]: null,
       [TITLE.FOLDER_SUBMENU(saveFolder)]: saveFoldersSubmenu,
@@ -101,36 +102,32 @@ export async function setupContextMenu({
   });
 }
 
-async function onSwitchClicked() {
-  console.log("clicked!")
-  const active = await runUserScript(!State.active(), State.saveMethod());
-  State.active(active);
-  setupContextMenu(State.getContextMenuState());
+async function onSwitchClicked(active: boolean) {
+  State.set({ active });
 }
 
-function changeTryDownloadOriginal(tryOriginal) {
-  browser.storage.local.set({ tryOriginal });
+function changeTryDownloadOriginal(tryOriginal: boolean) {
+  State.set({ tryOriginal });
 }
 
-function changeSaveFolder(saveFolder) {
-  browser.storage.local.set({ saveFolder });
+function changeSaveFolder(saveFolder: string) {
+  State.set({ saveFolder });
 }
 
-function changeSaveMethod(saveMethod) {
-  browser.storage.local.set({ saveMethod });
-  runUserScript(State.active(), saveMethod);
+function changeSaveMethod(saveMethod: string) {
+  State.set({ saveMethod });
 }
 
-function changeSaveNaming(saveNaming) {
-  browser.storage.local.set({ saveNaming });
+function changeSaveNaming(saveNaming: string) {
+  State.set({ saveNaming });
 }
 
-async function openPagePictures() {
-  prepareForGalleryPage(COLLECTING_REASON.FOR_GALLERY);
+function openPagePictures() {
+  openGalleryPage();
 }
 
-function downloadAll(downloadIdx) {
-  downloadIdx == 1
-    ? prepareForGalleryPage(COLLECTING_REASON.DOWNLOAD_ON_SITE_AS_ARCHIVE)
-    : prepareForGalleryPage(COLLECTING_REASON.DOWNLOAD_ON_SITE_RAW);
+function downloadAll(downloadIdx: number) {
+  // downloadIdx == 1
+  //   ? prepareForGalleryPage(COLLECTING_REASON.DOWNLOAD_ON_SITE_AS_ARCHIVE)
+  //   : prepareForGalleryPage(COLLECTING_REASON.DOWNLOAD_ON_SITE_RAW);
 }

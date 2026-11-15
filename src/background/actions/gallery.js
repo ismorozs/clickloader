@@ -1,6 +1,6 @@
 const browser = require("webextension-polyfill");
 
-import State from "../../shared/state";
+import State from "../../common/state";
 import { getImageUrlFromNextPage, getSpecialRule, sendDownloadingProgress } from '.';
 import {
   MESSAGES,
@@ -9,20 +9,21 @@ import {
   EXTRACTION_REASON,
   COLLECTING_REASON,
   DOWNLOAD_STATUS,
-} from "../../shared/consts";
+} from "../../common/consts";
+import { executeScript, getCurrentTab } from "../helpers";
 import {
-  executeScript,
-  getCurrentTab,
   isValidUrl,
-} from "../../shared/helpers";
+} from "../../common/helpers";
 
 export async function prepareForGalleryPage(reason) {
+  const { specialRules, saveNaming } = State.get();
+
   const tab = await getCurrentTab();
   await executeScript(tab.id, SCRIPTS.EXTRACT_ALL_IMAGES_URLS);
   browser.tabs.sendMessage(tab.id, {
     type: MESSAGES.GET_PICTURE_URLS,
-    specialRules: State.specialRules(),
-    naming: State.saveNaming(),
+    specialRules,
+    saveNaming,
     reason,
     tabId: tab.id,
   });
@@ -34,10 +35,11 @@ export async function createGalleryPage(message) {
     url: IMAGES_GALLERY_URL,
   });
 
-  State.isGalleryImagesSpecialRule(message.isSpecialRule);
-  State.galleryImagesTab(tab);
-  State.galleryData(message);
-  State.thumbsCount(message.urls.length);
+  State.set({
+    galleryTab: tab,
+    galleryData: message,
+    thumbsCount: message.urls.length,
+  });
 
   if (!message.urls[0].thumbUrl) {
     handleNoThumbsCase(message);
@@ -45,23 +47,19 @@ export async function createGalleryPage(message) {
 }
 
 export async function sendImagesUrlsToGallery() {
-  const galleryTab = State.galleryImagesTab();
-  const galleryData = State.galleryData();
-  const isSpecialRule = State.isGalleryImagesSpecialRule();
+  const { galleryTab, galleryData, specialRules, saveNaming, isNoThumbs } = State.get();
 
-  if (!State.isNoThumbCase());
-  {
-    State.savedOriginalUrls([]);
+  if (!isNoThumbs) {
+    State.set({ savedOriginalUrls: [] });
   }
 
   browser.tabs.sendMessage(galleryTab.id, {
     ...galleryData,
     tabId: galleryTab.id,
-    isSpecialRule,
     type: MESSAGES.RECEIVE_IMAGES_URLS,
-    naming: State.saveNaming(),
-    isNoThumbs: State.isNoThumbCase(),
-    specialRule: getSpecialRule(galleryData.href, State.specialRules()),
+    saveNaming,
+    isNoThumbs,
+    specialRule: getSpecialRule(galleryData.href, specialRules),
   });
 }
 

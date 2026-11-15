@@ -33,8 +33,8 @@ export const MAX_FILE_NAME = 100;
 
 export const SCRIPTS = {
   PAGE: "/page-script.js",
-  EXTRACT_ALL_IMAGES_URLS: "/extract-all-images-urls.js",
-  DOWNLOAD_ORIGINAL_IMAGE_URL: "/download-original-special-case.js",
+  GATHER_ALL_THUMBNAILS: "/gather-all-thumbnails.js",
+  GET_ORIGINAL_IMAGE_URL: "/get-original-url.js",
 };
 
 export const IMAGES_GALLERY_URL = "/images-gallery/index.html";

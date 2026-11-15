@@ -2,7 +2,7 @@ const browser = require('webextension-polyfill');
 
 import { MAX_FILE_NAME } from "./consts";
 
-export function removeForbiddenCharacters (str) {
+export function removeForbiddenCharacters (str: string) {
   const regexpStr = [
     '[\\\\\?%*:|"<>',
     '\\/' , '\\.',
@@ -13,42 +13,25 @@ export function removeForbiddenCharacters (str) {
   return str.replace(regexp, '_');
 }
 
-export function getCurrentTab () {
-  return browser.tabs.query({ active: true, currentWindow: true }).then((tabs) => tabs[0]);
-}
-
-export function isHTTPUrl (url) {
+export function isHTTPUrl (url: string) {
   return url.indexOf('http') === 0;
 }
 
-export function extractExtension (url) {
+export function extractExtension (url: string) {
   return url.split(".").slice(-1)[0].split("?")[0].split("/")[0];
 }
 
-export function isVideo (url) {
+export function isVideo (url: string) {
   const extension = extractExtension(url);
 
   return ["mp4", "webm", "mov"].includes(extension);
 }
 
-export async function executeScript (tabId, file) {
-  try {
-    return await browser.scripting.executeScript({
-      target: {
-        tabId
-      },
-      files: [file],
-    });
-  } catch (e) {
-    return await browser.tabs.executeScript(tabId, { file });
-  }
-}
-
-export function isValidUrl (url) {
+export function isValidUrl (url: string) {
   return url && url !== null && url.length && url !== "null";
 }
 
-export function createSafeFolderName (string) {
+export function createSafeFolderName (string: string) {
   let folderName = removeForbiddenCharacters(string)
     .replace(/\/+/g, "/")
     .replace(/^\/|\/$/g, "");
@@ -56,28 +39,28 @@ export function createSafeFolderName (string) {
   return folderName;
 }
 
-export function isMediaResource (url, domainName) {
+export function isMediaResource (url: string, domainName: string) {
   return domainName.length && url.slice(domainName.length).split(".")[1] || url.split(".").length > 3;
 }
 
-function extractOriginalFileName (url) {
+function extractOriginalFileName (url: string) {
   return url.split("/").slice(-1)[0].split(".")[0];
 }
 
-export function getFileName (pictureData, idx) {
-  const { thumbUrl, originalUrl, originalHref, origin, title, href, naming } = pictureData;
+export function getFileName (pictureData: IImageFullData, naming: string, idx?: number) {
+  const { thumbnail, original } = pictureData;
 
   const downloadUrl =
-      originalUrl && isMediaResource(originalUrl, origin)
-        ? originalUrl
-        : thumbUrl;
+      original.url && isMediaResource(original.url, origin)
+        ? original.url
+        : thumbnail.url;
 
   const name =
     naming === "URL"
-      ? href
+      ? thumbnail.href
       : naming === "Original"
-        ? extractOriginalFileName(originalUrl || originalHref)
-        : title;
+        ? extractOriginalFileName(original.url || original.href)
+        : thumbnail.title;
 
   const number = naming !== "Original" && idx ? ` (${idx})` : "";
 
@@ -86,8 +69,8 @@ export function getFileName (pictureData, idx) {
   return [fileName, downloadUrl];
 }
 
-export function extractKeys (obj, keys) {
-  const newObj = {};
+export function extractKeys (obj: Record<string, unknown>, keys: string[]) {
+  const newObj = {} as Record<string, unknown>;
 
   for (let key in obj) {
     if (keys.includes(key)) {

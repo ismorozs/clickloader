@@ -1,7 +1,6 @@
-const browser = require('webextension-polyfill');
-
-import State from '../shared/state';
-import { createSafeFolderName } from '../shared/helpers';
+import State from '@common/state';
+import Messages from "@common/messages";
+import { createSafeFolderName } from '@common/helpers';
 import {
   createElement,
   createSelect,
@@ -9,7 +8,7 @@ import {
   hasClass,
   setupEventHandler,
   downloadFile,
-} from "../shared/markup";
+} from "@common/markup";
 
 const NEW_FOLDER_INPUT = document.querySelector('.newFolder');
 const FOLDERS_LIST = document.querySelector('.saveFoldersList');
@@ -28,17 +27,16 @@ function init () {
   setupEventHandler(".uploadRulesButton", "click", () => UPLOAD_RULES_INPUT.click());
   setupEventHandler(UPLOAD_RULES_INPUT, "change", uploadSpecialRules);
 
-  browser.storage.onChanged.addListener(onStorageChange);
-
-  State.loadSettings().then(setupOptions);
+  setupOptions();
 }
 
-async function setupOptions ({ saveFolders, specialRules }) {
-  await setupFoldersList(saveFolders);
-  await setupSpecialRules(specialRules);
+async function setupOptions () {
+  await setupFoldersList();
+  await setupSpecialRules();
 }
 
-async function setupSpecialRules (specialRules) {
+async function setupSpecialRules () {
+  const { specialRules } = State.get();
   emptyNode(SPECIAL_RULES_LIST);
 
   specialRules.forEach((params, rowIdx) => {
@@ -76,7 +74,8 @@ async function setupSpecialRules (specialRules) {
   });
 }
 
-async function setupFoldersList(saveFolders) {
+async function setupFoldersList() {
+  const { saveFolders } = State.get();
   emptyNode(FOLDERS_LIST);
 
   saveFolders.forEach((folder, i) => {
@@ -101,14 +100,14 @@ async function setupFoldersList(saveFolders) {
 function saveNewFolder () {
   const newFolder = createSafeFolderName(NEW_FOLDER_INPUT.value);
 
-  const saveFolders = State.saveFolders();
+  const { saveFolders } = State.get();
 
   if (!saveFolders.includes(newFolder)) {
     saveFolders.push(newFolder);
     saveFolders.sort();
   }
 
-  browser.storage.local.set({ saveFolders, saveFolder: newFolder });
+  State.set({ saveFolders, saveFolder: newFolder });
 
   NEW_FOLDER_INPUT.value = '';
 }
@@ -135,11 +134,11 @@ function handleSpecialRules (e) {
 }
 
 function removeRule (index) {
-  const specialRules = State.specialRules();
+  const { specialRules } = State.get();
 
   specialRules.splice(index, 1);
 
-  browser.storage.local.set({ specialRules });
+  State.set({ specialRules });
 }
 
 function editFolder (folder) {
@@ -148,12 +147,11 @@ function editFolder (folder) {
 }
 
 function removeFolder (folder) {
-  const saveFolders = State.saveFolders();
-  saveFolders.splice( saveFolders.indexOf(folder), 1 );
+  const { saveFolders, saveFolder } = State.get();
 
-  const saveFolder = folder === State.saveFolder() ? State.rootFolder() : State.saveFolder();
+  saveFolders.splice( saveFolders.indexOf(folder), 1 );
   
-  browser.storage.local.set({ saveFolders, saveFolder });
+  State.set({ saveFolders, saveFolder: folder === saveFolder ? State.rootFolder() : saveFolder });
 }
 
 function saveSpecialRules () {
@@ -184,7 +182,7 @@ function saveSpecialRules () {
     newSpecialRules.push(["", "", "", "", ""]);
   }
 
-  browser.storage.local.set({ specialRules: newSpecialRules });
+  State.set({ specialRules: newSpecialRules });
 
   return newSpecialRules;
 }
@@ -205,7 +203,7 @@ function uploadSpecialRules (e) {
   reader.addEventListener("load", () => {
     const specialRules = reader.result.split("\n").map((str) => str.split("\t"));
     specialRules.pop();
-    browser.storage.local.set({ specialRules });
+    State.set({ specialRules });
   });
 
   if (e.target.files.length) {
@@ -214,16 +212,12 @@ function uploadSpecialRules (e) {
   }
 }
 
-function onStorageChange (changes) {
-  for (let key in changes) {
-    State[key](changes[key].newValue);
-    if (key === 'saveFolders') {
-      setupFoldersList(changes[key].newValue);
-    }
-    if (key === "specialRules") {
-      setupSpecialRules(changes[key].newValue);
-    }
-  }
-}
+State.onChange(["saveFolders", "specialRules"], () => {
+  const { saveFolders, specialRules } = State.get();
+  Messages.updateState({ saveFolders, specialRules });
+
+  setupFoldersList();
+  setupSpecialRules();
+});
 
 export default init;

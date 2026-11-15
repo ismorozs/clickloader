@@ -1,6 +1,6 @@
 const browser = require("webextension-polyfill");
 
-import { MESSAGES } from "../../shared/consts";
+import { MESSAGES } from "../../common/consts";
 
 export const ERROR_TYPES = {
   ORIGINAL_NOT_FOUND: "ORIGINAL_NOT_FOUND",

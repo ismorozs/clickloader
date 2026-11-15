@@ -1,10 +1,10 @@
 const browser = require("webextension-polyfill/dist/browser-polyfill.min");
 
-import { EXTRACTION_REASON, MESSAGES } from "../shared/consts";
-import { downloadAllAsArchive } from "../page/download-all-as-archive";
-import { createElement, emptyNode, hasClass, setupEventHandler } from "../shared/markup";
-import { isMediaResource, isVideo } from "../shared/helpers";
-import Popup from "../page/download-popup";
+import { EXTRACTION_REASON, MESSAGES } from "../common/consts";
+import { downloadAllAsArchive } from "../page/scripts/download-all-as-archive";
+import { createElement, emptyNode, hasClass, setupEventHandler } from "../common/markup";
+import { isMediaResource, isVideo } from "../common/helpers";
+import Popup from "../page/ui/download-popup";
 
 const PAGE_TITLE = document.querySelector(".pageTitle");
 const PAGE_URL = document.querySelector(".pageUrl");
