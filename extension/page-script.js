@@ -494,7 +494,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _page_actions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @page/actions */ "./src/page/actions.ts");
 
 
-_common_messages__WEBPACK_IMPORTED_MODULE_0__["default"].switchClickHandler(_page_actions__WEBPACK_IMPORTED_MODULE_1__.switchClickHandler);
+if (!window.hasRun) {
+    _common_messages__WEBPACK_IMPORTED_MODULE_0__["default"].switchClickHandler(_page_actions__WEBPACK_IMPORTED_MODULE_1__.switchClickHandler);
+    window.hasRun = true;
+}
 
 })();
 

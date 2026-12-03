@@ -1,3 +1,4 @@
+declare module "simple-els/min";
 declare module "varstor/webextension";
 declare module "webextension-contextmenu";
 

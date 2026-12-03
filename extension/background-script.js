@@ -623,6 +623,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   openGalleryPage: () => (/* binding */ openGalleryPage),
 /* harmony export */   openSettings: () => (/* binding */ openSettings),
 /* harmony export */   runUserScript: () => (/* binding */ runUserScript),
+/* harmony export */   saveAllOriginalImagesAsArchive: () => (/* binding */ saveAllOriginalImagesAsArchive),
 /* harmony export */   saveAllOriginalImagesRaw: () => (/* binding */ saveAllOriginalImagesRaw),
 /* harmony export */   saveContent: () => (/* binding */ saveContent)
 /* harmony export */ });
@@ -678,16 +679,16 @@ async function saveContent(data) {
     const fileExtension = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.extractExtension)(downloadUrl);
     const [name] = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.getFileName)(data, S_NAMING || saveNaming);
     const fileName = `${folderPath}${name}.${fileExtension}`;
-    let downloadId;
     try {
-        downloadId = await download(downloadUrl, fileName);
+        const downloadId = await download(downloadUrl, fileName);
+        const [{ mime }] = await browser.downloads.search({ id: downloadId });
+        if (mime.startsWith("text")) {
+            throw Error;
+        }
     }
     catch (e) {
-        downloadId = await download(thumbnail.url, fileName);
-    }
-    const [{ mime }] = await browser.downloads.search({ id: downloadId });
-    if (mime === "text/html") {
         _errors__WEBPACK_IMPORTED_MODULE_3__["default"].noOriginalWrongMedia(data);
+        await download(thumbnail.url, fileName);
     }
 }
 async function saveAllOriginalImagesRaw(message) {
@@ -710,6 +711,14 @@ async function saveAllOriginalImagesRaw(message) {
     }
     await _common_messages__WEBPACK_IMPORTED_MODULE_5__.MessagePopup.updateProgress({ count: 0 }, downloadTab.id);
     _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ isDownloadingInProgress: false });
+}
+async function saveAllOriginalImagesAsArchive(message) {
+    const { imagesData, downloadTab } = message
+        ? message
+        : {
+            imagesData: await updateAllOriginalUrls(await gatherAllThumbnails()),
+            downloadTab: await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.getCurrentTab)(),
+        };
 }
 async function download(url, filename) {
     return browser.downloads.download({ url, saveAs: false, filename });
@@ -915,18 +924,20 @@ __webpack_require__.r(__webpack_exports__);
 function noOriginalText(imageData) {
     return `Wasn't able to find the original image url at ${imageData.original.href} page.`;
 }
+function thumbnailSavedText(imageData) {
+    return `Thumbnail ${imageData.thumbnail.url} will be saved instead.`;
+}
 function noOriginalWrongMedia(imageData) {
     console.error(`
     ${noOriginalText(imageData)}
     Most likely ${imageData.original.href} refers to a full-flegged HTML page. Try setting a CSS selector for an original image for this website in the settings.
-    `);
+    ${thumbnailSavedText(imageData)}`);
 }
 function noOriginalWrongSelector(imageData, originalSelector) {
     console.error(`
     ${noOriginalText(imageData)}
     Provided CSS selector "${originalSelector}" for an original image wans't found at ${imageData.original.href} page.
-    Thumbnail ${imageData.thumbnail.url} will be saved instead.
-  `);
+    ${thumbnailSavedText(imageData)}`);
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
     noOriginalWrongMedia,

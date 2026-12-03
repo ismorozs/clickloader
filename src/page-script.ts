@@ -1,4 +1,7 @@
 import Messages from "@common/messages";
 import { switchClickHandler } from "@page/actions";
 
-Messages.switchClickHandler(switchClickHandler);
+if (!window.hasRun) {
+  Messages.switchClickHandler(switchClickHandler);
+  window.hasRun = true;
+}

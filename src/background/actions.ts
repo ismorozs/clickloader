@@ -64,16 +64,15 @@ export async function saveContent(data: IMessageSaveContent) {
   const [name] = getFileName(data, S_NAMING || saveNaming);
   const fileName = `${folderPath}${name}.${fileExtension}`;
 
-  let downloadId;
   try {
-    downloadId = await download(downloadUrl, fileName);
+    const downloadId = await download(downloadUrl, fileName);
+    const [{ mime }] = await browser.downloads.search({ id: downloadId });
+    if (mime.startsWith("text")) {
+      throw Error;
+    }
   } catch (e) {
-    downloadId = await download(thumbnail.url, fileName);
-  }
-  
-  const [{ mime }] = await browser.downloads.search({ id: downloadId });
-  if (mime === "text/html") {
     ThrowError.noOriginalWrongMedia(data);
+    await download(thumbnail.url, fileName);
   }
 }
 
@@ -106,6 +105,19 @@ export async function saveAllOriginalImagesRaw(
   }
   await MessagePopup.updateProgress({ count: 0 }, downloadTab.id);
   State.set({ isDownloadingInProgress: false });
+}
+
+export async function saveAllOriginalImagesAsArchive (
+  message: IMessageDownloadAllImagesRaw,
+) {
+  const { imagesData, downloadTab } = message
+    ? message
+    : {
+        imagesData: await updateAllOriginalUrls(await gatherAllThumbnails()),
+        downloadTab: await getCurrentTab(),
+      };
+
+  
 }
 
 async function download(url: string, filename: string) {
