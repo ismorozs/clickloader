@@ -129,9 +129,8 @@ __nested_webpack_require_11497__.r(__nested_webpack_exports__);
 /* harmony export */ });
 const browser = __nested_webpack_require_11497__(/*! webextension-polyfill/dist/browser-polyfill.min */ "./node_modules/webextension-polyfill/dist/browser-polyfill.min.js");
 const STOP_ACTION = `WEBEXTENSION_MESSAGES_STOP_COMMUNICATION`;
-const PAUSE_ACTION = `WEBEXTENSION_MESSAGES_PAUSE_COMMUNICATION`;
 const RESUME_ACTION = `WEBEXTENSION_MESSAGES_RESUME_COMMUNICATION`;
-const EMPTY_FN = () => { };
+const EMPTY_FN = () => Promise.resolve();
 const RESULT_PROMISES = {};
 const ACTIONS = {};
 browser.runtime.onMessage.addListener((message) => {
@@ -142,25 +141,32 @@ browser.runtime.onMessage.addListener((message) => {
         resumeListening(message.payload);
     }
 });
-function setupCommunication(actions, messagesId = generateId()) {
-    const answers = Object.fromEntries(actions.map((action) => [action, EMPTY_FN]));
-    const messages = Object.fromEntries(actions.map((action) => [
-        action,
-        (payload, tabId) => {
-            if (isFunction(payload) || isAsyncFunction(payload)) {
-                return (answers[action] = payload);
-            }
-            return sendMessageForResult(action, payload, messagesId, tabId);
-        },
+function setupCommunication(actions, id = generateId()) {
+    const [messagesNames, messagesId] = isArray(actions)
+        ? [actions, id]
+        : [[actions], actions];
+    const answers = Object.fromEntries(messagesNames.map((messagesName) => [messagesName, EMPTY_FN]));
+    const messages = Object.fromEntries(messagesNames.map((messagesName) => [
+        messagesName,
+        (payload, tabId) => addHandlerOrSendMessage(answers, messagesName, messagesId, payload, tabId),
     ]));
     ACTIONS[messagesId] = (message) => onMessage(message, answers);
     browser.runtime.onMessage.addListener(ACTIONS[messagesId]);
-    return {
-        ...messages,
+    const contorls = {
         stop: (bothSides) => stopListening(messagesId, bothSides),
-        pause: (bothSides) => pauseListening(messagesId, bothSides),
         resume: (bothSides) => resumeListening(messagesId, bothSides),
     };
+    return Object.assign(addHandlerOrSendMessage.bind(null, answers, Object.keys(messages)[0], messagesId), {
+        ...contorls,
+        $: contorls,
+        ...messages,
+    });
+}
+function addHandlerOrSendMessage(answers, messageName, messagesId, payload, tabId) {
+    if (isFunction(payload) || isAsyncFunction(payload)) {
+        answers[messageName] = payload;
+    }
+    return sendMessageForResult(messageName, payload, messagesId, tabId);
 }
 async function onMessage(message, actions = {}) {
     if (RESULT_PROMISES[message.resultId]) {
@@ -173,7 +179,9 @@ async function onMessage(message, actions = {}) {
     }
     if (actions[message.action]) {
         const answerFunction = actions[message.action].bind(null, message.payload);
-        const payload = isAsyncFunction(answerFunction) ? (await answerFunction()) : answerFunction();
+        const payload = isAsyncFunction(answerFunction)
+            ? await answerFunction()
+            : answerFunction();
         if (message.resultId) {
             sendMessage(message.action, payload, message.resultId, message.tabId, true);
         }
@@ -226,10 +234,6 @@ function getCurrentTab() {
     return browser.tabs.query({ active: true, currentWindow: true });
 }
 function stopListening(messagesId, bothSides) {
-    pauseListening(messagesId, bothSides);
-    delete ACTIONS[messagesId];
-}
-function pauseListening(messagesId, bothSides) {
     browser.runtime.onMessage.removeListener(ACTIONS[messagesId]);
     if (bothSides) {
         sendMessage(STOP_ACTION, messagesId);
@@ -251,6 +255,9 @@ function isFunction(obj) {
 }
 function isAsyncFunction(obj) {
     return getObjectType(obj) === "[object AsyncFunction]";
+}
+function isArray(obj) {
+    return getObjectType(obj) === "[object Array]";
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (setupCommunication);
 
@@ -274,6 +281,7 @@ __nested_webpack_exports__ = __nested_webpack_exports__["default"];
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   MessageGatherAllThumbnails: () => (/* binding */ MessageGatherAllThumbnails),
+/* harmony export */   MessagePopup: () => (/* binding */ MessagePopup),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var webextension_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-messages */ "../webextension-messages/dist/webextension-messages.js");
@@ -286,9 +294,12 @@ __webpack_require__.r(__webpack_exports__);
     "updateState",
     "setupGallery",
 ]));
-const MessageGatherAllThumbnails = webextension_messages__WEBPACK_IMPORTED_MODULE_0___default()([
-    "gatherAllThumbnails"
-], "gatherAllThumbnails");
+const MessageGatherAllThumbnails = webextension_messages__WEBPACK_IMPORTED_MODULE_0___default()("MessageGatherAllThumbnails");
+const MessagePopup = webextension_messages__WEBPACK_IMPORTED_MODULE_0___default()([
+    "build",
+    "updateProgress",
+    "stopDownloading"
+], "MessagePopup");
 
 
 /***/ },

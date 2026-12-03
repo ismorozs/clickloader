@@ -1,9 +1,9 @@
 const browser = require("webextension-polyfill");
 import createContextMenu from "webextension-contextmenu";
 
-import { COLLECTING_REASON } from "@common/consts";
-import State from "../common/state";
+import State from "@common/state";
 import { openSettings, openGalleryPage } from "./actions";
+import { getCurrentTab } from "./helpers";
 
 const EVENT_MEANINGS = {
   contextmenu: "Right-click",
@@ -34,7 +34,7 @@ function separator(str: number) {
   return `${Date.now()}${str}`;
 }
 
-export async function setupContextMenu() {
+export async function setupContextMenu(tab?: ITab) {
   const {
     active,
     saveFolders,
@@ -43,6 +43,11 @@ export async function setupContextMenu() {
     saveNaming,
     tryOriginal,
   } = State.get();
+  const { url } = tab || await getCurrentTab();
+  const [,,,specialNaming,specialFolder] = State.getSpecialRule(url);
+  
+  const currentSaveNaming = specialNaming || saveNaming;
+  const currentSaveFolder = `${saveFolder}${specialFolder ? specialFolder : ""}`
 
   const tryOriginalSubmenu = Object.fromEntries(
     TRY_ORIGINAL_STATES.map((title, i) => [
@@ -71,7 +76,7 @@ export async function setupContextMenu() {
     ]),
   );
 
-  const saveNamingSubmenu = Object.fromEntries(
+  const saveNamingSubmenu = specialNaming ? openSettings : Object.fromEntries(
     NAMING_STATES.map((naming) => [
       naming,
       [
@@ -90,9 +95,9 @@ export async function setupContextMenu() {
       [TITLE.SWITCH(active)]: onSwitchClicked.bind(null, !active),
       [TITLE.TRY_DOWNLOAD_ORIGINAL(tryOriginal)]: tryOriginalSubmenu,
       [separator(0)]: null,
-      [TITLE.FOLDER_SUBMENU(saveFolder)]: saveFoldersSubmenu,
+      [TITLE.FOLDER_SUBMENU(currentSaveFolder)]: saveFoldersSubmenu,
+      [TITLE.NAMING_SUBMENU(currentSaveNaming)]: saveNamingSubmenu,
       [TITLE.METHOD_SUBMENU(saveMethod)]: saveMehodSubmenu,
-      [TITLE.NAMING_SUBMENU(saveNaming)]: saveNamingSubmenu,
       [separator(1)]: null,
       [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAllSubmenu,
       [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,

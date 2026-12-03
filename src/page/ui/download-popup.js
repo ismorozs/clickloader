@@ -1,5 +1,3 @@
-const browser = require("webextension-polyfill/dist/browser-polyfill.min");
-
 import { EXTENSION_NAME, LOADING_ERROR_ADVICE, MESSAGES } from "../../common/consts";
 import { createElement, setText, prependLine } from "../../common/markup";
 
@@ -37,7 +35,7 @@ export default {
   inProgress: () => Popup.inProgress,
 }
 
-function buildPopup (totalCount) {
+function buildPopup ({ totalCount, onStop }) {
   const uid = Date.now();
 
   const container = createElement("div", "", [
@@ -47,7 +45,7 @@ function buildPopup (totalCount) {
   const stopDownloadingButton = createElement("button", STOP_BUTTON_TEXT.DEFAULT, [
     prefixClassName(uid, CLASSES.STOP_BUTTON),
   ]);
-  stopDownloadingButton.onclick = removePopup;
+  stopDownloadingButton.onclick = removePopup.bind(null, onStop);
   const progressContainer = createElement("div", "", [
     prefixClassName(uid, CLASSES.PROGRESS_CONTAINER),
   ]);
@@ -78,7 +76,7 @@ function buildPopup (totalCount) {
 
   const styles = createStyles(uid);
 
-  window.addEventListener("beforeunload", removePopup);
+  window.addEventListener("beforeunload", removePopup.bind(null, stop));
 
   document.body.appendChild(styles);
   document.body.appendChild(container);
@@ -93,14 +91,12 @@ function buildPopup (totalCount) {
   Popup.inProgress = true;
 }
 
-function removePopup() {
+function removePopup(sendStopMessage) {
   if (!Popup.container) {
     return;
   }
 
-  browser.runtime.sendMessage({
-    type: MESSAGES.STOP_DOWNLOADING,
-  });
+  sendStopMessage && sendStopMessage();
   Popup.downloadLeft = null;
   Popup.downloadingFile = null;
   Popup.errorContainer = null;

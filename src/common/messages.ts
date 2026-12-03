@@ -8,6 +8,10 @@ export default createMessages([
   "setupGallery",
 ]);
 
-export const MessageGatherAllThumbnails = createMessages([
-  "gatherAllThumbnails"
-], "gatherAllThumbnails");
+export const MessageGatherAllThumbnails = createMessages("MessageGatherAllThumbnails");
+
+export const MessagePopup = createMessages([
+  "build",
+  "updateProgress",
+  "stopDownloading"
+], "MessagePopup");

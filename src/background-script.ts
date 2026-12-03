@@ -4,17 +4,27 @@ import State from "@common/state";
 import { runUserScript } from "@background/actions";
 import { setupContextMenu } from "@background/context-menu";
 import "@background/message-answers";
+import { getCurrentTab } from "@background/helpers";
 
 browser.tabs.onRemoved.addListener(onTabRemoved);
-browser.tabs.onActivated.addListener(runUserScript);
+browser.tabs.onActivated.addListener(onTabActivated);
 browser.tabs.onUpdated.addListener(onTabUpdated);
 
 setupContextMenu();
 
+async function onTabActivated() {
+  const tab = await getCurrentTab();
+  const [,,, specialNaming, specialFolder] = State.getSpecialRule(tab.url);
+  if (specialNaming || specialFolder) {
+    await setupContextMenu(tab);
+  }
+  await runUserScript(tab);
+}
+
 async function onTabUpdated(tabId: number, changeInfo: Record<string, string>, tab: ITab) {
   if (tab.active && tab.status === "complete") {
     await onTabRemoved(tab.id);
-    runUserScript();
+    await runUserScript(tab);
   }
 }
 
@@ -24,7 +34,7 @@ async function onTabRemoved(tabId: number) {
   await State.set({ tabs });
 }
 
-State.onChange(["active", "saveMethod"], runUserScript);
+State.onChange(["active", "saveMethod"], async () => await runUserScript());
 
 State.onChange(
   [
@@ -35,5 +45,5 @@ State.onChange(
     "saveFolders",
     "tryOriginal",
   ],
-  setupContextMenu,
+  async () => await setupContextMenu(),
 );

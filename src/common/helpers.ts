@@ -1,5 +1,3 @@
-const browser = require('webextension-polyfill');
-
 import { MAX_FILE_NAME } from "./consts";
 
 export function removeForbiddenCharacters (str: string) {

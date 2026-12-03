@@ -9,6 +9,7 @@ module.exports = {
     "images-gallery": "./src/images-gallery/images-gallery.js",
     "gather-all-thumbnails": "./src/page/scripts/gather-all-thumbnails.ts",
     "get-original-url": "./src/page/scripts/get-original-url.ts",
+    "show-download-popup": "./src/page/scripts/show-download-popup.ts",
   },
 
   output: {
