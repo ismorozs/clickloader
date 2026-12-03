@@ -3,6 +3,7 @@ const browser = require("webextension-polyfill");
 import State from "@common/state";
 import { SCRIPTS, IMAGES_GALLERY_URL } from "@common/consts";
 import { executeScript, getCurrentTab } from "./helpers";
+import ThrowError from './errors';
 import {
   extractExtension,
   isHTTPUrl,
@@ -13,7 +14,6 @@ import Messages, {
   MessageGatherAllThumbnails,
   MessagePopup,
 } from "@common/messages";
-// import { sendOriginalNotFoundError } from "./actions/error";
 
 const SETTINGS_PAGE_URL = "/options/options.html";
 
@@ -55,23 +55,25 @@ export async function saveContent(data: IMessageSaveContent) {
     !original.url &&
     isValidUrl(original.href)
   ) {
-    originalUrl = await getOriginalUrl(original.href);
+    originalUrl = await getOriginalUrl(data);
   }
 
-  console.log(saveFolder, S_FOLDER_NAME)
   const folderPath = `${saveFolder ? saveFolder + "/" : ""}${S_FOLDER_NAME}/`.replace(/\/+/g, "/");
-  console.log(folderPath)
   const downloadUrl = originalUrl || thumbnail.url;
   const fileExtension = extractExtension(downloadUrl);
   const [name] = getFileName(data, S_NAMING || saveNaming);
   const fileName = `${folderPath}${name}.${fileExtension}`;
 
-  console.log(downloadUrl, fileName)
-
+  let downloadId;
   try {
-    await download(downloadUrl, fileName);
+    downloadId = await download(downloadUrl, fileName);
   } catch (e) {
-    await download(thumbnail.url, fileName);
+    downloadId = await download(thumbnail.url, fileName);
+  }
+  
+  const [{ mime }] = await browser.downloads.search({ id: downloadId });
+  if (mime === "text/html") {
+    ThrowError.noOriginalWrongMedia(data);
   }
 }
 
@@ -107,39 +109,42 @@ export async function saveAllOriginalImagesRaw(
 }
 
 async function download(url: string, filename: string) {
-  await browser.downloads.download({ url, saveAs: false, filename });
+  return browser.downloads.download({ url, saveAs: false, filename });
 }
 
-export async function getOriginalUrl(originalHref: string) {
-  const [, , S_ORIGINAL_SELECTOR, , , S_FOCUS_REQUIRED] = State.getSpecialRule(originalHref);
+async function getOriginalUrl(imageData: IImageFullData) {
+  const [, , originalSelector, , , isFocusOnTabRequired] = State.getSpecialRule(imageData.original.href);
   const { id } = await getCurrentTab();
 
   let originalUrl;
 
-  console.log(S_ORIGINAL_SELECTOR, S_FOCUS_REQUIRED);
-
-  if (S_ORIGINAL_SELECTOR) {
+  if (originalSelector) {
     try {
       var newTab = await browser.tabs.create({
-        url: originalHref,
-        active: !!S_FOCUS_REQUIRED,
+        url: imageData.original.href,
+        active: !!isFocusOnTabRequired,
       });
       await executeScript(newTab.id, SCRIPTS.GET_ORIGINAL_IMAGE_URL);
       originalUrl = await Messages.getOriginalImageUrl(
-        S_ORIGINAL_SELECTOR,
+        originalSelector,
         newTab.id,
       );
-    } catch (e) {
-      originalUrl = originalHref;
-      console.error(e);
-    } finally {
-      if (S_FOCUS_REQUIRED) {
+      
+      if (!originalUrl) {
+        ThrowError.noOriginalWrongSelector(imageData, originalSelector);
+        return imageData.original.url;
+      }
+
+      if (isFocusOnTabRequired) {
         browser.tabs.update(id, { active: true });
       }
       browser.tabs.remove([newTab.id]);
+    } catch (e) {
+      originalUrl = imageData.thumbnail.url;
+      ThrowError.noOriginalWrongSelector(imageData, originalSelector);
     }
   } else {
-    originalUrl = originalHref;
+    originalUrl = imageData.original.href;
   }
 
   return originalUrl;
@@ -152,7 +157,7 @@ async function updateAllOriginalUrls(
   for (let i = 0; i < imagesData.length; i++) {
     const { original } = imagesData[i];
     if (!original.url || forceUpdate) {
-      original.url = await getOriginalUrl(original.href);
+      original.url = await getOriginalUrl(imagesData[i]);
     }
   }
 
