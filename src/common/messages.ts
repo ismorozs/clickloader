@@ -1,4 +1,4 @@
-import createMessages from "webextension-messages";
+import createMessages from "webextension-messages/min";
 
 export default createMessages([
   "switchClickHandler",
@@ -11,7 +11,8 @@ export default createMessages([
 export const MessageGatherAllThumbnails = createMessages("MessageGatherAllThumbnails");
 
 export const MessagePopup = createMessages([
-  "build",
-  "updateProgress",
-  "stopDownloading"
+  "update",
+  "showDownload",
+  "stopDownloading",
+  "openSettings",
 ], "MessagePopup");

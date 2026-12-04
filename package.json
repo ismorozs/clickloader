@@ -21,7 +21,7 @@
     "ignore-loader": "0.1.2",
     "jszip": "3.10.1",
     "minimizer-webpack-plugin": "5.6.1",
-    "simple-els": "^0.33.3346",
+    "simple-els": "file:../simple-els",
     "ts-loader": "9.6.2",
     "typescript": "6.0.3",
     "varstor": "0.6.66",

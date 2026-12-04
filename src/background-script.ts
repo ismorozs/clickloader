@@ -1,6 +1,6 @@
 const browser = require("webextension-polyfill");
 
-import State from "@common/state";
+import State, { getPageRules } from "@common/state";
 import { runUserScript } from "@background/actions";
 import { setupContextMenu } from "@background/context-menu";
 import "@background/message-answers";
@@ -14,8 +14,8 @@ setupContextMenu();
 
 async function onTabActivated() {
   const tab = await getCurrentTab();
-  const [,,, specialNaming, specialFolder] = State.getSpecialRule(tab.url);
-  if (specialNaming || specialFolder) {
+  const pageRule = getPageRules(tab.url);
+  if (pageRule.naming || pageRule.folder) {
     await setupContextMenu(tab);
   }
   await runUserScript(tab);

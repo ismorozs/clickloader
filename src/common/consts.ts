@@ -1,4 +1,5 @@
-export const EXTENSION_NAME = "clickloader";
+export const EXTENSION_TECH_NAME = "clickloader";
+export const EXTENSION_NAME = "Save on Click";
 
 export const MAX_FILE_NAME = 100;
 
@@ -6,26 +7,16 @@ export const SCRIPTS = {
   PAGE: "/page-script.js",
   GATHER_ALL_THUMBNAILS: "/gather-all-thumbnails.js",
   GET_ORIGINAL_IMAGE_URL: "/get-original-url.js",
-  SHOW_DOWNLOAD_POPUP: "/show-download-popup.js"
+  SHOW_POPUP: "/show-popup.js",
+  DOWNLOAD_ALL_AS_ARCHIVE: "/download-all-as-archive.js",
 };
 
-export const IMAGES_GALLERY_URL = "/images-gallery/index.html";
-
-export const ERRORS = {
-  INVALID_URL: "Invalid URL",
-};
-
-export const CHARACTERS = {
-  TAB: "\t",
-  NL: "\n",
-};
-
-export const DEBUG_FILENAME = "image_urls.txt";
-
-export const DOWNLOAD_STATUS = {
-  DOWNLAODING: "Downloading: ",
-  PREPARING: "Preparing: ",
+export const PAGES = {
+  SETTINGS: "/options/options.html",
+  IMAGES_GALLERY:"/images-gallery/index.html",
 }
 
-export const LOADING_ERROR_ADVICE =
-  "(Try downloading from the gallery. Browser console may have more information)";
+export const DELIMITER = {
+  H: "\t",
+  V: "\n",
+};

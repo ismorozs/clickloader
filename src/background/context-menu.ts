@@ -1,8 +1,8 @@
 const browser = require("webextension-polyfill");
 import createContextMenu from "webextension-contextmenu";
 
-import State from "@common/state";
-import { openSettings, openGalleryPage } from "./actions";
+import State, { getPageRules } from "@common/state";
+import { openSettings, openGalleryPage, downloadAllOriginalImages } from "./actions";
 import { getCurrentTab } from "./helpers";
 
 const EVENT_MEANINGS = {
@@ -13,11 +13,11 @@ const EVENT_MEANINGS = {
 
 const TRY_ORIGINAL_STATES = ["Disabled", "Download original"];
 const NAMING_STATES = ["Title", "URL", "Original"];
-const DOWNLOAD_ALL_OPTIONS = ["Raw", "As archive"];
+const DOWNLOAD_ALL_OPTIONS = ["As archive", "Raw"];
 
 const TITLE = {
-  MAIN: (isActive: boolean, isTryOriginal: boolean) =>
-    `Save on Click ${isActive ? "(active)" : ""} ${isTryOriginal ? "(+)" : ""}`,
+  MAIN: (isActive: boolean) =>
+    `Save on Click ${isActive ? "(active)" : ""}`,
   SWITCH: (isActive: boolean) => (isActive ? "Disable" : "Enable"),
   FOLDER_SUBMENU: (currentFolder: string) => "Save folder: /" + currentFolder,
   METHOD_SUBMENU: (currentMethod: string) =>
@@ -41,23 +41,12 @@ export async function setupContextMenu(tab?: ITab) {
     saveFolder,
     saveMethod,
     saveNaming,
-    tryOriginal,
   } = State.get();
   const { url } = tab || await getCurrentTab();
-  const [,,,specialNaming,specialFolder] = State.getSpecialRule(url);
+  const pageRules = getPageRules(url);
   
-  const currentSaveNaming = specialNaming || saveNaming;
-  const currentSaveFolder = `${saveFolder}${specialFolder ? specialFolder : ""}`
-
-  const tryOriginalSubmenu = Object.fromEntries(
-    TRY_ORIGINAL_STATES.map((title, i) => [
-      title,
-      [
-        (i === 0 && !tryOriginal) || (i === 1 && tryOriginal) ? [true] : [],
-        changeTryDownloadOriginal.bind(null, !!i),
-      ],
-    ]),
-  );
+  const currentSaveNaming = pageRules.naming || saveNaming;
+  const currentSaveFolder = `${saveFolder}${pageRules.folder ? pageRules.folder : ""}`
 
   const saveFoldersSubmenu = Object.fromEntries(
     saveFolders.map((folder: string) => [
@@ -76,7 +65,7 @@ export async function setupContextMenu(tab?: ITab) {
     ]),
   );
 
-  const saveNamingSubmenu = specialNaming ? openSettings : Object.fromEntries(
+  const saveNamingSubmenu = pageRules.naming ? openSettings : Object.fromEntries(
     NAMING_STATES.map((naming) => [
       naming,
       [
@@ -91,16 +80,15 @@ export async function setupContextMenu(tab?: ITab) {
   );
 
   await createContextMenu({
-    [TITLE.MAIN(active, tryOriginal)]: {
+    [TITLE.MAIN(active)]: {
       [TITLE.SWITCH(active)]: onSwitchClicked.bind(null, !active),
-      [TITLE.TRY_DOWNLOAD_ORIGINAL(tryOriginal)]: tryOriginalSubmenu,
       [separator(0)]: null,
       [TITLE.FOLDER_SUBMENU(currentSaveFolder)]: saveFoldersSubmenu,
       [TITLE.NAMING_SUBMENU(currentSaveNaming)]: saveNamingSubmenu,
       [TITLE.METHOD_SUBMENU(saveMethod)]: saveMehodSubmenu,
       [separator(1)]: null,
       [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAllSubmenu,
-      [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,
+      // [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,
       [separator(2)]: null,
       [TITLE.SETTINGS]: openSettings,
     },
@@ -132,7 +120,5 @@ function openPagePictures() {
 }
 
 function downloadAll(downloadIdx: number) {
-  // downloadIdx == 1
-  //   ? prepareForGalleryPage(COLLECTING_REASON.DOWNLOAD_ON_SITE_AS_ARCHIVE)
-  //   : prepareForGalleryPage(COLLECTING_REASON.DOWNLOAD_ON_SITE_RAW);
+  downloadAllOriginalImages(!!downloadIdx)
 }

@@ -1,26 +1,30 @@
 function noOriginalText (imageData: IImageFullData) {
-  return `Wasn't able to find the original image url at ${imageData.original.href} page.`;
+  return [`Original image was not found on`, imageData.original.href, "Thumbnail will be saved instead", imageData.thumbnail.url];
 }
 
-function thumbnailSavedText (imageData: IImageFullData) {
-  return `Thumbnail ${imageData.thumbnail.url} will be saved instead.`;
+function notMediaTip (imageData: IImageFullData) {
+  return [`The thumbnail link most likely points to a full HTML page. Try setting a CSS selector for an original image on that page`]
 }
 
-function noOriginalWrongMedia (imageData: IImageFullData) {
-  console.error(`
-    ${noOriginalText(imageData)}
-    Most likely ${imageData.original.href} refers to a full-flegged HTML page. Try setting a CSS selector for an original image for this website in the settings.
-    ${thumbnailSavedText(imageData)}`);
+function wrongSelectorTip (imageData: IImageFullData) {
+  return [`Could not find a media element matching the provided CSS selector "${imageData.original.selector}" on the page`]
 }
 
-function noOriginalWrongSelector (imageData: IImageFullData, originalSelector: string) {
-  console.error(`
-    ${noOriginalText(imageData)}
-    Provided CSS selector "${originalSelector}" for an original image wans't found at ${imageData.original.href} page.
-    ${thumbnailSavedText(imageData)}`)
+function noOriginalNotMedia (imageData: IImageFullData) {
+  return {
+    text: noOriginalText(imageData),
+    subtext: notMediaTip(imageData),
+  };
+}
+
+function noOriginalWrongSelector (imageData: IImageFullData) {
+  return {
+    text: noOriginalText(imageData),
+    subtext: wrongSelectorTip(imageData),
+  }
 }
 
 export default {
-  noOriginalWrongMedia,
+  noOriginalNotMedia,
   noOriginalWrongSelector
 }

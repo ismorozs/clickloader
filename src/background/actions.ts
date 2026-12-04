@@ -1,25 +1,23 @@
 const browser = require("webextension-polyfill");
+const JSZip = require("jszip");
 
-import State from "@common/state";
-import { SCRIPTS, IMAGES_GALLERY_URL } from "@common/consts";
-import { executeScript, getCurrentTab } from "./helpers";
-import ThrowError from './errors';
+import State, { isDownloadingInProgress } from "@common/state";
+import { SCRIPTS, PAGES } from "@common/consts";
 import {
-  extractExtension,
-  isHTTPUrl,
-  getFileName,
-  isValidUrl,
-} from "@common/helpers";
-import Messages, {
-  MessageGatherAllThumbnails,
-  MessagePopup,
-} from "@common/messages";
-
-const SETTINGS_PAGE_URL = "/options/options.html";
+  executeScript,
+  getCurrentTab,
+  prepareDownloadingArgs,
+  updateAllOriginalUrls,
+  gatherAllThumbnails,
+} from "./helpers";
+import Errors from "./errors";
+import { isHTTPUrl } from "@common/helpers";
+import Messages from "@common/messages";
+import { updatePopup, updatePopupLog, updatePopupLoading } from "./messages";
 
 export async function runUserScript(currentTab?: ITab) {
   const { active, saveMethod, tabs } = State.get();
-  const { id, url } = currentTab || await getCurrentTab();
+  const { id, url } = currentTab || (await getCurrentTab());
 
   if (!isHTTPUrl(url)) {
     return;
@@ -44,157 +42,132 @@ export async function runUserScript(currentTab?: ITab) {
 }
 
 export async function saveContent(data: IMessageSaveContent) {
-  const { thumbnail, original, forceOriginal } = data;
-  const { saveNaming, saveFolder, tryOriginal } = State.get();
-  const [, , , S_NAMING, S_FOLDER_NAME] = State.getSpecialRule(thumbnail.href);
+  const { downloadUrl, fullFileName, fileName } =
+    await prepareDownloadingArgs(data);
 
-  let originalUrl = original.url;
-
-  if (
-    (tryOriginal || forceOriginal) &&
-    !original.url &&
-    isValidUrl(original.href)
-  ) {
-    originalUrl = await getOriginalUrl(data);
-  }
-
-  const folderPath = `${saveFolder ? saveFolder + "/" : ""}${S_FOLDER_NAME}/`.replace(/\/+/g, "/");
-  const downloadUrl = originalUrl || thumbnail.url;
-  const fileExtension = extractExtension(downloadUrl);
-  const [name] = getFileName(data, S_NAMING || saveNaming);
-  const fileName = `${folderPath}${name}.${fileExtension}`;
-
+  let downloadId;
   try {
-    const downloadId = await download(downloadUrl, fileName);
+    downloadId = await download(downloadUrl, fullFileName);
     const [{ mime }] = await browser.downloads.search({ id: downloadId });
     if (mime.startsWith("text")) {
       throw Error;
     }
   } catch (e) {
-    ThrowError.noOriginalWrongMedia(data);
-    await download(thumbnail.url, fileName);
+    updatePopupLog({ ...Errors.noOriginalNotMedia(data) });
+    downloadId = await download(data.thumbnail.url, fullFileName);
   }
+
+  updatePopupLog({ downloadId, text: [fileName] });
 }
 
-export async function saveAllOriginalImagesRaw(
-  message: IMessageDownloadAllImagesRaw,
+export async function downloadAllOriginalImages(
+  raw?: boolean,
+  message?: IMessageDownloadAllImagesRaw,
 ) {
   const { imagesData, downloadTab } = message
     ? message
     : {
-        imagesData: await updateAllOriginalUrls(await gatherAllThumbnails()),
+        imagesData: await gatherAllThumbnails(),
         downloadTab: await getCurrentTab(),
       };
 
-  State.set({ isDownloadingInProgress: true });
+  await updateAllOriginalUrls(imagesData, downloadTab);
 
-  await executeScript(downloadTab.id, SCRIPTS.SHOW_DOWNLOAD_POPUP);
-  await MessagePopup.build({ totalCount: imagesData.length }, downloadTab.id);
+  raw
+    ? await downloadAllOriginalImagesRaw({ imagesData, downloadTab })
+    : await downloadAllOriginalImagesAsArchive({ imagesData, downloadTab });
+}
+
+async function downloadAllOriginalImagesRaw(
+  message: IMessageDownloadAllImagesRaw,
+) {
+  const { imagesData, downloadTab } = message;
+
+  isDownloadingInProgress(downloadTab.id, true);
 
   for (let i = 0; i < imagesData.length; i++) {
-    const { isDownloadingInProgress } = State.get();
     const imageData = imagesData[i];
 
-    if (isDownloadingInProgress) {
-      await saveContent({ ...imageData, forceOriginal: true });
-      await MessagePopup.updateProgress(
-        { count: i + 1, href: imageData.original.href },
-        downloadTab.id,
+    if (isDownloadingInProgress(downloadTab.id)) {
+      await updatePopupLoading(
+        `Downloading: ${imageData.original.url}`,
+        i + 1,
+        imagesData.length,
+        downloadTab,
       );
+      await saveContent({ ...imageData });
     }
   }
-  await MessagePopup.updateProgress({ count: 0 }, downloadTab.id);
-  State.set({ isDownloadingInProgress: false });
+
+  isDownloadingInProgress(downloadTab.id, false);
 }
 
-export async function saveAllOriginalImagesAsArchive (
+async function downloadAllOriginalImagesAsArchive(
   message: IMessageDownloadAllImagesRaw,
 ) {
-  const { imagesData, downloadTab } = message
-    ? message
-    : {
-        imagesData: await updateAllOriginalUrls(await gatherAllThumbnails()),
-        downloadTab: await getCurrentTab(),
-      };
+  const { imagesData, downloadTab } = message;
 
-  
+  isDownloadingInProgress(downloadTab.id, true);
+
+  const zip = new JSZip();
+
+  var args;
+  for (let i = 0; i < imagesData.length; i++) {
+    if (isDownloadingInProgress(downloadTab.id)) {
+      const imageData = imagesData[i];
+      await updatePopupLoading(
+        `Downloading: ${imageData.original.url}`,
+        i + 1,
+        imagesData.length,
+        downloadTab,
+      );
+      args = await prepareDownloadingArgs(imageData, `${i + 1}. `);
+      const file = await fetch(args.downloadUrl).then((res) =>
+        res.arrayBuffer(),
+      );
+      zip.file(args.fileName, file);
+    }
+  }
+
+  const zipData = await zip.generateAsync({
+    type: "blob",
+    streamFiles: true,
+  });
+
+  const downloadId = await download(
+    URL.createObjectURL(zipData),
+    `${args!.fullFileName}.zip`,
+  );
+  await updatePopupLog({ downloadId, text: [`${args!.fileName}.zip`] });
+  await updatePopup({ total: 0 }, downloadTab);
+
+  isDownloadingInProgress(downloadTab.id, false);
 }
 
 async function download(url: string, filename: string) {
   return browser.downloads.download({ url, saveAs: false, filename });
 }
 
-async function getOriginalUrl(imageData: IImageFullData) {
-  const [, , originalSelector, , , isFocusOnTabRequired] = State.getSpecialRule(imageData.original.href);
-  const { id } = await getCurrentTab();
+export function openSettings(message: IMessageOpenSettings) {
+  browser.tabs.create({ active: true, url: PAGES.SETTINGS });
 
-  let originalUrl;
-
-  if (originalSelector) {
-    try {
-      var newTab = await browser.tabs.create({
-        url: imageData.original.href,
-        active: !!isFocusOnTabRequired,
-      });
-      await executeScript(newTab.id, SCRIPTS.GET_ORIGINAL_IMAGE_URL);
-      originalUrl = await Messages.getOriginalImageUrl(
-        originalSelector,
-        newTab.id,
-      );
-      
-      if (!originalUrl) {
-        ThrowError.noOriginalWrongSelector(imageData, originalSelector);
-        return imageData.original.url;
-      }
-
-      if (isFocusOnTabRequired) {
-        browser.tabs.update(id, { active: true });
-      }
-      browser.tabs.remove([newTab.id]);
-    } catch (e) {
-      originalUrl = imageData.thumbnail.url;
-      ThrowError.noOriginalWrongSelector(imageData, originalSelector);
-    }
-  } else {
-    originalUrl = imageData.original.href;
+  if (message) {
+    // Messages.predefineSpecialRule
   }
-
-  return originalUrl;
-}
-
-async function updateAllOriginalUrls(
-  imagesData: IImageFullData[],
-  forceUpdate?: boolean,
-) {
-  for (let i = 0; i < imagesData.length; i++) {
-    const { original } = imagesData[i];
-    if (!original.url || forceUpdate) {
-      original.url = await getOriginalUrl(imagesData[i]);
-    }
-  }
-
-  return imagesData;
-}
-
-export function openSettings() {
-  browser.tabs.create({ active: true, url: SETTINGS_PAGE_URL });
-}
-
-async function gatherAllThumbnails() {
-  const { id, url } = await getCurrentTab();
-  const [, thumbnailSelector] = State.getSpecialRule(url);
-  await executeScript(id, SCRIPTS.GATHER_ALL_THUMBNAILS);
-  return MessageGatherAllThumbnails({ thumbnailSelector });
 }
 
 export async function openGalleryPage() {
   const imagesTab = await getCurrentTab();
   const imagesData = await gatherAllThumbnails();
-  
+
   const galleryTab = await browser.tabs.create({
     active: true,
-    url: IMAGES_GALLERY_URL,
+    url: PAGES.IMAGES_GALLERY,
   });
 
   Messages.setupGallery({ imagesTab, imagesData }, galleryTab.id);
+}
+
+export function showDownload({ downloadId }: IMessageShowDownload) {
+  browser.downloads.show(downloadId);
 }

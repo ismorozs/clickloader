@@ -1,6 +1,6 @@
 import Messages, { MessagePopup } from '@common/messages';
-import State from "@common/state";
-import { saveContent } from './actions';
+import State, { isDownloadingInProgress } from "@common/state";
+import { openSettings, saveContent, showDownload } from './actions';
 
 Messages.saveContent(saveContent);
 Messages.updateState(async (state: IMessageNewState) => {
@@ -11,4 +11,6 @@ Messages.updateState(async (state: IMessageNewState) => {
   State.set(state);
 });
 
-MessagePopup.stopDownloading(() => State.set({ isDownloadingInProgress: false }));
+MessagePopup.stopDownloading(({ id }: IMessageStopDownloading) => isDownloadingInProgress(id, false));
+MessagePopup.showDownload(showDownload);
+MessagePopup.openSettings(openSettings);

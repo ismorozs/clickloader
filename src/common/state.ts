@@ -1,17 +1,9 @@
-import Varstor from 'varstor/webextension';
-
-
-const EXTENSION_NAME = 'Save on Click';
+import Varstor from "varstor/webextension";
+import { EXTENSION_NAME } from "./consts";
 
 await Varstor.add({
   active: false,
   tabs: {},
-  isDownloadingInProgress: false,
-  galleryImagesTab: null,
-  galleryData: null,
-  thumbsCount: 0,
-  isNoThumbCase: false,
-  savedOriginalUrls: [],
 });
 
 await Varstor.addPersistent({
@@ -23,19 +15,48 @@ await Varstor.addPersistent({
   specialRules: [["", "", "", "", ""]],
 });
 
-function getSpecialRule(url: string) {
+export function getPageRules(url: string): ISpecialRule {
   const { specialRules } = Varstor.get();
   for (const params of specialRules) {
     if (url.startsWith(params[0])) {
-      return params;
+      return {
+        url: params[0],
+        thumbnailSelector: params[1],
+        originalSelector: params[2],
+        naming: params[3],
+        folder: params[4],
+        isFocusOnTabRequired: params[5],
+      };
     }
   }
 
-  return [];
+  return {} as ISpecialRule;
 }
+
+export function isDownloadingInProgress(id: number, boolean?: boolean) {
+  return getTabStatus(id, "isDownloadingInProgress", boolean);
+}
+
+export function getTabStatus (id: number, prop: string, boolean?: boolean) {
+  const { tabs } = Varstor.get();
+  if (!tabs[id]) {
+    tabs[id] = {};
+  }
+
+  if (typeof boolean === "boolean") {
+    tabs[id][prop] = boolean
+    Varstor.set({ tabs });
+  }
+
+  return tabs[id][prop];
+}
+
+export const isScriptUsed = getTabStatus;
 
 export default {
   ...Varstor,
-  getSpecialRule,
+  isDownloadingInProgress,
+  getPageRules,
+  isScriptUsed: getTabStatus,
   rootFolder: () => EXTENSION_NAME + "/",
 };

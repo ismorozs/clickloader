@@ -9,6 +9,7 @@ import {
   setupEventHandler,
   downloadFile,
 } from "@common/markup";
+import { DELIMITER } from '@common/consts';
 
 const NEW_FOLDER_INPUT = document.querySelector('.newFolder');
 const FOLDERS_LIST = document.querySelector('.saveFoldersList');
@@ -18,17 +19,17 @@ const UPLOAD_RULES_INPUT = document.querySelector(".uploadRulesInput");
 const RULES_KEYS = ['url', 'thumbImg', 'image', 'naming', 'folder'];
 const NAMING_OPTIONS = ['Title', 'URL', 'Original'];
 
-function init () {
-  setupEventHandler(FOLDERS_LIST, 'click', handleFolder);
-  setupEventHandler(SPECIAL_RULES_LIST, 'click', handleSpecialRules);
-  setupEventHandler('.addNew', 'click', saveNewFolder);
-  setupEventHandler(".saveRulesButton", "click", saveSpecialRules);
-  setupEventHandler(".downloadRules", "click", downloadSpecialRules);
-  setupEventHandler(".uploadRulesButton", "click", () => UPLOAD_RULES_INPUT.click());
-  setupEventHandler(UPLOAD_RULES_INPUT, "change", uploadSpecialRules);
+setupEventHandler(FOLDERS_LIST, "click", handleFolder);
+setupEventHandler(SPECIAL_RULES_LIST, "click", handleSpecialRules);
+setupEventHandler(".addNew", "click", saveNewFolder);
+setupEventHandler(".saveRulesButton", "click", saveSpecialRules);
+setupEventHandler(".downloadRules", "click", downloadSpecialRules);
+setupEventHandler(".uploadRulesButton", "click", () =>
+  UPLOAD_RULES_INPUT.click(),
+);
+setupEventHandler(UPLOAD_RULES_INPUT, "change", uploadSpecialRules);
 
-  setupOptions();
-}
+setupOptions();
 
 async function setupOptions () {
   await setupFoldersList();
@@ -191,7 +192,7 @@ function downloadSpecialRules () {
   const newSpecialRules = saveSpecialRules();
 
   const text = newSpecialRules.reduce(
-    (a, str) => a + str.join("\t") + "\n",
+    (a, str) => a + str.join(DELIMITER.H) + DELIMITER.V,
     "",
   );
 
@@ -201,7 +202,7 @@ function downloadSpecialRules () {
 function uploadSpecialRules (e) {
   const reader = new FileReader();
   reader.addEventListener("load", () => {
-    const specialRules = reader.result.split("\n").map((str) => str.split("\t"));
+    const specialRules = reader.result.split(DELIMITER.V).map((str) => str.split(DELIMITER.H));
     specialRules.pop();
     State.set({ specialRules });
   });
@@ -219,5 +220,3 @@ State.onChange(["saveFolders", "specialRules"], () => {
   setupFoldersList();
   setupSpecialRules();
 });
-
-export default init;
