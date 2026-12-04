@@ -1,6 +1,6 @@
 import Varstor from "varstor";
 import create from "simple-els";
-import { MessagePopup } from "@common/messages";
+import { MessagePopup } from "@common/messages/popup";
 import { EXTENSION_NAME } from "@common/consts";
 
 const LogItem = create(

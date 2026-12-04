@@ -1,7 +1,7 @@
 const browser = require("webextension-polyfill");
 const JSZip = require("jszip");
 
-import State, { isDownloadingInProgress } from "@common/state";
+import State, { isDownloadingInProgress, isScriptUsed } from "@common/state";
 import { SCRIPTS, PAGES } from "@common/consts";
 import {
   executeScript,
@@ -24,12 +24,13 @@ export async function runUserScript(currentTab?: ITab) {
   }
 
   const tab = tabs[id];
-  if (!tab) {
+  if (!isScriptUsed(id, SCRIPTS.PAGE)) {
     if (!active) {
       return false;
     }
 
     await executeScript(id, SCRIPTS.PAGE);
+    isScriptUsed(id, SCRIPTS.PAGE, true);
   }
 
   if (tab && tab.active === active && tab.saveMethod === saveMethod) {
@@ -122,10 +123,17 @@ async function downloadAllOriginalImagesAsArchive(
         downloadTab,
       );
       args = await prepareDownloadingArgs(imageData, `${i + 1}. `);
-      const file = await fetch(args.downloadUrl).then((res) =>
-        res.arrayBuffer(),
-      );
-      zip.file(args.fileName, file);
+      let fileExtension = "";
+      let response = await fetch(args.downloadUrl);
+      const { type } = await response.clone().blob();
+
+      if (type.startsWith("text")) {
+        response = await fetch(imageData.thumbnail.url);
+        fileExtension = `.${args.thumbnailExtension}`;
+      }
+
+      const file = await response.arrayBuffer();
+      zip.file(`${args.fileName}${fileExtension}`, file);
     }
   }
 

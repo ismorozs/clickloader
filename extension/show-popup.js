@@ -1299,30 +1299,20 @@ const DELIMITER = {
 
 /***/ },
 
-/***/ "./src/common/messages.ts"
-/*!********************************!*\
-  !*** ./src/common/messages.ts ***!
-  \********************************/
+/***/ "./src/common/messages/popup.ts"
+/*!**************************************!*\
+  !*** ./src/common/messages/popup.ts ***!
+  \**************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   MessageGatherAllThumbnails: () => (/* binding */ MessageGatherAllThumbnails),
-/* harmony export */   MessagePopup: () => (/* binding */ MessagePopup),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */   MessagePopup: () => (/* binding */ MessagePopup)
 /* harmony export */ });
 /* harmony import */ var webextension_messages_min__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-messages/min */ "../webextension-messages/dist/webextension-messages.min.js");
 /* harmony import */ var webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_messages_min__WEBPACK_IMPORTED_MODULE_0__);
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default()([
-    "switchClickHandler",
-    "getOriginalImageUrl",
-    "saveContent",
-    "updateState",
-    "setupGallery",
-]));
-const MessageGatherAllThumbnails = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default()("MessageGatherAllThumbnails");
 const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default()([
     "update",
     "showDownload",
@@ -1344,7 +1334,7 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages */ "./src/common/messages.ts");
+/* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _page_ui_popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/ui/popup */ "./src/page/ui/popup.js");
 
 
@@ -1358,7 +1348,7 @@ await varstor__WEBPACK_IMPORTED_MODULE_0___default().add({
     total: 0,
     isDownloading: false,
 });
-_common_messages__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.update((newState) => {
+_common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.update((newState) => {
     if (newState.log) {
         const { log } = varstor__WEBPACK_IMPORTED_MODULE_0___default().get();
         newState.log = log.concat(newState.log);
@@ -2046,7 +2036,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/messages */ "./src/common/messages.ts");
+/* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
 
 
@@ -2076,7 +2066,7 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
     textContainer_click: (e, { get }) => {
       const { downloadId } = get();
       if (get().downloadId) {
-        _common_messages__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.showDownload({ downloadId });
+        _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.showDownload({ downloadId });
         return;
       }
     },
@@ -2088,7 +2078,7 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
         ? subtext.map((text) => `<span>${text}</span>`).join("</br>")
         : "",
     subtext_style: (subtext) => ({ display: subtext ? "block" : "none" }),
-    subtext_click: () => _common_messages__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.openSettings(),
+    subtext_click: () => _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.openSettings(),
   },
   `.item {
       padding: 5px;
@@ -2167,7 +2157,7 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
     },
     stop_click: (e, { get }) => {
       const { id } = get();
-      _common_messages__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.stopDownloading({ id });
+      _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.stopDownloading({ id });
       varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ total: 0 });
     },
     onChange: (changes, { set }) => {

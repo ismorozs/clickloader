@@ -1,7 +1,7 @@
-import State, { isScriptUsed } from "@common/state";
-import { MessagePopup } from "@common/messages";
+import { MessagePopup } from "@common/messages/popup";
 import { executeScript, getCurrentTab } from "./helpers";
 import { SCRIPTS } from "@common/consts";
+import { isScriptUsed } from "@common/state";
 
 export async function updatePopupLog(
   {
@@ -50,6 +50,6 @@ export async function updatePopup(
     await executeScript(id, SCRIPTS.SHOW_POPUP);
     isScriptUsed(id, SCRIPTS.SHOW_POPUP, true);
   }
-
+  
   return MessagePopup.update({ ...newState, id, open: true }, id);
 }

@@ -201,17 +201,15 @@ function prependLine(domNode, text) {
 
 /***/ },
 
-/***/ "./src/common/messages.ts"
-/*!********************************!*\
-  !*** ./src/common/messages.ts ***!
-  \********************************/
+/***/ "./src/common/messages/index.ts"
+/*!**************************************!*\
+  !*** ./src/common/messages/index.ts ***!
+  \**************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   MessageGatherAllThumbnails: () => (/* binding */ MessageGatherAllThumbnails),
-/* harmony export */   MessagePopup: () => (/* binding */ MessagePopup),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var webextension_messages_min__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-messages/min */ "../webextension-messages/dist/webextension-messages.min.js");
@@ -224,13 +222,6 @@ __webpack_require__.r(__webpack_exports__);
     "updateState",
     "setupGallery",
 ]));
-const MessageGatherAllThumbnails = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default()("MessageGatherAllThumbnails");
-const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default()([
-    "update",
-    "showDownload",
-    "stopDownloading",
-    "openSettings",
-], "MessagePopup");
 
 
 /***/ },
@@ -1079,7 +1070,7 @@ __nested_webpack_exports__ = __nested_webpack_exports__["default"];
 __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_state__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/state */ "./src/common/state.ts");
-/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages */ "./src/common/messages.ts");
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
 /* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
 /* harmony import */ var _common_markup__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/markup */ "./src/common/markup.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");

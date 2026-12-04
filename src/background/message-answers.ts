@@ -1,4 +1,5 @@
-import Messages, { MessagePopup } from '@common/messages';
+import Messages from '@common/messages';
+import { MessagePopup } from "@common/messages/popup";
 import State, { isDownloadingInProgress } from "@common/state";
 import { openSettings, saveContent, showDownload } from './actions';
 

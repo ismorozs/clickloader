@@ -1,7 +1,8 @@
 const browser = require("webextension-polyfill");
 
 import State, { getPageRules, isDownloadingInProgress, isScriptUsed } from "@common/state";
-import Messages, { MessageGatherAllThumbnails } from "@common/messages";
+import Messages from "@common/messages";
+import { MessageGatherAllThumbnails } from "@common/messages/thumbnails";
 import { updatePopupLoading, updatePopupLog } from "./messages";
 import { extractExtension, getFileName } from "@common/helpers";
 import { SCRIPTS } from "@common/consts";
@@ -40,13 +41,14 @@ export async function prepareDownloadingArgs(
       "/",
     );
   const fileExtension = extractExtension(downloadUrl);
+  const thumbnailExtension = extractExtension(imageData.thumbnail.url);
   const name = getFileName(imageData, pageRules.naming || saveNaming, {
     prefix,
   });
   const fileName = `${name}.${fileExtension}`;
   const fullFileName = `${folderPath}${fileName}`;
 
-  return { downloadUrl, fullFileName, fileName };
+  return { downloadUrl, fullFileName, fileName, thumbnailExtension };
 }
 
 export async function getOriginalUrl(imageData: IImageFullData) {
@@ -118,7 +120,6 @@ export async function updateAllOriginalUrls(
 }
 
 export async function gatherAllThumbnails() {
-  const { tabs } = State.get();
   const { id, url } = await getCurrentTab();
   const { thumbnailSelector } = getPageRules(url);
 
@@ -127,5 +128,5 @@ export async function gatherAllThumbnails() {
     isScriptUsed(id, SCRIPTS.GATHER_ALL_THUMBNAILS, true)
   }
   
-  return MessageGatherAllThumbnails({ thumbnailSelector });
+  return MessageGatherAllThumbnails({ thumbnailSelector }, id);
 }

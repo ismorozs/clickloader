@@ -1,5 +1,5 @@
 import Varstor from 'varstor';
-import { MessagePopup } from "@common/messages";
+import { MessagePopup } from "@common/messages/popup";
 import Popup from '@page/ui/popup';
 
 await Varstor.add({

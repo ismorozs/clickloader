@@ -12,17 +12,15 @@
 
 /***/ },
 
-/***/ "./src/common/messages.ts"
-/*!********************************!*\
-  !*** ./src/common/messages.ts ***!
-  \********************************/
+/***/ "./src/common/messages/index.ts"
+/*!**************************************!*\
+  !*** ./src/common/messages/index.ts ***!
+  \**************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   MessageGatherAllThumbnails: () => (/* binding */ MessageGatherAllThumbnails),
-/* harmony export */   MessagePopup: () => (/* binding */ MessagePopup),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var webextension_messages_min__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-messages/min */ "../webextension-messages/dist/webextension-messages.min.js");
@@ -35,13 +33,6 @@ __webpack_require__.r(__webpack_exports__);
     "updateState",
     "setupGallery",
 ]));
-const MessageGatherAllThumbnails = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default()("MessageGatherAllThumbnails");
-const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default()([
-    "update",
-    "showDownload",
-    "stopDownloading",
-    "openSettings",
-], "MessagePopup");
 
 
 /***/ },
@@ -58,7 +49,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   gatherAllThumbnails: () => (/* binding */ gatherAllThumbnails),
 /* harmony export */   switchClickHandler: () => (/* binding */ switchClickHandler)
 /* harmony export */ });
-/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/messages */ "./src/common/messages.ts");
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
 
 const REDUNDANT_ELEMENTS = ["SCRIPT", "IFRAME"];
 function switchClickHandler(data) {
@@ -232,7 +223,7 @@ let __webpack_exports__ = {};
   !*** ./src/page-script.ts ***!
   \****************************/
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/messages */ "./src/common/messages.ts");
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
 /* harmony import */ var _page_actions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @page/actions */ "./src/page/actions.ts");
 
 
