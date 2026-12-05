@@ -10,6 +10,7 @@
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DEFAULT_DOWNLOAD_SETTINGS: () => (/* binding */ DEFAULT_DOWNLOAD_SETTINGS),
 /* harmony export */   DELIMITER: () => (/* binding */ DELIMITER),
 /* harmony export */   EXTENSION_NAME: () => (/* binding */ EXTENSION_NAME),
 /* harmony export */   EXTENSION_TECH_NAME: () => (/* binding */ EXTENSION_TECH_NAME),
@@ -35,6 +36,16 @@ const DELIMITER = {
     H: "\t",
     V: "\n",
 };
+const DEFAULT_DOWNLOAD_SETTINGS = {
+    isPreparing: false,
+    asArchive: false,
+    firstNumber: "",
+    firstFileNumber: "",
+    formatsIgnore: "",
+    formatsInclude: "",
+    filesizeMin: "",
+    filesizeMax: "",
+};
 
 
 /***/ },
@@ -48,17 +59,32 @@ const DELIMITER = {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DOWNLOAD_SETTINGS_NORMALIZE_FN: () => (/* binding */ DOWNLOAD_SETTINGS_NORMALIZE_FN),
 /* harmony export */   createSafeFolderName: () => (/* binding */ createSafeFolderName),
+/* harmony export */   downloadOptionSplit: () => (/* binding */ downloadOptionSplit),
+/* harmony export */   downloadOptionToNumber: () => (/* binding */ downloadOptionToNumber),
 /* harmony export */   extractExtension: () => (/* binding */ extractExtension),
 /* harmony export */   getFileName: () => (/* binding */ getFileName),
 /* harmony export */   isHTTPUrl: () => (/* binding */ isHTTPUrl),
 /* harmony export */   isMediaResource: () => (/* binding */ isMediaResource),
 /* harmony export */   isValidUrl: () => (/* binding */ isValidUrl),
 /* harmony export */   isVideo: () => (/* binding */ isVideo),
+/* harmony export */   normalizeDownloadOptions: () => (/* binding */ normalizeDownloadOptions),
 /* harmony export */   removeForbiddenCharacters: () => (/* binding */ removeForbiddenCharacters)
 /* harmony export */ });
 /* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
 
+const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
+    firstNumber: downloadOptionToNumber,
+    firstFileNumber: downloadOptionToNumber,
+    filesizeMin: downloadOptionToNumber,
+    filesizeMax: (val) => {
+        const number = downloadOptionToNumber(val);
+        return number === 1 ? Number.MAX_SAFE_INTEGER : number;
+    },
+    formatsInclude: downloadOptionSplit,
+    formatsIgnore: downloadOptionSplit,
+};
 function removeForbiddenCharacters(str) {
     const regexpStr = ['[\\\\\?%*:|"<>', "\\/", "\\.", "]"].join("");
     const regexp = new RegExp(regexpStr, "g");
@@ -101,6 +127,21 @@ function getFileName(pictureData, naming, { ending, prefix } = {}) {
     const namePrefix = prefix ? prefix : "";
     return `${namePrefix}${removeForbiddenCharacters(name).substring(0, _consts__WEBPACK_IMPORTED_MODULE_0__.MAX_FILE_NAME)}${nameEnding}`;
 }
+function downloadOptionToNumber(str) {
+    return +str ? +str : 1;
+}
+function downloadOptionSplit(str) {
+    return str.split(/ |,/).filter(el => el);
+}
+function normalizeDownloadOptions(options) {
+    const newOptions = {};
+    for (const [key, value] of Object.entries(options)) {
+        if (DOWNLOAD_SETTINGS_NORMALIZE_FN[key]) {
+            newOptions[key] = DOWNLOAD_SETTINGS_NORMALIZE_FN[key](value);
+        }
+    }
+    return newOptions;
+}
 
 
 /***/ },
@@ -140,8 +181,7 @@ function createElement(type, text, classNames = []) {
     return el;
 }
 function setupEventHandler(selector, event, callback) {
-    const el = typeof selector === "string" ? document
-        .querySelector(selector) : selector;
+    const el = typeof selector === "string" ? document.querySelector(selector) : selector;
     el.addEventListener(event, (e) => callback(e));
 }
 function createSelect(value, options, classes = []) {

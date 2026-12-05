@@ -394,16 +394,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_state__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/state */ "./src/common/state.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./helpers */ "./src/background/helpers.ts");
-/* harmony import */ var _errors__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./errors */ "./src/background/errors.ts");
-/* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
-/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
-/* harmony import */ var _messages__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./messages */ "./src/background/messages.ts");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _helpers__WEBPACK_IMPORTED_MODULE_2__, _messages__WEBPACK_IMPORTED_MODULE_6__]);
-([_common_state__WEBPACK_IMPORTED_MODULE_0__, _helpers__WEBPACK_IMPORTED_MODULE_2__, _messages__WEBPACK_IMPORTED_MODULE_6__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
+/* harmony import */ var _messages__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./messages */ "./src/background/messages.ts");
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _helpers__WEBPACK_IMPORTED_MODULE_2__, _messages__WEBPACK_IMPORTED_MODULE_4__]);
+([_common_state__WEBPACK_IMPORTED_MODULE_0__, _helpers__WEBPACK_IMPORTED_MODULE_2__, _messages__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 const browser = __webpack_require__(/*! webextension-polyfill */ "./node_modules/webextension-polyfill/dist/browser-polyfill.js");
 const JSZip = __webpack_require__(/*! jszip */ "./node_modules/jszip/dist/jszip.min.js");
-
-
 
 
 
@@ -412,9 +408,6 @@ const JSZip = __webpack_require__(/*! jszip */ "./node_modules/jszip/dist/jszip.
 async function runUserScript(currentTab) {
     const { active, saveMethod, tabs } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
     const { id, url } = currentTab || (await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.getCurrentTab)());
-    if (!(0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.isHTTPUrl)(url)) {
-        return;
-    }
     const tab = tabs[id];
     if (!(0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isScriptUsed)(id, _common_consts__WEBPACK_IMPORTED_MODULE_1__.SCRIPTS.PAGE)) {
         if (!active) {
@@ -426,84 +419,80 @@ async function runUserScript(currentTab) {
     if (tab && tab.active === active && tab.saveMethod === saveMethod) {
         return;
     }
-    await _common_messages__WEBPACK_IMPORTED_MODULE_5__["default"].switchClickHandler({ active, saveMethod });
+    await _common_messages__WEBPACK_IMPORTED_MODULE_3__["default"].switchClickHandler({ active, saveMethod });
     tabs[id] = { ...tab, active, saveMethod };
     await _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ tabs });
 }
-async function saveContent(data) {
-    const { downloadUrl, fullFileName, fileName } = await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.prepareDownloadingArgs)(data);
-    let downloadId;
-    try {
-        const response = await fetch(downloadUrl);
-        const file = await response.clone().blob();
-        if (file.type.startsWith("text")) {
-            throw Error;
-        }
-        downloadId = await download(URL.createObjectURL(file), fullFileName);
+async function saveContent(data, options) {
+    const { response, fileName, folderPath, isValid } = await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.fetchContent)(data, options);
+    if (!isValid) {
+        return;
     }
-    catch (e) {
-        (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_3__["default"].noOriginalNotMedia(data) });
-        downloadId = await download(data.thumbnail.url, fullFileName);
-    }
-    (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLog)({ downloadId, text: [fileName] });
+    await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.browserDownload)(await response.blob(), fileName, folderPath);
 }
-async function downloadAllOriginalImages(raw, message) {
-    const { imagesData, downloadTab } = message
-        ? message
-        : {
-            imagesData: await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.gatherAllThumbnails)(),
-            downloadTab: await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.getCurrentTab)(),
-        };
+async function downloadAllOriginalImages(message) {
+    const imagesData = message.imagesData || (await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.gatherAllThumbnails)());
+    const downloadTab = message.downloadTab || (await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.getCurrentTab)());
     await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.updateAllOriginalUrls)(imagesData, downloadTab);
-    raw
-        ? await downloadAllOriginalImagesRaw({ imagesData, downloadTab })
-        : await downloadAllOriginalImagesAsArchive({ imagesData, downloadTab });
+    message.options.asArchive
+        ? await downloadAllOriginalImagesAsArchive({
+            ...message,
+            imagesData,
+            downloadTab,
+        })
+        : await downloadAllOriginalImagesRaw({
+            ...message,
+            imagesData,
+            downloadTab,
+        });
 }
-async function downloadAllOriginalImagesRaw(message) {
-    const { imagesData, downloadTab } = message;
+async function downloadAllOriginalImagesRaw({ imagesData, downloadTab, options, }) {
     (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isDownloadingInProgress)(downloadTab.id, true);
-    for (let i = 0; i < imagesData.length; i++) {
+    for (let i = options.firstFileNumber - 1; i < imagesData.length; i++) {
         const imageData = imagesData[i];
         if ((0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isDownloadingInProgress)(downloadTab.id)) {
-            await (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLoading)(`Downloading: ${imageData.original.url}`, i + 1, imagesData.length, downloadTab);
-            await saveContent({ ...imageData });
+            await (0,_messages__WEBPACK_IMPORTED_MODULE_4__.updatePopup)({
+                currentFile: `Downloading: ${imageData.original.url}`,
+                currentCount: i + 1,
+                total: imagesData.length,
+            }, downloadTab);
+            await saveContent(imageData, options);
         }
     }
-    await (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopup)({ total: 0 }, downloadTab);
+    await (0,_messages__WEBPACK_IMPORTED_MODULE_4__.updatePopup)({ total: 0 }, downloadTab);
     (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isDownloadingInProgress)(downloadTab.id, false);
 }
-async function downloadAllOriginalImagesAsArchive(message) {
-    const { imagesData, downloadTab } = message;
+async function downloadAllOriginalImagesAsArchive({ imagesData, downloadTab, options, }) {
+    const { firstNumber, firstFileNumber } = options;
     (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isDownloadingInProgress)(downloadTab.id, true);
     const zip = new JSZip();
-    var args;
-    for (let i = 0; i < imagesData.length; i++) {
+    var content;
+    for (let i = firstFileNumber - 1; i < imagesData.length; i++) {
         if ((0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isDownloadingInProgress)(downloadTab.id)) {
             const imageData = imagesData[i];
-            await (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLoading)(`Downloading: ${imageData.original.url}`, i + 1, imagesData.length, downloadTab);
-            args = await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.prepareDownloadingArgs)(imageData, `${i + 1}. `);
-            let fileExtension = "";
-            let response = await fetch(args.downloadUrl);
-            const { type } = await response.clone().blob();
-            if (type.startsWith("text")) {
-                response = await fetch(imageData.thumbnail.url);
-                fileExtension = `.${args.thumbnailExtension}`;
+            await (0,_messages__WEBPACK_IMPORTED_MODULE_4__.updatePopup)({
+                currentFile: `Downloading: ${imageData.original.url}`,
+                currentCount: i + 1,
+                total: imagesData.length,
+            }, downloadTab);
+            content = await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.fetchContent)(imageData, {
+                ...options,
+                prefix: `${firstNumber + i}. `,
+            });
+            if (!content.isValid) {
+                continue;
             }
-            const file = await response.arrayBuffer();
-            zip.file(`${args.fileName}${fileExtension}`, file);
+            const file = await content.response.arrayBuffer();
+            zip.file(content.fileName, file);
         }
     }
     const zipData = await zip.generateAsync({
         type: "blob",
         streamFiles: true,
     });
-    const downloadId = await download(URL.createObjectURL(zipData), `${args.fullFileName}.zip`);
-    await (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLog)({ downloadId, text: [`${args.fileName}.zip`] }, downloadTab);
-    await (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopup)({ total: 0 }, downloadTab);
+    await (0,_messages__WEBPACK_IMPORTED_MODULE_4__.updatePopup)({ total: 0 }, downloadTab);
     (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isDownloadingInProgress)(downloadTab.id, false);
-}
-async function download(url, filename) {
-    return browser.downloads.download({ url, saveAs: false, filename });
+    await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.browserDownload)(zipData, `${content?.fileName}.zip`, content.folderPath);
 }
 function openSettings(message) {
     browser.tabs.create({ active: true, url: _common_consts__WEBPACK_IMPORTED_MODULE_1__.PAGES.SETTINGS });
@@ -518,7 +507,7 @@ async function openGalleryPage() {
         active: true,
         url: _common_consts__WEBPACK_IMPORTED_MODULE_1__.PAGES.IMAGES_GALLERY,
     });
-    _common_messages__WEBPACK_IMPORTED_MODULE_5__["default"].setupGallery({ imagesTab, imagesData }, galleryTab.id);
+    _common_messages__WEBPACK_IMPORTED_MODULE_3__["default"].setupGallery({ imagesTab, imagesData }, galleryTab.id);
 }
 function showDownload({ downloadId }) {
     browser.downloads.show(downloadId);
@@ -546,9 +535,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_state__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/state */ "./src/common/state.ts");
 /* harmony import */ var _actions__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./actions */ "./src/background/actions.ts");
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./helpers */ "./src/background/helpers.ts");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_1__, _actions__WEBPACK_IMPORTED_MODULE_2__, _helpers__WEBPACK_IMPORTED_MODULE_3__]);
-([_common_state__WEBPACK_IMPORTED_MODULE_1__, _actions__WEBPACK_IMPORTED_MODULE_2__, _helpers__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _messages__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./messages */ "./src/background/messages.ts");
+/* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_1__, _actions__WEBPACK_IMPORTED_MODULE_2__, _helpers__WEBPACK_IMPORTED_MODULE_3__, _messages__WEBPACK_IMPORTED_MODULE_4__]);
+([_common_state__WEBPACK_IMPORTED_MODULE_1__, _actions__WEBPACK_IMPORTED_MODULE_2__, _helpers__WEBPACK_IMPORTED_MODULE_3__, _messages__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 const browser = __webpack_require__(/*! webextension-polyfill */ "./node_modules/webextension-polyfill/dist/browser-polyfill.js");
+
+
 
 
 
@@ -565,7 +558,8 @@ const TITLE = {
     MAIN: (isActive) => `Save on Click ${isActive ? "(active)" : ""}`,
     SWITCH: (isActive) => (isActive ? "Disable" : "Enable"),
     FOLDER_SUBMENU: (currentFolder) => "Save folder: /" + currentFolder,
-    METHOD_SUBMENU: (currentMethod) => "Save method: " + EVENT_MEANINGS[currentMethod],
+    METHOD_SUBMENU: (currentMethod) => "Save method: " +
+        EVENT_MEANINGS[currentMethod],
     NAMING_SUBMENU: (currentNaming) => `Save naming: ${currentNaming}`,
     DOWNLOAD_ALL_SUBMENU: "Download all from the page",
     TRY_DOWNLOAD_ORIGINAL: (isTryOriginal) => `Try download original ${isTryOriginal ? "(+)" : ""}`,
@@ -576,8 +570,8 @@ function separator(str) {
     return `${Date.now()}${str}`;
 }
 async function setupContextMenu(tab) {
-    const { active, saveFolders, saveFolder, saveMethod, saveNaming, } = _common_state__WEBPACK_IMPORTED_MODULE_1__["default"].get();
-    const { url } = tab || await (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.getCurrentTab)();
+    const { active, saveFolders, saveFolder, saveMethod, saveNaming } = _common_state__WEBPACK_IMPORTED_MODULE_1__["default"].get();
+    const { url } = tab || (await (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.getCurrentTab)());
     const pageRules = (0,_common_state__WEBPACK_IMPORTED_MODULE_1__.getPageRules)(url);
     const currentSaveNaming = pageRules.naming || saveNaming;
     const currentSaveFolder = `${saveFolder}${pageRules.folder ? pageRules.folder : ""}`;
@@ -590,16 +584,21 @@ async function setupContextMenu(tab) {
     ]));
     const saveMehodSubmenu = Object.fromEntries(Object.entries(EVENT_MEANINGS).map(([method, title]) => [
         title,
-        [method === saveMethod ? [true] : [], changeSaveMethod.bind(null, method)],
-    ]));
-    const saveNamingSubmenu = pageRules.naming ? _actions__WEBPACK_IMPORTED_MODULE_2__.openSettings : Object.fromEntries(NAMING_STATES.map((naming) => [
-        naming,
         [
-            naming === saveNaming ? [true] : [],
-            changeSaveNaming.bind(null, naming),
+            method === saveMethod ? [true] : [],
+            changeSaveMethod.bind(null, method),
         ],
     ]));
-    const downloadAllSubmenu = Object.fromEntries(DOWNLOAD_ALL_OPTIONS.map((title, i) => [title, downloadAll.bind(null, i)]));
+    const saveNamingSubmenu = pageRules.naming
+        ? _actions__WEBPACK_IMPORTED_MODULE_2__.openSettings
+        : Object.fromEntries(NAMING_STATES.map((naming) => [
+            naming,
+            [
+                naming === saveNaming ? [true] : [],
+                changeSaveNaming.bind(null, naming),
+            ],
+        ]));
+    const downloadAllSubmenu = Object.fromEntries(DOWNLOAD_ALL_OPTIONS.map((title, i) => [title, downloadAll.bind(null, !i)]));
     await webextension_contextmenu__WEBPACK_IMPORTED_MODULE_0___default()({
         [TITLE.MAIN(active)]: {
             [TITLE.SWITCH(active)]: onSwitchClicked.bind(null, !active),
@@ -618,9 +617,6 @@ async function setupContextMenu(tab) {
 async function onSwitchClicked(active) {
     _common_state__WEBPACK_IMPORTED_MODULE_1__["default"].set({ active });
 }
-function changeTryDownloadOriginal(tryOriginal) {
-    _common_state__WEBPACK_IMPORTED_MODULE_1__["default"].set({ tryOriginal });
-}
 function changeSaveFolder(saveFolder) {
     _common_state__WEBPACK_IMPORTED_MODULE_1__["default"].set({ saveFolder });
 }
@@ -633,8 +629,8 @@ function changeSaveNaming(saveNaming) {
 function openPagePictures() {
     (0,_actions__WEBPACK_IMPORTED_MODULE_2__.openGalleryPage)();
 }
-function downloadAll(downloadIdx) {
-    (0,_actions__WEBPACK_IMPORTED_MODULE_2__.downloadAllOriginalImages)(!!downloadIdx);
+function downloadAll(asArchive) {
+    (0,_messages__WEBPACK_IMPORTED_MODULE_4__.updatePopup)({ ..._common_consts__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_DOWNLOAD_SETTINGS, isPreparing: true, asArchive });
 }
 
 __webpack_async_result__();
@@ -654,13 +650,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 function noOriginalText(imageData) {
-    return [`Original image was not found on`, imageData.original.href, "Thumbnail will be saved instead", imageData.thumbnail.url];
+    return [
+        `Original image was not found on`,
+        imageData.original.href,
+        "Thumbnail will be saved instead",
+        imageData.thumbnail.url,
+    ];
 }
 function notMediaTip(imageData) {
-    return [`The thumbnail link most likely points to a full HTML page. Try setting a CSS selector for an original image on that page`];
+    return [
+        `The thumbnail link most likely points to a full HTML page. Try setting a CSS selector for an original image on that page`,
+    ];
 }
 function wrongSelectorTip(imageData) {
-    return [`Could not find a media element matching the provided CSS selector "${imageData.original.selector}" on the page`];
+    return [
+        `Could not find a media element matching the provided CSS selector "${imageData.original.selector}" on the page`,
+    ];
 }
 function noOriginalNotMedia(imageData) {
     return {
@@ -674,9 +679,23 @@ function noOriginalWrongSelector(imageData) {
         subtext: wrongSelectorTip(imageData),
     };
 }
+function notValidSize(file, url, { filesizeMin, filesizeMax, prefix }) {
+    return {
+        text: [`File ${prefix} ignored`, url, `Reason: unsuitable filesize ${file.size} bytes. Required size is between ${filesizeMin} and ${filesizeMax}`]
+    };
+}
+function notValidType(file, url, { formatsIgnore, formatsInclude, prefix }) {
+    const ignoredTypesMessage = formatsIgnore.length ? `Ignored types "${formatsIgnore}".` : "";
+    const requiredTypesMessage = formatsInclude.length ? `Required types "${formatsInclude}".` : "";
+    return {
+        text: [`File ${prefix} ignored`, url, `Reason: unsuitable type "${file.type}". ${ignoredTypesMessage} ${requiredTypesMessage}`]
+    };
+}
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
     noOriginalNotMedia,
-    noOriginalWrongSelector
+    noOriginalWrongSelector,
+    notValidSize,
+    notValidType,
 });
 
 
@@ -692,7 +711,9 @@ function noOriginalWrongSelector(imageData) {
 __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   browserDownload: () => (/* binding */ browserDownload),
 /* harmony export */   executeScript: () => (/* binding */ executeScript),
+/* harmony export */   fetchContent: () => (/* binding */ fetchContent),
 /* harmony export */   gatherAllThumbnails: () => (/* binding */ gatherAllThumbnails),
 /* harmony export */   getCurrentTab: () => (/* binding */ getCurrentTab),
 /* harmony export */   getOriginalUrl: () => (/* binding */ getOriginalUrl),
@@ -701,15 +722,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _common_state__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/state */ "./src/common/state.ts");
 /* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
-/* harmony import */ var _common_messages_thumbnails__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/messages/thumbnails */ "./src/common/messages/thumbnails.ts");
-/* harmony import */ var _messages__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./messages */ "./src/background/messages.ts");
-/* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
-/* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
-/* harmony import */ var _errors__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./errors */ "./src/background/errors.ts");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _messages__WEBPACK_IMPORTED_MODULE_3__]);
-([_common_state__WEBPACK_IMPORTED_MODULE_0__, _messages__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _messages__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./messages */ "./src/background/messages.ts");
+/* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
+/* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
+/* harmony import */ var _errors__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./errors */ "./src/background/errors.ts");
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _messages__WEBPACK_IMPORTED_MODULE_2__]);
+([_common_state__WEBPACK_IMPORTED_MODULE_0__, _messages__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 const browser = __webpack_require__(/*! webextension-polyfill */ "./node_modules/webextension-polyfill/dist/browser-polyfill.js");
-
 
 
 
@@ -734,19 +753,51 @@ function getCurrentTab() {
         .query({ active: true, currentWindow: true })
         .then((tabs) => tabs[0]);
 }
+async function fetchContent(data, options) {
+    const args = await prepareDownloadingArgs(data, options?.prefix);
+    let response;
+    let file;
+    let fileName = args.fileName;
+    let downloadUrl = args.downloadUrl;
+    try {
+        response = await fetch(downloadUrl);
+        file = await response.clone().blob();
+        if (file.type.startsWith("text")) {
+            throw Error;
+        }
+    }
+    catch (e) {
+        (0,_messages__WEBPACK_IMPORTED_MODULE_2__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_5__["default"].noOriginalNotMedia(data) });
+        downloadUrl = args.thumbnailUrl;
+        response = await fetch(downloadUrl);
+        file = await response.clone().blob();
+        fileName = args.thumbnailFileName;
+    }
+    return {
+        response,
+        ...args,
+        fileName,
+        isValid: isValidFile(file, downloadUrl, options),
+    };
+}
 async function prepareDownloadingArgs(imageData, prefix) {
     const { saveNaming, saveFolder } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
     const pageRules = (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.getPageRules)(imageData.thumbnail.href);
     const downloadUrl = imageData.original.url || (await getOriginalUrl(imageData));
     const folderPath = `${saveFolder ? saveFolder + "/" : ""}${pageRules.folder}/`.replace(/\/+/g, "/");
-    const fileExtension = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.extractExtension)(downloadUrl);
-    const thumbnailExtension = imageData.thumbnail.url && (0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.extractExtension)(imageData.thumbnail.url);
-    const name = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.getFileName)(imageData, pageRules.naming || saveNaming, {
+    const fileExtension = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.extractExtension)(downloadUrl);
+    const thumbnailExtension = imageData.thumbnail.url && (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.extractExtension)(imageData.thumbnail.url);
+    const name = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.getFileName)(imageData, pageRules.naming || saveNaming, {
         prefix,
     });
     const fileName = `${name}.${fileExtension}`;
-    const fullFileName = `${folderPath}${fileName}`;
-    return { downloadUrl, fullFileName, fileName, thumbnailExtension };
+    return {
+        downloadUrl,
+        thumbnailUrl: imageData.thumbnail.url,
+        fileName,
+        thumbnailFileName: `${fileName}.${thumbnailExtension}`,
+        folderPath,
+    };
 }
 async function getOriginalUrl(imageData) {
     if (!imageData.original.href) {
@@ -762,7 +813,7 @@ async function getOriginalUrl(imageData) {
                 url: imageData.original.href,
                 active: !!isFocusOnTabRequired,
             });
-            await executeScript(newTab.id, _common_consts__WEBPACK_IMPORTED_MODULE_5__.SCRIPTS.GET_ORIGINAL_IMAGE_URL);
+            await executeScript(newTab.id, _common_consts__WEBPACK_IMPORTED_MODULE_4__.SCRIPTS.GET_ORIGINAL_IMAGE_URL);
             originalUrl = await _common_messages__WEBPACK_IMPORTED_MODULE_1__["default"].getOriginalImageUrl(originalSelector, newTab.id);
             if (!originalUrl) {
                 throw Error;
@@ -774,7 +825,7 @@ async function getOriginalUrl(imageData) {
         }
         catch (e) {
             originalUrl = imageData.thumbnail.url;
-            (0,_messages__WEBPACK_IMPORTED_MODULE_3__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_6__["default"].noOriginalWrongSelector(imageData) });
+            (0,_messages__WEBPACK_IMPORTED_MODULE_2__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_5__["default"].noOriginalWrongSelector(imageData) });
         }
     }
     else {
@@ -787,7 +838,11 @@ async function updateAllOriginalUrls(imagesData, downloadTab) {
     for (let i = 0; i < imagesData.length; i++) {
         const { original } = imagesData[i];
         if (!original.url && (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isDownloadingInProgress)(downloadTab.id)) {
-            await (0,_messages__WEBPACK_IMPORTED_MODULE_3__.updatePopupLoading)(`Fetching: ${imagesData[i].original.href}`, i + 1, imagesData.length, downloadTab);
+            await (0,_messages__WEBPACK_IMPORTED_MODULE_2__.updatePopup)({
+                currentFile: `Fetching: ${imagesData[i].original.url}`,
+                currentCount: i + 1,
+                total: imagesData.length,
+            }, downloadTab);
             original.url = await getOriginalUrl(imagesData[i]);
         }
     }
@@ -797,11 +852,37 @@ async function updateAllOriginalUrls(imagesData, downloadTab) {
 async function gatherAllThumbnails() {
     const { id, url } = await getCurrentTab();
     const { thumbnailSelector } = (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.getPageRules)(url);
-    if (!(0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isScriptUsed)(id, _common_consts__WEBPACK_IMPORTED_MODULE_5__.SCRIPTS.GATHER_ALL_THUMBNAILS)) {
-        await executeScript(id, _common_consts__WEBPACK_IMPORTED_MODULE_5__.SCRIPTS.GATHER_ALL_THUMBNAILS);
-        (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isScriptUsed)(id, _common_consts__WEBPACK_IMPORTED_MODULE_5__.SCRIPTS.GATHER_ALL_THUMBNAILS, true);
+    if (!(0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isScriptUsed)(id, _common_consts__WEBPACK_IMPORTED_MODULE_4__.SCRIPTS.PAGE)) {
+        await executeScript(id, _common_consts__WEBPACK_IMPORTED_MODULE_4__.SCRIPTS.PAGE);
+        (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isScriptUsed)(id, _common_consts__WEBPACK_IMPORTED_MODULE_4__.SCRIPTS.PAGE, true);
     }
-    return (0,_common_messages_thumbnails__WEBPACK_IMPORTED_MODULE_2__.MessageGatherAllThumbnails)({ thumbnailSelector }, id);
+    return _common_messages__WEBPACK_IMPORTED_MODULE_1__["default"].gatherAllThumbnails({ thumbnailSelector }, id);
+}
+async function browserDownload(file, filename, fileFolder) {
+    const downloadId = await browser.downloads.download({
+        url: URL.createObjectURL(file),
+        saveAs: false,
+        filename: `${fileFolder}${filename}`,
+    });
+    (0,_messages__WEBPACK_IMPORTED_MODULE_2__.updatePopupLog)({ downloadId, text: [filename] });
+}
+function isValidFile(file, url, options) {
+    if (!options) {
+        return true;
+    }
+    const { filesizeMax, filesizeMin, formatsIgnore, formatsInclude } = options;
+    if (file.size > filesizeMax || file.size < filesizeMin) {
+        (0,_messages__WEBPACK_IMPORTED_MODULE_2__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_5__["default"].notValidSize(file, url, options) });
+        return false;
+    }
+    if ((formatsIgnore.length &&
+        formatsIgnore.some((format) => file.type.indexOf(format) > -1)) ||
+        (formatsInclude.length &&
+            !formatsInclude.some((format) => file.type.indexOf(format) > -1))) {
+        (0,_messages__WEBPACK_IMPORTED_MODULE_2__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_5__["default"].notValidType(file, url, options) });
+        return false;
+    }
+    return true;
 }
 
 __webpack_async_result__();
@@ -822,8 +903,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _common_state__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/state */ "./src/common/state.ts");
 /* harmony import */ var _actions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./actions */ "./src/background/actions.ts");
+/* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_2__, _actions__WEBPACK_IMPORTED_MODULE_3__]);
 ([_common_state__WEBPACK_IMPORTED_MODULE_2__, _actions__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -838,6 +921,10 @@ _common_messages__WEBPACK_IMPORTED_MODULE_0__["default"].updateState(async (stat
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.stopDownloading(({ id }) => (0,_common_state__WEBPACK_IMPORTED_MODULE_2__.isDownloadingInProgress)(id, false));
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.showDownload(_actions__WEBPACK_IMPORTED_MODULE_3__.showDownload);
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openSettings(_actions__WEBPACK_IMPORTED_MODULE_3__.openSettings);
+_common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.downloadAllOriginalImages((message) => {
+    message.options = { ...message.options, ...(0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.normalizeDownloadOptions)(message.options) };
+    (0,_actions__WEBPACK_IMPORTED_MODULE_3__.downloadAllOriginalImages)(message);
+});
 
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } });
@@ -855,7 +942,6 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   updatePopup: () => (/* binding */ updatePopup),
-/* harmony export */   updatePopupLoading: () => (/* binding */ updatePopupLoading),
 /* harmony export */   updatePopupLog: () => (/* binding */ updatePopupLog)
 /* harmony export */ });
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
@@ -868,24 +954,24 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_hel
 
 
 
+// export async function updatePopupLog(downloadId: number, downloadUrl: IDownloadData, downloadTab: ITab) {
+//   await updatePopup(
+//     {
+//       log: [[{ text: dow }]],
+//     },
+//     downloadTab,
+//   );
+// }
 async function updatePopupLog({ text, subtext, downloadId, }, downloadTab) {
     await updatePopup({
         log: [{ text, subtext, downloadId }],
     }, downloadTab);
 }
-async function updatePopupLoading(currentFile, currentCount, total, downloadTab) {
-    await updatePopup({
-        currentFile,
-        currentCount,
-        total,
-        isDownloading: true,
-    }, downloadTab);
-}
 async function updatePopup(newState, popupTab) {
     const { id } = popupTab || (await (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.getCurrentTab)());
-    if (!(0,_common_state__WEBPACK_IMPORTED_MODULE_3__.isScriptUsed)(id, _common_consts__WEBPACK_IMPORTED_MODULE_2__.SCRIPTS.SHOW_POPUP)) {
-        await (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.executeScript)(id, _common_consts__WEBPACK_IMPORTED_MODULE_2__.SCRIPTS.SHOW_POPUP);
-        (0,_common_state__WEBPACK_IMPORTED_MODULE_3__.isScriptUsed)(id, _common_consts__WEBPACK_IMPORTED_MODULE_2__.SCRIPTS.SHOW_POPUP, true);
+    if (!(0,_common_state__WEBPACK_IMPORTED_MODULE_3__.isScriptUsed)(id, _common_consts__WEBPACK_IMPORTED_MODULE_2__.SCRIPTS.PAGE)) {
+        await (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.executeScript)(id, _common_consts__WEBPACK_IMPORTED_MODULE_2__.SCRIPTS.PAGE);
+        (0,_common_state__WEBPACK_IMPORTED_MODULE_3__.isScriptUsed)(id, _common_consts__WEBPACK_IMPORTED_MODULE_2__.SCRIPTS.PAGE, true);
     }
     return _common_messages_popup__WEBPACK_IMPORTED_MODULE_0__.MessagePopup.update({ ...newState, id, open: true }, id);
 }
@@ -904,6 +990,7 @@ __webpack_async_result__();
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DEFAULT_DOWNLOAD_SETTINGS: () => (/* binding */ DEFAULT_DOWNLOAD_SETTINGS),
 /* harmony export */   DELIMITER: () => (/* binding */ DELIMITER),
 /* harmony export */   EXTENSION_NAME: () => (/* binding */ EXTENSION_NAME),
 /* harmony export */   EXTENSION_TECH_NAME: () => (/* binding */ EXTENSION_TECH_NAME),
@@ -929,6 +1016,16 @@ const DELIMITER = {
     H: "\t",
     V: "\n",
 };
+const DEFAULT_DOWNLOAD_SETTINGS = {
+    isPreparing: false,
+    asArchive: false,
+    firstNumber: "",
+    firstFileNumber: "",
+    formatsIgnore: "",
+    formatsInclude: "",
+    filesizeMin: "",
+    filesizeMax: "",
+};
 
 
 /***/ },
@@ -942,17 +1039,32 @@ const DELIMITER = {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DOWNLOAD_SETTINGS_NORMALIZE_FN: () => (/* binding */ DOWNLOAD_SETTINGS_NORMALIZE_FN),
 /* harmony export */   createSafeFolderName: () => (/* binding */ createSafeFolderName),
+/* harmony export */   downloadOptionSplit: () => (/* binding */ downloadOptionSplit),
+/* harmony export */   downloadOptionToNumber: () => (/* binding */ downloadOptionToNumber),
 /* harmony export */   extractExtension: () => (/* binding */ extractExtension),
 /* harmony export */   getFileName: () => (/* binding */ getFileName),
 /* harmony export */   isHTTPUrl: () => (/* binding */ isHTTPUrl),
 /* harmony export */   isMediaResource: () => (/* binding */ isMediaResource),
 /* harmony export */   isValidUrl: () => (/* binding */ isValidUrl),
 /* harmony export */   isVideo: () => (/* binding */ isVideo),
+/* harmony export */   normalizeDownloadOptions: () => (/* binding */ normalizeDownloadOptions),
 /* harmony export */   removeForbiddenCharacters: () => (/* binding */ removeForbiddenCharacters)
 /* harmony export */ });
 /* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
 
+const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
+    firstNumber: downloadOptionToNumber,
+    firstFileNumber: downloadOptionToNumber,
+    filesizeMin: downloadOptionToNumber,
+    filesizeMax: (val) => {
+        const number = downloadOptionToNumber(val);
+        return number === 1 ? Number.MAX_SAFE_INTEGER : number;
+    },
+    formatsInclude: downloadOptionSplit,
+    formatsIgnore: downloadOptionSplit,
+};
 function removeForbiddenCharacters(str) {
     const regexpStr = ['[\\\\\?%*:|"<>', "\\/", "\\.", "]"].join("");
     const regexp = new RegExp(regexpStr, "g");
@@ -995,6 +1107,21 @@ function getFileName(pictureData, naming, { ending, prefix } = {}) {
     const namePrefix = prefix ? prefix : "";
     return `${namePrefix}${removeForbiddenCharacters(name).substring(0, _consts__WEBPACK_IMPORTED_MODULE_0__.MAX_FILE_NAME)}${nameEnding}`;
 }
+function downloadOptionToNumber(str) {
+    return +str ? +str : 1;
+}
+function downloadOptionSplit(str) {
+    return str.split(/ |,/).filter(el => el);
+}
+function normalizeDownloadOptions(options) {
+    const newOptions = {};
+    for (const [key, value] of Object.entries(options)) {
+        if (DOWNLOAD_SETTINGS_NORMALIZE_FN[key]) {
+            newOptions[key] = DOWNLOAD_SETTINGS_NORMALIZE_FN[key](value);
+        }
+    }
+    return newOptions;
+}
 
 
 /***/ },
@@ -1019,6 +1146,7 @@ __webpack_require__.r(__webpack_exports__);
     "saveContent",
     "updateState",
     "setupGallery",
+    "gatherAllThumbnails",
 ]));
 
 
@@ -1043,26 +1171,8 @@ const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___defa
     "showDownload",
     "stopDownloading",
     "openSettings",
+    "downloadAllOriginalImages",
 ], "MessagePopup");
-
-
-/***/ },
-
-/***/ "./src/common/messages/thumbnails.ts"
-/*!*******************************************!*\
-  !*** ./src/common/messages/thumbnails.ts ***!
-  \*******************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   MessageGatherAllThumbnails: () => (/* binding */ MessageGatherAllThumbnails)
-/* harmony export */ });
-/* harmony import */ var webextension_messages_min__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-messages/min */ "../webextension-messages/dist/webextension-messages.min.js");
-/* harmony import */ var webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_messages_min__WEBPACK_IMPORTED_MODULE_0__);
-
-const MessageGatherAllThumbnails = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default()("MessageGatherAllThumbnails");
 
 
 /***/ },

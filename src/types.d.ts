@@ -7,11 +7,16 @@ declare module "webextension-contextmenu";
 
 interface Window {
   hasRun: boolean;
+  thumbnailsScriptRun: boolean;
+  popupScriptRun: boolean;
   saveMethod: string;
 }
 
 interface HTMLElement {
-  [string: string]: (eventName: string, eventHandler: (e: Event) => void) => void
+  [string: string]: (
+    eventName: string,
+    eventHandler: (e: Event) => void,
+  ) => void;
 }
 
 interface ITab {
@@ -24,42 +29,44 @@ interface ITab {
 type IMessageSwitchClickHandler = {
   active: boolean;
   saveMethod: string;
-}
+};
 
 type IMessageSaveContent = IImageFullData;
 
 type IMessageGatherAllThumbnails = {
   thumbnailSelector?: string;
-}
+};
 
 type IMessagePopupBuild = {
   totalCount: number;
-}
+};
 
 type IMessagePopupUpdateProgress = {
   count: number;
   href: string;
-}
+};
 
 type IMessageNewState = {
-  saveFolders: string[],
+  saveFolders: string[];
   specialRules: string[][];
-}
+};
 
-type IMessageDownloadAllImagesRaw = {
+type IMessageDownloadAllImages = {
   imagesData: IMessageSaveContent[];
   downloadTab: ITab;
-}
+  asArchive?: boolean;
+  options: IDownloadOptions;
+};
 
 type IMessageShowDownload = {
   downloadId: number;
-}
+};
 
 type IPopupLogItem = {
   downloadId?: number;
   text?: string[];
   subtext?: string[];
-}
+};
 
 type IPopupState = {
   open?: boolean;
@@ -68,30 +75,32 @@ type IPopupState = {
   currentCount?: number;
   total?: number;
   id?: number;
-  isDownloading?: boolean;
-}
+  isPreparing?: boolean;
+  asArchive?: boolean;
+  formatsIgnore?: string;
+};
 
 type IMessageUpdatePopup = IPopupState;
 
 type IMessageStopDownloading = {
   id: number;
-}
+};
 
 type IMessageOpenSettings = {
   url: string;
-}
+};
 
 type IImageData = {
   title: string;
   href: string;
   url: string;
   selector: string;
-}
+};
 
 type IImageFullData = {
-  thumbnail: IImageData,
-  original: IImageData,
-}
+  thumbnail: IImageData;
+  original: IImageData;
+};
 
 type ISpecialRule = {
   url: string;
@@ -100,4 +109,36 @@ type ISpecialRule = {
   naming: string;
   folder: string;
   isFocusOnTabRequired: boolean;
+};
+
+type IDownloadData = {
+  downloadUrl: string;
+  thumbnailUrl: string;
+  fileName: string;
+  thumbnailFileName: string;
+  folderPath: string;
+};
+
+type IDownloadOptionsRaw = {
+  firstNumber: string;
+  firstFileNumber: string;
+  formatsIgnore: string;
+  formatsInclude: string;
+  filesizeMin: string;
+  filesizeMax: string;
+};
+
+type IDownloadOptions = {
+  firstNumber: number;
+  firstFileNumber: number;
+  formatsIgnore: any;
+  formatsInclude: any;
+  filesizeMin: number;
+  filesizeMax: number;
+  prefix?: string;
+  asArchive?: boolean;
+};
+
+type IImageDownloadArgs = {
+  
 }

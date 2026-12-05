@@ -6,8 +6,7 @@ import State, {
   isScriptUsed,
 } from "@common/state";
 import Messages from "@common/messages";
-import { MessageGatherAllThumbnails } from "@common/messages/thumbnails";
-import { updatePopupLoading, updatePopupLog } from "./messages";
+import { updatePopup, updatePopupLog } from "./messages";
 import { extractExtension, getFileName } from "@common/helpers";
 import { SCRIPTS } from "@common/consts";
 import Errors from "./errors";
@@ -31,6 +30,38 @@ export function getCurrentTab() {
     .then((tabs: ITab[]) => tabs[0]);
 }
 
+export async function fetchContent(
+  data: IImageFullData,
+  options?: IDownloadOptions,
+) {
+  const args = await prepareDownloadingArgs(data, options?.prefix);
+
+  let response;
+  let file;
+  let fileName = args.fileName;
+  let downloadUrl = args.downloadUrl;
+  try {
+    response = await fetch(downloadUrl);
+    file = await response.clone().blob();
+    if (file.type.startsWith("text")) {
+      throw Error;
+    }
+  } catch (e) {
+    updatePopupLog({ ...Errors.noOriginalNotMedia(data) });
+    downloadUrl = args.thumbnailUrl;
+    response = await fetch(downloadUrl);
+    file = await response.clone().blob();
+    fileName = args.thumbnailFileName;
+  }
+
+  return {
+    response,
+    ...args,
+    fileName,
+    isValid: isValidFile(file, downloadUrl, options!),
+  };
+}
+
 export async function prepareDownloadingArgs(
   imageData: IImageFullData,
   prefix?: string,
@@ -52,9 +83,14 @@ export async function prepareDownloadingArgs(
     prefix,
   });
   const fileName = `${name}.${fileExtension}`;
-  const fullFileName = `${folderPath}${fileName}`;
 
-  return { downloadUrl, fullFileName, fileName, thumbnailExtension };
+  return {
+    downloadUrl,
+    thumbnailUrl: imageData.thumbnail.url,
+    fileName,
+    thumbnailFileName: `${fileName}.${thumbnailExtension}`,
+    folderPath,
+  };
 }
 
 export async function getOriginalUrl(imageData: IImageFullData) {
@@ -110,10 +146,12 @@ export async function updateAllOriginalUrls(
   for (let i = 0; i < imagesData.length; i++) {
     const { original } = imagesData[i];
     if (!original.url && isDownloadingInProgress(downloadTab.id)) {
-      await updatePopupLoading(
-        `Fetching: ${imagesData[i].original.href}`,
-        i + 1,
-        imagesData.length,
+      await updatePopup(
+        {
+          currentFile: `Fetching: ${imagesData[i].original.url}`,
+          currentCount: i + 1,
+          total: imagesData.length,
+        },
         downloadTab,
       );
       original.url = await getOriginalUrl(imagesData[i]);
@@ -129,10 +167,53 @@ export async function gatherAllThumbnails() {
   const { id, url } = await getCurrentTab();
   const { thumbnailSelector } = getPageRules(url);
 
-  if (!isScriptUsed(id, SCRIPTS.GATHER_ALL_THUMBNAILS)) {
-    await executeScript(id, SCRIPTS.GATHER_ALL_THUMBNAILS);
-    isScriptUsed(id, SCRIPTS.GATHER_ALL_THUMBNAILS, true);
+  if (!isScriptUsed(id, SCRIPTS.PAGE)) {
+    await executeScript(id, SCRIPTS.PAGE);
+    isScriptUsed(id, SCRIPTS.PAGE, true);
   }
 
-  return MessageGatherAllThumbnails({ thumbnailSelector }, id);
+  return Messages.gatherAllThumbnails({ thumbnailSelector }, id);
+}
+
+export async function browserDownload(
+  file: Blob,
+  filename: string,
+  fileFolder: string,
+) {
+  const downloadId = await browser.downloads.download({
+    url: URL.createObjectURL(file),
+    saveAs: false,
+    filename: `${fileFolder}${filename}`,
+  });
+
+  updatePopupLog({ downloadId, text: [filename] });
+}
+
+function isValidFile(
+  file: Blob,
+  url: string,
+  options: IDownloadOptions,
+) {
+  if (!options) {
+    return true;
+  }
+
+  const { filesizeMax, filesizeMin, formatsIgnore, formatsInclude } = options;
+
+  if (file.size > filesizeMax || file.size < filesizeMin) {
+    updatePopupLog({ ...Errors.notValidSize(file, url, options) });
+    return false;
+  }
+
+  if (
+    (formatsIgnore.length &&
+      formatsIgnore.some((format: string) => file.type.indexOf(format) > -1)) ||
+    (formatsInclude.length &&
+      !formatsInclude.some((format: string) => file.type.indexOf(format) > -1))
+  ) {
+    updatePopupLog({ ...Errors.notValidType(file, url, options) });
+    return false;
+  }
+
+  return true;
 }

@@ -1,24 +1,29 @@
-import Varstor from 'varstor';
+import Varstor from "varstor";
 import { MessagePopup } from "@common/messages/popup";
-import Popup from '@page/ui/components/Popup';
+import Popup from "@page/ui/components/Popup";
+import { DEFAULT_DOWNLOAD_SETTINGS } from "@common/consts";
 
-await Varstor.add({
-  open: true,
-  log: [],
-  currentFile: "",
-  currentCount: 0,
-  id: 0,
-  total: 0,
-  isDownloading: false,
-});
+if (!window.popupScriptRun) {
+  await Varstor.add({
+    open: false,
+    log: [],
+    currentFile: "",
+    currentCount: 0,
+    id: 0,
+    total: 0,
+    ...DEFAULT_DOWNLOAD_SETTINGS,
+  });
 
-MessagePopup.update((newState: IMessageUpdatePopup) => {
-  if (newState.log) {
-    const { log } = Varstor.get();
-    newState.log = log.concat(newState.log);
-  }
+  MessagePopup.update((newState: IMessageUpdatePopup) => {
+    if (newState.log) {
+      const { log } = Varstor.get();
+      newState.log = log.concat(newState.log);
+    }
 
-  Varstor.set(newState)
-});
+    Varstor.set(newState);
+  });
 
-Popup.asPopup();
+  Popup.asPopup();
+
+  window.popupScriptRun = true;
+}

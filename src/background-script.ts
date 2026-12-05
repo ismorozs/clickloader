@@ -21,7 +21,11 @@ async function onTabActivated() {
   await runUserScript(tab);
 }
 
-async function onTabUpdated(tabId: number, changeInfo: Record<string, string>, tab: ITab) {
+async function onTabUpdated(
+  tabId: number,
+  changeInfo: Record<string, string>,
+  tab: ITab,
+) {
   if (tab.active && tab.status === "complete") {
     await onTabRemoved(tab.id);
     await runUserScript(tab);

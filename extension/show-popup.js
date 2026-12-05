@@ -1270,6 +1270,7 @@ function addClassPrefix(str, prefix) {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DEFAULT_DOWNLOAD_SETTINGS: () => (/* binding */ DEFAULT_DOWNLOAD_SETTINGS),
 /* harmony export */   DELIMITER: () => (/* binding */ DELIMITER),
 /* harmony export */   EXTENSION_NAME: () => (/* binding */ EXTENSION_NAME),
 /* harmony export */   EXTENSION_TECH_NAME: () => (/* binding */ EXTENSION_TECH_NAME),
@@ -1295,6 +1296,16 @@ const DELIMITER = {
     H: "\t",
     V: "\n",
 };
+const DEFAULT_DOWNLOAD_SETTINGS = {
+    isPreparing: false,
+    asArchive: false,
+    firstNumber: "",
+    firstFileNumber: "",
+    formatsIgnore: "",
+    formatsInclude: "",
+    filesizeMin: "",
+    filesizeMax: "",
+};
 
 
 /***/ },
@@ -1318,6 +1329,7 @@ const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___defa
     "showDownload",
     "stopDownloading",
     "openSettings",
+    "downloadAllOriginalImages",
 ], "MessagePopup");
 
 
@@ -1336,26 +1348,31 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _page_ui_components_Popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/ui/components/Popup */ "./src/page/ui/components/Popup.js");
+/* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
 
 
 
-await varstor__WEBPACK_IMPORTED_MODULE_0___default().add({
-    open: true,
-    log: [],
-    currentFile: "",
-    currentCount: 0,
-    id: 0,
-    total: 0,
-    isDownloading: false,
-});
-_common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.update((newState) => {
-    if (newState.log) {
-        const { log } = varstor__WEBPACK_IMPORTED_MODULE_0___default().get();
-        newState.log = log.concat(newState.log);
-    }
-    varstor__WEBPACK_IMPORTED_MODULE_0___default().set(newState);
-});
-_page_ui_components_Popup__WEBPACK_IMPORTED_MODULE_2__["default"].asPopup();
+
+if (!window.popupScriptRun) {
+    await varstor__WEBPACK_IMPORTED_MODULE_0___default().add({
+        open: false,
+        log: [],
+        currentFile: "",
+        currentCount: 0,
+        id: 0,
+        total: 0,
+        ..._common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_DOWNLOAD_SETTINGS,
+    });
+    _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.update((newState) => {
+        if (newState.log) {
+            const { log } = varstor__WEBPACK_IMPORTED_MODULE_0___default().get();
+            newState.log = log.concat(newState.log);
+        }
+        varstor__WEBPACK_IMPORTED_MODULE_0___default().set(newState);
+    });
+    _page_ui_components_Popup__WEBPACK_IMPORTED_MODULE_2__["default"].asPopup();
+    window.popupScriptRun = true;
+}
 
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } }, 1);
@@ -2038,10 +2055,16 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+function getTime() {
+  const date = new Date();
+  return ""; // removed by dead control flow
+
+}
+
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (simple_els__WEBPACK_IMPORTED_MODULE_0___default()(
   `
   <li @item>
-    <span @checkmark></span>
+    <span @bullet></span>
     <div @text-container >
       <p @text ></p>
       <p @subtext ></p>
@@ -2050,12 +2073,12 @@ __webpack_require__.r(__webpack_exports__);
 `,
   {
     item_class: (downloadId) => (downloadId ? ["success"] : ["error"]),
-    text_html: (text) =>
+    text_html: (text, downloadId) =>
       text &&
       text
         .map(
           (text, i) =>
-            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text}</span>`,
+            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text} ${downloadId ? getTime() : ""}</span>`,
         )
         .join("</br>"),
     textContainer_click: (e, { get }) => {
@@ -2065,9 +2088,7 @@ __webpack_require__.r(__webpack_exports__);
         return;
       }
     },
-    checkmark_style: (downloadId) => ({
-      display: downloadId ? "inline-block" : "none",
-    }),
+    bullet_class: (downloadId) => (downloadId ? ["checkmark"] : ["circle"]),
     subtext_html: (subtext) =>
       subtext
         ? subtext.map((text) => `<span>${text}</span>`).join("</br>")
@@ -2095,6 +2116,16 @@ __webpack_require__.r(__webpack_exports__);
       position: absolute;
       top: 6px;
       left: -12px;
+    }
+
+    .circle {
+      height: 8px;
+      width: 8px;
+      background-color: #7C0A02;
+      border-radius: 50%;
+      position: absolute;
+      top: 12px;
+      left: -13px;
     }
 
     .text-container {
@@ -2147,6 +2178,13 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+function closePopup () {
+  varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ open: false, total: 0, log: [], ..._common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_DOWNLOAD_SETTINGS });
+}
+
+function closeSettings () {
+  varstor__WEBPACK_IMPORTED_MODULE_0___default().set(_common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_DOWNLOAD_SETTINGS);
+}
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
   (_) =>
@@ -2158,6 +2196,35 @@ __webpack_require__.r(__webpack_exports__);
     <ul @log>
       ${_(_LogItem__WEBPACK_IMPORTED_MODULE_4__["default"], (log) => log)}
     </ul>
+    <div @download-options>
+      <p .options-header>Download All Options <span @as-archive></span></p>
+      <div>
+        <div .option title='if naming options is not "Original"'>
+          <p>Start numerical naming from:</p>
+          <p .option-input><input @first-number placeholder="1" type="number" /></p>
+        </div>
+        <div .option>
+          <p>Downloading from n-th found file:</p>
+          <p .option-input><input @first-file-number placeholder="1" type="number" /></p>
+        </div>
+        <div .option title="coma or space separated file extensions, like: svg, gif...">
+          <p>Formats ignore:</p>
+          <p .option-input><input @formats-ignore /></p>
+          <p>include:</p>
+          <p .option-input><input @formats-include /></p>
+        </div>
+        <div .option>
+          <p>File size from:</p>
+          <p .option-input><input @filesize-min placeholder="0 bytes" type="number" /></p>
+          <p>to:</p>
+          <p .option-input><input @filesize-max placeholder="infinite" type="number" /></p>
+        </div>
+      </div>
+      <div .options-buttons>
+        <button @start>Start</button>
+        <button @cancel>Cancel</button>
+      </div>
+    </div>
     <div @progress-container>
       <span @current-file></span>
       <span @progress-spinner>Loading...</span>
@@ -2181,18 +2248,37 @@ __webpack_require__.r(__webpack_exports__);
     currentFile: "",
     currentCount: 0,
     total: 0,
+    firstNumber: "",
+    firstFileNumber: "",
+    formatsIgnore: "",
+    formatsInclude: "",
+    filesizeMin: "",
+    filesizeMax: "",
     container_style: (open) => ({ display: open ? "block" : "none" }),
-    progressContainer_style: (total) => ({ display: total ? "flex" : "none" }),
-    close_click: () => {
-      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ open: false, total: 0, log: [] });
+    downloadOptions_style: (isPreparing) => ({
+      display: isPreparing ? "block" : "none",
+    }),
+    asArchive_text: (asArchive) => (asArchive ? "(as archive)" : ""),
+    firstNumber_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ firstNumber: e.target.value }),
+    firstFileNumber_keyup: (e) =>
+      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ firstFileNumber: e.target.value }),
+    formatsIgnore_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ formatsIgnore: e.target.value }),
+    formatsInclude_keyup: (e) =>
+      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ formatsInclude: e.target.value }),
+    filesizeMin_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ filesizeMin: e.target.value }),
+    filesizeMax_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ filesizeMax: e.target.value }),
+    start_click: (e, { get }) => {
+      _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.downloadAllOriginalImages({ options: get() });
+      get().log.length ? closeSettings() : closePopup();
     },
+    cancel_click: (e, { get }) =>
+      get().log.length ? closeSettings() : closePopup(),
+    progressContainer_style: (total) => ({ display: total ? "flex" : "none" }),
+    close_click: closePopup,
     stop_click: (e, { get }) => {
       const { id, log } = get();
       _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.stopDownloading({ id });
-      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ total: 0 });
-      if (!log.length) {
-        varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ open: false });
-      }
+      log.length ? varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ total: 0 }) : closePopup();
     },
     onChange: (changes, { set }) => {
       if (changes > 0) {
@@ -2216,7 +2302,7 @@ __webpack_require__.r(__webpack_exports__);
       display: flex;
       flex-direction: column;
       background: white;
-      padding: 10px;
+      padding: 15px;
       padding-bottom: 10px;
       gap: 5px;
       border-radius: 20px;
@@ -2286,7 +2372,78 @@ __webpack_require__.r(__webpack_exports__);
       transform: rotate(-45deg);
     }
 
-    .stop {
+    .download-options {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .options-header {
+      font-size: 18px;
+      border-bottom: 1px solid black;
+      margin-top: 12px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .option {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .option p {
+      margin-top: 4px;
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
+
+    .option p:has(input:focus) {
+      border-bottom-color: #0040ff;
+    }
+
+    .option-input {
+      border-bottom: 2px solid black;
+    }
+
+    .option-input input {
+      border: none;
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      width: 100px;
+    }
+
+    .option-input input:focus {
+      outline: none;
+    }
+
+    .options-buttons {
+      display: flex;
+      gap: 7px;
+      margin-top: 18px;
+      margin-bottom: 5px;
+    }
+
+    .start:hover {
+      color: #3CB371;
+      border-color: #3CB371;
+    }
+
+    .cancel:hover {
+      color: rgb(254, 119, 9);
+      border-color: rgb(254, 119, 9);
+    }
+
+    .start:active, .cancel:active, .stop:active {
+      transform: scale(1.02);
+    }
+
+    .options-buttons button, .stop {
       display: inline-block;
       text-align: center;
       background: none;

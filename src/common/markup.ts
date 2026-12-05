@@ -19,14 +19,18 @@ export function createElement(type: string, text: string, classNames = []) {
   return el;
 }
 
-export function setupEventHandler (selector: string, event: string, callback: (e: Event) => void) {
-  const el = typeof selector === "string" ? document
-    .querySelector(selector) : selector;
+export function setupEventHandler(
+  selector: string,
+  event: string,
+  callback: (e: Event) => void,
+) {
+  const el =
+    typeof selector === "string" ? document.querySelector(selector) : selector;
 
   el!.addEventListener(event, (e) => callback(e));
 }
 
-export function createSelect (value: string, options: string[], classes = []) {
+export function createSelect(value: string, options: string[], classes = []) {
   const select = document.createElement("select");
 
   options.forEach((value) => {
@@ -38,8 +42,8 @@ export function createSelect (value: string, options: string[], classes = []) {
 
   select.setAttribute("value", value);
   select.value = value;
-  select.classList.add(...classes)
-  
+  select.classList.add(...classes);
+
   return select;
 }
 
@@ -49,11 +53,11 @@ export function emptyNode(node: HTMLElement) {
   }
 }
 
-export function hasClass (el: HTMLElement, className: string) {
+export function hasClass(el: HTMLElement, className: string) {
   return el.classList.contains(className);
 }
 
-export function downloadFile (content: string, type: string, filename: string) {
+export function downloadFile(content: string, type: string, filename: string) {
   const file = new Blob([content], { type });
   const href = URL.createObjectURL(file);
 
@@ -70,7 +74,7 @@ export function setText(domNode: HTMLElement, text: string) {
   domNode.textContent = text;
 }
 
-export function prependLine (domNode: HTMLElement, text: string) {
+export function prependLine(domNode: HTMLElement, text: string) {
   const span = document.createElement("span");
   span.textContent = text;
   const br = document.createElement("br");

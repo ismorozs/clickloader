@@ -2,21 +2,26 @@ import Messages from "@common/messages";
 
 const REDUNDANT_ELEMENTS = ["SCRIPT", "IFRAME"];
 
-
-export function switchClickHandler (data: IMessageSwitchClickHandler) {
+export function switchClickHandler(data: IMessageSwitchClickHandler) {
   if (window.saveMethod !== data.saveMethod) {
-    document.body.removeEventListener(window.saveMethod as keyof HTMLElementEventMap, sendImageUrl);
+    document.body.removeEventListener(
+      window.saveMethod as keyof HTMLElementEventMap,
+      sendImageUrl,
+    );
   }
 
-  const operation = data.active ? 'add' : 'remove';
-  const listenerMutation = operation + 'EventListener';
-  document.body[listenerMutation as keyof HTMLElement](data.saveMethod, sendImageUrl);
+  const operation = data.active ? "add" : "remove";
+  const listenerMutation = operation + "EventListener";
+  document.body[listenerMutation as keyof HTMLElement](
+    data.saveMethod,
+    sendImageUrl,
+  );
 
   window.saveMethod = data.saveMethod;
 }
 
-function sendImageUrl (e: Event) {
-  if (window.saveMethod === 'mousedown' && !(e as MouseEvent).shiftKey) {
+function sendImageUrl(e: Event) {
+  if (window.saveMethod === "mousedown" && !(e as MouseEvent).shiftKey) {
     return;
   }
 
@@ -29,17 +34,17 @@ function sendImageUrl (e: Event) {
         href: document.location.href,
       },
       original: {
-        href: originalHref
-      }
+        href: originalHref,
+      },
     });
   }
 }
 
-function extractSrc (el: HTMLMediaElement) {
+function extractSrc(el: HTMLMediaElement) {
   let url;
 
   const testEl = document.createElement(el.tagName) as HTMLMediaElement;
-  const possibleSources = el.querySelectorAll('source');
+  const possibleSources = el.querySelectorAll("source");
   if (possibleSources.length) {
     for (let i = 0; i < possibleSources.length; i++) {
       const source = possibleSources[i];
@@ -63,7 +68,9 @@ function extractSrc (el: HTMLMediaElement) {
   return { thumbUrl: url, originalHref };
 }
 
-export function gatherAllThumbnails({ thumbnailSelector }: IMessageGatherAllThumbnails) {
+export function gatherAllThumbnails({
+  thumbnailSelector,
+}: IMessageGatherAllThumbnails) {
   const imageSelector = thumbnailSelector || "[src]";
 
   return Array.from(document.querySelectorAll(imageSelector))
@@ -80,8 +87,8 @@ export function gatherAllThumbnails({ thumbnailSelector }: IMessageGatherAllThum
           title: document.title,
         },
         original: {
-          href: a && a.href
-        }
+          href: a && a.href,
+        },
       };
     });
 }

@@ -37,14 +37,14 @@ export function isDownloadingInProgress(id: number, boolean?: boolean) {
   return getTabStatus(id, "isDownloadingInProgress", boolean);
 }
 
-export function getTabStatus (id: number, prop: string, boolean?: boolean) {
+export function getTabStatus(id: number, prop: string, boolean?: boolean) {
   const { tabs } = Varstor.get();
   if (!tabs[id]) {
     tabs[id] = {};
   }
 
   if (typeof boolean === "boolean") {
-    tabs[id][prop] = boolean
+    tabs[id][prop] = boolean;
     Varstor.set({ tabs });
   }
 

@@ -3,6 +3,15 @@ import { executeScript, getCurrentTab } from "./helpers";
 import { SCRIPTS } from "@common/consts";
 import { isScriptUsed } from "@common/state";
 
+// export async function updatePopupLog(downloadId: number, downloadUrl: IDownloadData, downloadTab: ITab) {
+//   await updatePopup(
+//     {
+//       log: [[{ text: dow }]],
+//     },
+//     downloadTab,
+//   );
+// }
+
 export async function updatePopupLog(
   {
     text,
@@ -23,33 +32,16 @@ export async function updatePopupLog(
   );
 }
 
-export async function updatePopupLoading(
-  currentFile: string,
-  currentCount: number,
-  total: number,
-  downloadTab: ITab,
-) {
-  await updatePopup(
-    {
-      currentFile,
-      currentCount,
-      total,
-      isDownloading: true,
-    },
-    downloadTab,
-  );
-}
-
 export async function updatePopup(
   newState: IMessageUpdatePopup,
   popupTab?: ITab,
 ) {
   const { id } = popupTab || (await getCurrentTab());
 
-  if (!isScriptUsed(id, SCRIPTS.SHOW_POPUP)) {
-    await executeScript(id, SCRIPTS.SHOW_POPUP);
-    isScriptUsed(id, SCRIPTS.SHOW_POPUP, true);
+  if (!isScriptUsed(id, SCRIPTS.PAGE)) {
+    await executeScript(id, SCRIPTS.PAGE);
+    isScriptUsed(id, SCRIPTS.PAGE, true);
   }
-  
+
   return MessagePopup.update({ ...newState, id, open: true }, id);
 }

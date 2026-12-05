@@ -6,22 +6,18 @@ import { SCRIPTS, PAGES } from "@common/consts";
 import {
   executeScript,
   getCurrentTab,
-  prepareDownloadingArgs,
+  fetchContent,
   updateAllOriginalUrls,
   gatherAllThumbnails,
+  browserDownload,
 } from "./helpers";
-import Errors from "./errors";
 import { isHTTPUrl } from "@common/helpers";
 import Messages from "@common/messages";
-import { updatePopup, updatePopupLog, updatePopupLoading } from "./messages";
+import { updatePopup } from "./messages";
 
 export async function runUserScript(currentTab?: ITab) {
   const { active, saveMethod, tabs } = State.get();
   const { id, url } = currentTab || (await getCurrentTab());
-
-  if (!isHTTPUrl(url)) {
-    return;
-  }
 
   const tab = tabs[id];
   if (!isScriptUsed(id, SCRIPTS.PAGE)) {
@@ -42,101 +38,104 @@ export async function runUserScript(currentTab?: ITab) {
   await State.set({ tabs });
 }
 
-export async function saveContent(data: IMessageSaveContent) {
-  const { downloadUrl, fullFileName, fileName } =
-    await prepareDownloadingArgs(data);
+export async function saveContent(
+  data: IMessageSaveContent,
+  options?: IDownloadOptions,
+) {
+  const { response, fileName, folderPath, isValid } = await fetchContent(
+    data,
+    options,
+  );
 
-  let downloadId;
-  try {
-    const response = await fetch(downloadUrl);
-    const file = await response.clone().blob();
-    if (file.type.startsWith("text")) {
-      throw Error;
-    }
-    downloadId = await download(URL.createObjectURL(file), fullFileName);
-  } catch (e) {
-    updatePopupLog({ ...Errors.noOriginalNotMedia(data) });
-    downloadId = await download(data.thumbnail.url, fullFileName);
+  if (!isValid) {
+    return;
   }
 
-  updatePopupLog({ downloadId, text: [fileName] });
+  await browserDownload(await response.blob(), fileName, folderPath);
 }
 
 export async function downloadAllOriginalImages(
-  raw?: boolean,
-  message?: IMessageDownloadAllImagesRaw,
+  message: IMessageDownloadAllImages,
 ) {
-  const { imagesData, downloadTab } = message
-    ? message
-    : {
-        imagesData: await gatherAllThumbnails(),
-        downloadTab: await getCurrentTab(),
-      };
+  const imagesData = message.imagesData || (await gatherAllThumbnails());
+  const downloadTab = message.downloadTab || (await getCurrentTab());
 
   await updateAllOriginalUrls(imagesData, downloadTab);
 
-  raw
-    ? await downloadAllOriginalImagesRaw({ imagesData, downloadTab })
-    : await downloadAllOriginalImagesAsArchive({ imagesData, downloadTab });
+  message.options.asArchive
+    ? await downloadAllOriginalImagesAsArchive({
+        ...message,
+        imagesData,
+        downloadTab,
+      })
+    : await downloadAllOriginalImagesRaw({
+        ...message,
+        imagesData,
+        downloadTab,
+      });
 }
 
-async function downloadAllOriginalImagesRaw(
-  message: IMessageDownloadAllImagesRaw,
-) {
-  const { imagesData, downloadTab } = message;
-
+async function downloadAllOriginalImagesRaw({
+  imagesData,
+  downloadTab,
+  options,
+}: IMessageDownloadAllImages) {
   isDownloadingInProgress(downloadTab.id, true);
 
-  for (let i = 0; i < imagesData.length; i++) {
+  for (let i = options.firstFileNumber - 1; i < imagesData.length; i++) {
     const imageData = imagesData[i];
 
     if (isDownloadingInProgress(downloadTab.id)) {
-      await updatePopupLoading(
-        `Downloading: ${imageData.original.url}`,
-        i + 1,
-        imagesData.length,
+      await updatePopup(
+        {
+          currentFile: `Downloading: ${imageData.original.url}`,
+          currentCount: i + 1,
+          total: imagesData.length,
+        },
         downloadTab,
       );
-      await saveContent({ ...imageData });
+      await saveContent(imageData, options);
     }
   }
 
   await updatePopup({ total: 0 }, downloadTab);
-
   isDownloadingInProgress(downloadTab.id, false);
 }
 
-async function downloadAllOriginalImagesAsArchive(
-  message: IMessageDownloadAllImagesRaw,
-) {
-  const { imagesData, downloadTab } = message;
-
+async function downloadAllOriginalImagesAsArchive({
+  imagesData,
+  downloadTab,
+  options,
+}: IMessageDownloadAllImages) {
+  const { firstNumber, firstFileNumber } = options;
   isDownloadingInProgress(downloadTab.id, true);
 
   const zip = new JSZip();
 
-  var args;
-  for (let i = 0; i < imagesData.length; i++) {
+  var content;
+  for (let i = firstFileNumber - 1; i < imagesData.length; i++) {
     if (isDownloadingInProgress(downloadTab.id)) {
       const imageData = imagesData[i];
-      await updatePopupLoading(
-        `Downloading: ${imageData.original.url}`,
-        i + 1,
-        imagesData.length,
+      await updatePopup(
+        {
+          currentFile: `Downloading: ${imageData.original.url}`,
+          currentCount: i + 1,
+          total: imagesData.length,
+        },
         downloadTab,
       );
-      args = await prepareDownloadingArgs(imageData, `${i + 1}. `);
-      let fileExtension = "";
-      let response = await fetch(args.downloadUrl);
-      const { type } = await response.clone().blob();
 
-      if (type.startsWith("text")) {
-        response = await fetch(imageData.thumbnail.url);
-        fileExtension = `.${args.thumbnailExtension}`;
+      content = await fetchContent(imageData, {
+        ...options,
+        prefix: `${firstNumber + i}. `,
+      });
+
+      if (!content.isValid) {
+        continue;
       }
 
-      const file = await response.arrayBuffer();
-      zip.file(`${args.fileName}${fileExtension}`, file);
+      const file = await content.response.arrayBuffer();
+      zip.file(content.fileName, file);
     }
   }
 
@@ -145,18 +144,14 @@ async function downloadAllOriginalImagesAsArchive(
     streamFiles: true,
   });
 
-  const downloadId = await download(
-    URL.createObjectURL(zipData),
-    `${args!.fullFileName}.zip`,
-  );
-  await updatePopupLog({ downloadId, text: [`${args!.fileName}.zip`] }, downloadTab);
   await updatePopup({ total: 0 }, downloadTab);
-
   isDownloadingInProgress(downloadTab.id, false);
-}
 
-async function download(url: string, filename: string) {
-  return browser.downloads.download({ url, saveAs: false, filename });
+  await browserDownload(
+    zipData,
+    `${content?.fileName}.zip`,
+    content!.folderPath,
+  );
 }
 
 export function openSettings(message: IMessageOpenSettings) {

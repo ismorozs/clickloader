@@ -32,6 +32,7 @@ __webpack_require__.r(__webpack_exports__);
     "saveContent",
     "updateState",
     "setupGallery",
+    "gatherAllThumbnails",
 ]));
 
 
@@ -75,13 +76,13 @@ function switchClickHandler(data) {
     if (window.saveMethod !== data.saveMethod) {
         document.body.removeEventListener(window.saveMethod, sendImageUrl);
     }
-    const operation = data.active ? 'add' : 'remove';
-    const listenerMutation = operation + 'EventListener';
+    const operation = data.active ? "add" : "remove";
+    const listenerMutation = operation + "EventListener";
     document.body[listenerMutation](data.saveMethod, sendImageUrl);
     window.saveMethod = data.saveMethod;
 }
 function sendImageUrl(e) {
-    if (window.saveMethod === 'mousedown' && !e.shiftKey) {
+    if (window.saveMethod === "mousedown" && !e.shiftKey) {
         return;
     }
     const { thumbUrl, originalHref } = extractSrc(e.target);
@@ -93,15 +94,15 @@ function sendImageUrl(e) {
                 href: document.location.href,
             },
             original: {
-                href: originalHref
-            }
+                href: originalHref,
+            },
         });
     }
 }
 function extractSrc(el) {
     let url;
     const testEl = document.createElement(el.tagName);
-    const possibleSources = el.querySelectorAll('source');
+    const possibleSources = el.querySelectorAll("source");
     if (possibleSources.length) {
         for (let i = 0; i < possibleSources.length; i++) {
             const source = possibleSources[i];
@@ -121,7 +122,7 @@ function extractSrc(el) {
     const originalHref = a && a.href;
     return { thumbUrl: url, originalHref };
 }
-function gatherAllThumbnails({ thumbnailSelector }) {
+function gatherAllThumbnails({ thumbnailSelector, }) {
     const imageSelector = thumbnailSelector || "[src]";
     return Array.from(document.querySelectorAll(imageSelector))
         .filter((el) => {
@@ -136,8 +137,8 @@ function gatherAllThumbnails({ thumbnailSelector }) {
                 title: document.title,
             },
             original: {
-                href: a && a.href
-            }
+                href: a && a.href,
+            },
         };
     });
 }
@@ -246,7 +247,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _page_actions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @page/actions */ "./src/page/actions.ts");
 
 
-(0,_common_messages_thumbnails__WEBPACK_IMPORTED_MODULE_0__.MessageGatherAllThumbnails)(_page_actions__WEBPACK_IMPORTED_MODULE_1__.gatherAllThumbnails);
+if (!window.thumbnailsScriptRun) {
+    (0,_common_messages_thumbnails__WEBPACK_IMPORTED_MODULE_0__.MessageGatherAllThumbnails)(_page_actions__WEBPACK_IMPORTED_MODULE_1__.gatherAllThumbnails);
+    window.thumbnailsScriptRun = true;
+}
 
 })();
 

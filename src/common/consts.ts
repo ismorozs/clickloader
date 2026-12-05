@@ -13,10 +13,21 @@ export const SCRIPTS = {
 
 export const PAGES = {
   SETTINGS: "/options/options.html",
-  IMAGES_GALLERY:"/images-gallery/index.html",
-}
+  IMAGES_GALLERY: "/images-gallery/index.html",
+};
 
 export const DELIMITER = {
   H: "\t",
   V: "\n",
+};
+
+export const DEFAULT_DOWNLOAD_SETTINGS = {
+  isPreparing: false,
+  asArchive: false,
+  firstNumber: "",
+  firstFileNumber: "",
+  formatsIgnore: "",
+  formatsInclude: "",
+  filesizeMin: "",
+  filesizeMax: "",
 };

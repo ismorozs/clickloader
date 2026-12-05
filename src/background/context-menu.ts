@@ -2,8 +2,13 @@ const browser = require("webextension-polyfill");
 import createContextMenu from "webextension-contextmenu";
 
 import State, { getPageRules } from "@common/state";
-import { openSettings, openGalleryPage, downloadAllOriginalImages } from "./actions";
+import {
+  openSettings,
+  openGalleryPage,
+} from "./actions";
 import { getCurrentTab } from "./helpers";
+import { updatePopup } from "./messages";
+import { DEFAULT_DOWNLOAD_SETTINGS } from "@common/consts";
 
 const EVENT_MEANINGS = {
   contextmenu: "Right-click",
@@ -16,12 +21,12 @@ const NAMING_STATES = ["Title", "URL", "Original"];
 const DOWNLOAD_ALL_OPTIONS = ["As archive", "Raw"];
 
 const TITLE = {
-  MAIN: (isActive: boolean) =>
-    `Save on Click ${isActive ? "(active)" : ""}`,
+  MAIN: (isActive: boolean) => `Save on Click ${isActive ? "(active)" : ""}`,
   SWITCH: (isActive: boolean) => (isActive ? "Disable" : "Enable"),
   FOLDER_SUBMENU: (currentFolder: string) => "Save folder: /" + currentFolder,
   METHOD_SUBMENU: (currentMethod: string) =>
-    "Save method: " + EVENT_MEANINGS[currentMethod as keyof typeof EVENT_MEANINGS],
+    "Save method: " +
+    EVENT_MEANINGS[currentMethod as keyof typeof EVENT_MEANINGS],
   NAMING_SUBMENU: (currentNaming: string) => `Save naming: ${currentNaming}`,
   DOWNLOAD_ALL_SUBMENU: "Download all from the page",
   TRY_DOWNLOAD_ORIGINAL: (isTryOriginal: boolean) =>
@@ -35,18 +40,13 @@ function separator(str: number) {
 }
 
 export async function setupContextMenu(tab?: ITab) {
-  const {
-    active,
-    saveFolders,
-    saveFolder,
-    saveMethod,
-    saveNaming,
-  } = State.get();
-  const { url } = tab || await getCurrentTab();
+  const { active, saveFolders, saveFolder, saveMethod, saveNaming } =
+    State.get();
+  const { url } = tab || (await getCurrentTab());
   const pageRules = getPageRules(url);
-  
+
   const currentSaveNaming = pageRules.naming || saveNaming;
-  const currentSaveFolder = `${saveFolder}${pageRules.folder ? pageRules.folder : ""}`
+  const currentSaveFolder = `${saveFolder}${pageRules.folder ? pageRules.folder : ""}`;
 
   const saveFoldersSubmenu = Object.fromEntries(
     saveFolders.map((folder: string) => [
@@ -61,22 +61,27 @@ export async function setupContextMenu(tab?: ITab) {
   const saveMehodSubmenu = Object.fromEntries(
     Object.entries(EVENT_MEANINGS).map(([method, title]) => [
       title,
-      [method === saveMethod ? [true] : [], changeSaveMethod.bind(null, method)],
-    ]),
-  );
-
-  const saveNamingSubmenu = pageRules.naming ? openSettings : Object.fromEntries(
-    NAMING_STATES.map((naming) => [
-      naming,
       [
-        naming === saveNaming ? [true] : [],
-        changeSaveNaming.bind(null, naming),
+        method === saveMethod ? [true] : [],
+        changeSaveMethod.bind(null, method),
       ],
     ]),
   );
 
+  const saveNamingSubmenu = pageRules.naming
+    ? openSettings
+    : Object.fromEntries(
+        NAMING_STATES.map((naming) => [
+          naming,
+          [
+            naming === saveNaming ? [true] : [],
+            changeSaveNaming.bind(null, naming),
+          ],
+        ]),
+      );
+
   const downloadAllSubmenu = Object.fromEntries(
-    DOWNLOAD_ALL_OPTIONS.map((title, i) => [title, downloadAll.bind(null, i)]),
+    DOWNLOAD_ALL_OPTIONS.map((title, i) => [title, downloadAll.bind(null, !i)]),
   );
 
   await createContextMenu({
@@ -99,10 +104,6 @@ async function onSwitchClicked(active: boolean) {
   State.set({ active });
 }
 
-function changeTryDownloadOriginal(tryOriginal: boolean) {
-  State.set({ tryOriginal });
-}
-
 function changeSaveFolder(saveFolder: string) {
   State.set({ saveFolder });
 }
@@ -119,6 +120,6 @@ function openPagePictures() {
   openGalleryPage();
 }
 
-function downloadAll(downloadIdx: number) {
-  downloadAllOriginalImages(!!downloadIdx)
+function downloadAll(asArchive: boolean) {
+  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparing: true, asArchive });
 }

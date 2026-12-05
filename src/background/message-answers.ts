@@ -1,7 +1,13 @@
-import Messages from '@common/messages';
+import Messages from "@common/messages";
 import { MessagePopup } from "@common/messages/popup";
 import State, { isDownloadingInProgress } from "@common/state";
-import { openSettings, saveContent, showDownload } from './actions';
+import {
+  downloadAllOriginalImages,
+  openSettings,
+  saveContent,
+  showDownload,
+} from "./actions";
+import { normalizeDownloadOptions } from "@common/helpers";
 
 Messages.saveContent(saveContent);
 Messages.updateState(async (state: IMessageNewState) => {
@@ -12,6 +18,12 @@ Messages.updateState(async (state: IMessageNewState) => {
   State.set(state);
 });
 
-MessagePopup.stopDownloading(({ id }: IMessageStopDownloading) => isDownloadingInProgress(id, false));
+MessagePopup.stopDownloading(({ id }: IMessageStopDownloading) =>
+  isDownloadingInProgress(id, false),
+);
 MessagePopup.showDownload(showDownload);
 MessagePopup.openSettings(openSettings);
+MessagePopup.downloadAllOriginalImages((message: IMessageDownloadAllImages) => {
+  message.options = { ...message.options, ...normalizeDownloadOptions(message.options!) }
+  downloadAllOriginalImages(message);
+});
