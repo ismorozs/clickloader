@@ -48,11 +48,12 @@ export async function saveContent(data: IMessageSaveContent) {
 
   let downloadId;
   try {
-    downloadId = await download(downloadUrl, fullFileName);
-    const [{ mime }] = await browser.downloads.search({ id: downloadId });
-    if (mime.startsWith("text")) {
+    const response = await fetch(downloadUrl);
+    const file = await response.clone().blob();
+    if (file.type.startsWith("text")) {
       throw Error;
     }
+    downloadId = await download(URL.createObjectURL(file), fullFileName);
   } catch (e) {
     updatePopupLog({ ...Errors.noOriginalNotMedia(data) });
     downloadId = await download(data.thumbnail.url, fullFileName);
@@ -100,6 +101,8 @@ async function downloadAllOriginalImagesRaw(
     }
   }
 
+  await updatePopup({ total: 0 }, downloadTab);
+
   isDownloadingInProgress(downloadTab.id, false);
 }
 
@@ -146,7 +149,7 @@ async function downloadAllOriginalImagesAsArchive(
     URL.createObjectURL(zipData),
     `${args!.fullFileName}.zip`,
   );
-  await updatePopupLog({ downloadId, text: [`${args!.fileName}.zip`] });
+  await updatePopupLog({ downloadId, text: [`${args!.fileName}.zip`] }, downloadTab);
   await updatePopup({ total: 0 }, downloadTab);
 
   isDownloadingInProgress(downloadTab.id, false);

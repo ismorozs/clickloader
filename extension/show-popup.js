@@ -1335,7 +1335,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
-/* harmony import */ var _page_ui_popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/ui/popup */ "./src/page/ui/popup.js");
+/* harmony import */ var _page_ui_components_Popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/ui/components/Popup */ "./src/page/ui/components/Popup.js");
 
 
 
@@ -1355,7 +1355,7 @@ _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.update((newStat
     }
     varstor__WEBPACK_IMPORTED_MODULE_0___default().set(newState);
 });
-_page_ui_popup__WEBPACK_IMPORTED_MODULE_2__["default"].asPopup();
+_page_ui_components_Popup__WEBPACK_IMPORTED_MODULE_2__["default"].asPopup();
 
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } }, 1);
@@ -2021,10 +2021,10 @@ function removeStorageKey(type, key) {
 
 /***/ },
 
-/***/ "./src/page/ui/popup.js"
-/*!******************************!*\
-  !*** ./src/page/ui/popup.js ***!
-  \******************************/
+/***/ "./src/page/ui/components/LogItem.js"
+/*!*******************************************!*\
+  !*** ./src/page/ui/components/LogItem.js ***!
+  \*******************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -2032,18 +2032,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
-/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
-/* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
+/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
+/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 
 
 
-
-
-const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (simple_els__WEBPACK_IMPORTED_MODULE_0___default()(
   `
   <li @item>
     <span @checkmark></span>
@@ -2066,7 +2061,7 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
     textContainer_click: (e, { get }) => {
       const { downloadId } = get();
       if (get().downloadId) {
-        _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.showDownload({ downloadId });
+        _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.showDownload({ downloadId });
         return;
       }
     },
@@ -2078,7 +2073,7 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
         ? subtext.map((text) => `<span>${text}</span>`).join("</br>")
         : "",
     subtext_style: (subtext) => ({ display: subtext ? "block" : "none" }),
-    subtext_click: () => _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.openSettings(),
+    subtext_click: () => _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openSettings(),
   },
   `.item {
       padding: 5px;
@@ -2123,7 +2118,35 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
       cursor: pointer;
     }
   `,
-);
+));
+
+
+/***/ },
+
+/***/ "./src/page/ui/components/Popup.js"
+/*!*****************************************!*\
+  !*** ./src/page/ui/components/Popup.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
+/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
+/* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
+/* harmony import */ var _LogItem__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./LogItem */ "./src/page/ui/components/LogItem.js");
+
+
+
+
+
+
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
   (_) =>
@@ -2133,32 +2156,43 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
       <div @close title="Close"></div>
     </div>
     <ul @log>
-      ${_(LogItem, (log) => log)}
+      ${_(_LogItem__WEBPACK_IMPORTED_MODULE_4__["default"], (log) => log)}
     </ul>
     <div @progress-container>
       <span @current-file></span>
       <span @progress-spinner>Loading...</span>
-      <p @current-count></p>
-      /
-      <p @total></p>
+      <p>
+        <span @current-count></span>
+        /
+        <span @total></span>
+      </p>
+      
       <button @stop>Stop</button>
     </div>
   </div>`,
   {
     open: false,
-    log: { _: [] },
+    log: {
+      _: [],
+      onChange: (change, state, el) => {
+        el.scrollTop = el.scrollHeight;
+      },
+    },
     currentFile: "",
     currentCount: 0,
     total: 0,
     container_style: (open) => ({ display: open ? "block" : "none" }),
-    progressContainer_style: (total) => ({ display: total ? "block" : "none" }),
+    progressContainer_style: (total) => ({ display: total ? "flex" : "none" }),
     close_click: () => {
       varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ open: false, total: 0, log: [] });
     },
     stop_click: (e, { get }) => {
-      const { id } = get();
+      const { id, log } = get();
       _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.stopDownloading({ id });
       varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ total: 0 });
+      if (!log.length) {
+        varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ open: false });
+      }
     },
     onChange: (changes, { set }) => {
       if (changes > 0) {
@@ -2209,8 +2243,9 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
     .log {
       padding: 0;
       margin: 0;
-      margin-bottom: 10px
-      max-height: 500px;
+      margin-bottom: 10px;
+      max-height: 66vh;
+      overflow: auto;
     }
 
     .close {
@@ -2255,16 +2290,18 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
       display: inline-block;
       text-align: center;
       background: none;
-      font-size: 20px;
+      font-size: 18px;
       min-width: 68px;
       box-sizing: border-box;
-      padding: 10px 18px;
+      padding: 5px 8px;
       vertical-align: bottom;
-      width: 250px;
+      width: 90px;
       align-self: end;
       background-color: white;
       border: 2px solid black;
       cursor: pointer;
+      position: relative;
+      top: -2px;
     }
 
     .stop:hover {
@@ -2273,12 +2310,17 @@ const LogItem = simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
     }
 
     .progress-container {
-      font-size: 18px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      margin-top: 10px;
       margin-right: 3px;
       gap: 15px;
+    }
+
+    .progress-container p {
+      margin: 0;
     }
 
     .progress-spinner {

@@ -1,12 +1,16 @@
 const browser = require("webextension-polyfill");
 
-import State, { getPageRules, isDownloadingInProgress, isScriptUsed } from "@common/state";
+import State, {
+  getPageRules,
+  isDownloadingInProgress,
+  isScriptUsed,
+} from "@common/state";
 import Messages from "@common/messages";
 import { MessageGatherAllThumbnails } from "@common/messages/thumbnails";
 import { updatePopupLoading, updatePopupLog } from "./messages";
 import { extractExtension, getFileName } from "@common/helpers";
 import { SCRIPTS } from "@common/consts";
-import Errors from './errors';
+import Errors from "./errors";
 
 export async function executeScript(tabId: number, file: string) {
   try {
@@ -34,14 +38,16 @@ export async function prepareDownloadingArgs(
   const { saveNaming, saveFolder } = State.get();
   const pageRules = getPageRules(imageData.thumbnail.href);
 
-  const downloadUrl = imageData.original.url || await getOriginalUrl(imageData);
+  const downloadUrl =
+    imageData.original.url || (await getOriginalUrl(imageData));
   const folderPath =
     `${saveFolder ? saveFolder + "/" : ""}${pageRules.folder}/`.replace(
       /\/+/g,
       "/",
     );
   const fileExtension = extractExtension(downloadUrl);
-  const thumbnailExtension = extractExtension(imageData.thumbnail.url);
+  const thumbnailExtension =
+    imageData.thumbnail.url && extractExtension(imageData.thumbnail.url);
   const name = getFileName(imageData, pageRules.naming || saveNaming, {
     prefix,
   });
@@ -125,8 +131,8 @@ export async function gatherAllThumbnails() {
 
   if (!isScriptUsed(id, SCRIPTS.GATHER_ALL_THUMBNAILS)) {
     await executeScript(id, SCRIPTS.GATHER_ALL_THUMBNAILS);
-    isScriptUsed(id, SCRIPTS.GATHER_ALL_THUMBNAILS, true)
+    isScriptUsed(id, SCRIPTS.GATHER_ALL_THUMBNAILS, true);
   }
-  
+
   return MessageGatherAllThumbnails({ thumbnailSelector }, id);
 }

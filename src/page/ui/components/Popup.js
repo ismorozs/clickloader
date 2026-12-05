@@ -2,88 +2,8 @@ import Varstor from "varstor";
 import create from "simple-els";
 import { MessagePopup } from "@common/messages/popup";
 import { EXTENSION_NAME } from "@common/consts";
+import LogItem from './LogItem';
 
-const LogItem = create(
-  `
-  <li @item>
-    <span @checkmark></span>
-    <div @text-container >
-      <p @text ></p>
-      <p @subtext ></p>
-    </div>
-  </li>
-`,
-  {
-    item_class: (downloadId) => (downloadId ? ["success"] : ["error"]),
-    text_html: (text) =>
-      text &&
-      text
-        .map(
-          (text, i) =>
-            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text}</span>`,
-        )
-        .join("</br>"),
-    textContainer_click: (e, { get }) => {
-      const { downloadId } = get();
-      if (get().downloadId) {
-        MessagePopup.showDownload({ downloadId });
-        return;
-      }
-    },
-    checkmark_style: (downloadId) => ({
-      display: downloadId ? "inline-block" : "none",
-    }),
-    subtext_html: (subtext) =>
-      subtext
-        ? subtext.map((text) => `<span>${text}</span>`).join("</br>")
-        : "",
-    subtext_style: (subtext) => ({ display: subtext ? "block" : "none" }),
-    subtext_click: () => MessagePopup.openSettings(),
-  },
-  `.item {
-      padding: 5px;
-      margin-left: 23px;
-      position: relative;
-      color: #005A9C;
-      font-size: 14px;
-      line-height: 1.4;
-      list-style: none;
-    }
-
-    .checkmark {
-      display: inline-block;
-      transform: rotate(45deg);
-      height: 10px;
-      width: 4px; 
-      border-bottom: 3px solid #78b13f;
-      border-right: 3px solid #78b13f;
-      position: absolute;
-      top: 6px;
-      left: -12px;
-    }
-
-    .text-container {
-      margin: 0;
-    }
-
-    .text, .subtext {
-      margin: 0;
-    }
-
-    .subtext {
-      margin-top: 5px;
-    }
-
-    .error {
-      color: #7C0A02;
-    }
-
-    .success:hover .text, .subtext:hover {
-      text-decoration: underline;
-      cursor: pointer;
-    }
-  `,
-);
 
 export default create(
   (_) =>
@@ -98,27 +18,38 @@ export default create(
     <div @progress-container>
       <span @current-file></span>
       <span @progress-spinner>Loading...</span>
-      <p @current-count></p>
-      /
-      <p @total></p>
+      <p>
+        <span @current-count></span>
+        /
+        <span @total></span>
+      </p>
+      
       <button @stop>Stop</button>
     </div>
   </div>`,
   {
     open: false,
-    log: { _: [] },
+    log: {
+      _: [],
+      onChange: (change, state, el) => {
+        el.scrollTop = el.scrollHeight;
+      },
+    },
     currentFile: "",
     currentCount: 0,
     total: 0,
     container_style: (open) => ({ display: open ? "block" : "none" }),
-    progressContainer_style: (total) => ({ display: total ? "block" : "none" }),
+    progressContainer_style: (total) => ({ display: total ? "flex" : "none" }),
     close_click: () => {
       Varstor.set({ open: false, total: 0, log: [] });
     },
     stop_click: (e, { get }) => {
-      const { id } = get();
+      const { id, log } = get();
       MessagePopup.stopDownloading({ id });
       Varstor.set({ total: 0 });
+      if (!log.length) {
+        Varstor.set({ open: false });
+      }
     },
     onChange: (changes, { set }) => {
       if (changes > 0) {
@@ -169,8 +100,9 @@ export default create(
     .log {
       padding: 0;
       margin: 0;
-      margin-bottom: 10px
-      max-height: 500px;
+      margin-bottom: 10px;
+      max-height: 66vh;
+      overflow: auto;
     }
 
     .close {
@@ -215,16 +147,18 @@ export default create(
       display: inline-block;
       text-align: center;
       background: none;
-      font-size: 20px;
+      font-size: 18px;
       min-width: 68px;
       box-sizing: border-box;
-      padding: 10px 18px;
+      padding: 5px 8px;
       vertical-align: bottom;
-      width: 250px;
+      width: 90px;
       align-self: end;
       background-color: white;
       border: 2px solid black;
       cursor: pointer;
+      position: relative;
+      top: -2px;
     }
 
     .stop:hover {
@@ -233,12 +167,17 @@ export default create(
     }
 
     .progress-container {
-      font-size: 18px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      margin-top: 10px;
       margin-right: 3px;
       gap: 15px;
+    }
+
+    .progress-container p {
+      margin: 0;
     }
 
     .progress-spinner {

@@ -1,6 +1,6 @@
 import Varstor from 'varstor';
 import { MessagePopup } from "@common/messages/popup";
-import Popup from '@page/ui/popup';
+import Popup from '@page/ui/components/Popup';
 
 await Varstor.add({
   open: true,

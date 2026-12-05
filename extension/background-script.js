@@ -434,11 +434,12 @@ async function saveContent(data) {
     const { downloadUrl, fullFileName, fileName } = await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.prepareDownloadingArgs)(data);
     let downloadId;
     try {
-        downloadId = await download(downloadUrl, fullFileName);
-        const [{ mime }] = await browser.downloads.search({ id: downloadId });
-        if (mime.startsWith("text")) {
+        const response = await fetch(downloadUrl);
+        const file = await response.clone().blob();
+        if (file.type.startsWith("text")) {
             throw Error;
         }
+        downloadId = await download(URL.createObjectURL(file), fullFileName);
     }
     catch (e) {
         (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_3__["default"].noOriginalNotMedia(data) });
@@ -468,6 +469,7 @@ async function downloadAllOriginalImagesRaw(message) {
             await saveContent({ ...imageData });
         }
     }
+    await (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopup)({ total: 0 }, downloadTab);
     (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isDownloadingInProgress)(downloadTab.id, false);
 }
 async function downloadAllOriginalImagesAsArchive(message) {
@@ -496,7 +498,7 @@ async function downloadAllOriginalImagesAsArchive(message) {
         streamFiles: true,
     });
     const downloadId = await download(URL.createObjectURL(zipData), `${args.fullFileName}.zip`);
-    await (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLog)({ downloadId, text: [`${args.fileName}.zip`] });
+    await (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLog)({ downloadId, text: [`${args.fileName}.zip`] }, downloadTab);
     await (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopup)({ total: 0 }, downloadTab);
     (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.isDownloadingInProgress)(downloadTab.id, false);
 }
@@ -735,10 +737,10 @@ function getCurrentTab() {
 async function prepareDownloadingArgs(imageData, prefix) {
     const { saveNaming, saveFolder } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
     const pageRules = (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.getPageRules)(imageData.thumbnail.href);
-    const downloadUrl = imageData.original.url || await getOriginalUrl(imageData);
+    const downloadUrl = imageData.original.url || (await getOriginalUrl(imageData));
     const folderPath = `${saveFolder ? saveFolder + "/" : ""}${pageRules.folder}/`.replace(/\/+/g, "/");
     const fileExtension = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.extractExtension)(downloadUrl);
-    const thumbnailExtension = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.extractExtension)(imageData.thumbnail.url);
+    const thumbnailExtension = imageData.thumbnail.url && (0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.extractExtension)(imageData.thumbnail.url);
     const name = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.getFileName)(imageData, pageRules.naming || saveNaming, {
         prefix,
     });
