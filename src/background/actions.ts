@@ -201,16 +201,33 @@ export function openSettings(message: IMessageOpenSettings) {
   }
 }
 
-export async function openGalleryPage({ options }: { options: IDownloadOptions }) {
+export async function openGalleryPage(options: IDownloadOptions) {
   const imagesTab = await getCurrentTab();
   const imagesData = await gatherAllThumbnails(options);
+
+  const filteredImagesData = [] as IImageFullData[];
+
+  imagesData.forEach((imageData: IImageFullData) => {
+    if (checkFileForErrors({ url: imageData.original.href }, options)) {
+      updatePopupLog({
+        ...FetchFileErrors.Url(imageData.original.href, options),
+      }, imagesTab);
+      return;
+    }
+    filteredImagesData.push(imageData)
+  });
+
+  if (!filteredImagesData.length) {
+    updatePopupLog({ ...Errors.noThumbnails(imagesTab, options) });
+    return;
+  }
 
   const galleryTab = await browser.tabs.create({
     active: true,
     url: PAGES.IMAGES_GALLERY,
   });
 
-  Messages.setupGallery({ imagesTab, imagesData }, galleryTab.id);
+  Messages.setupGallery({ imagesData }, galleryTab.id);
 }
 
 export function showDownload({ downloadId }: IMessageShowDownload) {

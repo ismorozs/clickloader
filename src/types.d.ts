@@ -77,6 +77,7 @@ type IPopupState = {
   total?: number;
   id?: number;
   isPreparing?: boolean;
+  isForGallery?: boolean;
   asArchive?: boolean;
   typesExclude?: string;
 };

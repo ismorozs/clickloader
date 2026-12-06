@@ -93,12 +93,12 @@ export async function prepareDownloadingArgs(
   const { saveNaming, saveFolder } = State.get();
   const pageRules = getPageRules(imageData.thumbnail.href);
   imageData.original.selector =
-    options.originalSelector || pageRules.originalSelector;
+    options?.originalSelector || pageRules.originalSelector;
 
   const downloadUrl =
     imageData.original.url || (await getOriginalUrl(imageData));
-  const folderPath =
-    `${saveFolder ? saveFolder + "/" : ""}${options.saveFolder || pageRules.saveFolder}/`.replace(
+    const folderPath =
+    `${saveFolder ? saveFolder + "/" : ""}${options?.saveFolder || pageRules.saveFolder}/`.replace(
       /\/+/g,
       "/",
     );
@@ -107,9 +107,9 @@ export async function prepareDownloadingArgs(
     imageData.thumbnail.url && extractExtension(imageData.thumbnail.url);
   const name = getFileName(
     imageData,
-    options.fileNaming || pageRules.fileNaming || saveNaming,
+    options?.fileNaming || pageRules.fileNaming || saveNaming,
   );
-  const namePrefix = options.prefix ? options.prefix : "";
+  const namePrefix = options?.prefix ? options.prefix : "";
   const fileName = `${namePrefix}${name}.${fileExtension}`;
 
   return {

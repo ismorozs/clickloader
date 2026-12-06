@@ -22,36 +22,37 @@ export default create(
     <ul @log>
       ${_(LogItem, (log) => log)}
     </ul>
-    <div @download-options>
-      <p .options-header>
+    <div @options>
+      <p .options-header .download-header>
         Download All
         <select @as-archive>
           <option value="true">As Archive</option>
           <option value="">Raw</option>
         </select>
       </p>
+      <p .options-header .gallery-header>Find and open images in gallery</p>
       <div>
-        <div .option title='if naming options is not "Original"'>
+        <div .option .start-prefix title='if naming options is not "Original"'>
           <p>Start numerical prefixing from:</p>
           <p .option-input><input @start-prefix placeholder="1. " type="number" /></p>
         </div>
-        <div .option>
+        <div .option .fileposition>
           <p>Download found files from:</p>
-          <p .option-input><input @position-from placeholder="first" type="number" .fileposition /></p>
+          <p .option-input><input @position-from placeholder="first" type="number" /></p>
           <p>to: </p>
-          <p .option-input><input @position-to placeholder="last" type="number" .fileposition /></p>
+          <p .option-input><input @position-to placeholder="last" type="number" /></p>
         </div>
-        <div .option title="comma or space separated file extensions, like: svg, gif...">
+        <div .option .filetypes title="comma or space separated file extensions, like: svg, gif...">
           <p>File types ignore:</p>
-          <p .option-input><input @types-exclude .filetypes placeholder="comma separated" /></p>
+          <p .option-input><input @types-exclude placeholder="comma separated" /></p>
           <p>include:</p>
-          <p .option-input><input @types-include .filetypes placeholder="file extensions" /></p>
+          <p .option-input><input @types-include placeholder="file extensions" /></p>
         </div>
-        <div .option>
+        <div .option .filesize>
           <p>File size from:</p>
-          <p .option-input><input @size-min placeholder="0 bytes" type="number" .filesize /></p>
+          <p .option-input><input @size-min placeholder="0 bytes" type="number" /></p>
           <p>to:</p>
-          <p .option-input><input @size-max placeholder="indefinite" type="number" .filesize /></p>
+          <p .option-input><input @size-max placeholder="indefinite" type="number" /></p>
         </div>
         <div .option .url-parts>
           <p>Url parts exclude:</p>
@@ -85,6 +86,7 @@ export default create(
       </div>
       <div .options-buttons>
         <button @start>Start</button>
+        <button @find>Find</button>
         <button @cancel>Cancel</button>
       </div>
     </div>
@@ -125,9 +127,11 @@ export default create(
     fileNaming: "",
     saveFolder: "",
     container_style: (open) => ({ display: open ? "block" : "none" }),
-    downloadOptions_style: (isPreparing) => ({
-      display: isPreparing ? "block" : "none",
+    options_style: (isPreparing, isForGallery) => ({
+      display: isPreparing || isForGallery ? "block" : "none",
     }),
+    options_class: (isForGallery) =>
+      isForGallery ? ["gallery"] : ["download"],
     asArchive_change: (e) => Varstor.set({ asArchive: !!e.target.value }),
     fileNaming_change: (e) => Varstor.set({ fileNaming: e.target.value }),
     startPrefix_keyup: (e) => Varstor.set({ startPrefix: e.target.value }),
@@ -144,6 +148,10 @@ export default create(
     thumbnailSelector_keyup: (e) =>
       Varstor.set({ thumbnailSelector: e.target.value }),
     saveFolder_keyup: (e) => Varstor.set({ saveFolder: e.target.value }),
+    find_click: (e, { get }) => {
+      MessagePopup.openGalleryPage(get());
+      closePopup();
+    },
     start_click: (e, { get }) => {
       MessagePopup.downloadAllOriginalImages({ options: get() });
       get().log.length ? closeSettings() : closePopup();
@@ -251,7 +259,7 @@ export default create(
       transform: rotate(-45deg);
     }
 
-    .download-options {
+    .options {
       display: flex;
       flex-direction: row;
     }
@@ -262,6 +270,14 @@ export default create(
       margin-top: 12px;
       margin-bottom: 12px;
       display: inline-block;
+    }
+
+    .gallery .download-header, .gallery .save-folder, .gallery .file-naming, .gallery .filetypes, .gallery .filesize, .gallery .fileposition, .gallery .start-prefix, .gallery .original-selector, .gallery .start {
+      display: none;
+    }
+
+    .download .gallery-header, .download .find {
+      display: none;
     }
 
     .as-archive {
@@ -301,15 +317,15 @@ export default create(
       width: 100px;
     }
 
-    .fileposition {
+    .fileposition input {
       width: 80px !important;
     }
 
-    .filesize {
+    .filesize input {
       width: 140px !important;
     }
 
-    .filetypes {
+    .filetypes input {
       width: 160px !important;
     }
 

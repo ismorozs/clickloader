@@ -91,7 +91,7 @@ function notValidUrl(
 
   return {
     text: [
-      `File ${prefix} skipped`,
+      `File ${prefix ? prefix : ""} skipped`,
       url,
       `Reason: unsuitable URL. ${ignoredUrlsMessage} ${requiredUrlsMessage}`,
     ],

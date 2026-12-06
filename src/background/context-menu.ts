@@ -89,7 +89,7 @@ export async function setupContextMenu(tab?: ITab) {
       [TITLE.METHOD_SUBMENU(saveMethod)]: saveMehodSubmenu,
       [separator(1)]: null,
       [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAll,
-      // [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,
+      [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,
       [separator(2)]: null,
       [TITLE.SETTINGS]: openSettings,
     },
@@ -112,8 +112,10 @@ function changeSaveNaming(saveNaming: string) {
   State.set({ saveNaming });
 }
 
-function openPagePictures() {
-  openGalleryPage();
+async function openPagePictures() {
+  const currentTab = await getCurrentTab();
+  const pageRules = getPageRules(currentTab.url);
+  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isForGallery: true, log: [], ...pageRules }, currentTab);
 }
 
 async function downloadAll() {

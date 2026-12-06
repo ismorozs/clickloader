@@ -23,6 +23,7 @@ export const DELIMITER = {
 
 export const DEFAULT_DOWNLOAD_SETTINGS = {
   isPreparing: false,
+  isForGallery: false,
   asArchive: true,
   startPrefix: "",
   positionFrom: "",

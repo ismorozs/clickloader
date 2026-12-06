@@ -7,6 +7,7 @@ import {
   saveContent,
   showDownload,
   openDownload,
+  openGalleryPage
 } from "./actions";
 import { normalizeDownloadOptions } from "@common/helpers";
 
@@ -25,6 +26,9 @@ MessagePopup.stopDownloading(({ id }: IMessageStopDownloading) =>
 MessagePopup.showDownload(showDownload);
 MessagePopup.openDownload(openDownload);
 MessagePopup.openSettings(openSettings);
+MessagePopup.openGalleryPage((message: IDownloadOptions) => {
+  openGalleryPage({ ...message, ...normalizeDownloadOptions(message) });
+});
 MessagePopup.downloadAllOriginalImages((message: IMessageDownloadAllImages) => {
   message.options = { ...message.options, ...normalizeDownloadOptions(message.options!) }
   downloadAllOriginalImages(message);

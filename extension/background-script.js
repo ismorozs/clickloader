@@ -524,14 +524,28 @@ function openSettings(message) {
         // Messages.predefineSpecialRule
     }
 }
-async function openGalleryPage({ options }) {
+async function openGalleryPage(options) {
     const imagesTab = await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.getCurrentTab)();
     const imagesData = await (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.gatherAllThumbnails)(options);
+    const filteredImagesData = [];
+    imagesData.forEach((imageData) => {
+        if ((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.checkFileForErrors)({ url: imageData.original.href }, options)) {
+            (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLog)({
+                ..._errors__WEBPACK_IMPORTED_MODULE_3__.FetchFileErrors.Url(imageData.original.href, options),
+            }, imagesTab);
+            return;
+        }
+        filteredImagesData.push(imageData);
+    });
+    if (!filteredImagesData.length) {
+        (0,_messages__WEBPACK_IMPORTED_MODULE_6__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_3__["default"].noThumbnails(imagesTab, options) });
+        return;
+    }
     const galleryTab = await browser.tabs.create({
         active: true,
         url: _common_consts__WEBPACK_IMPORTED_MODULE_1__.PAGES.IMAGES_GALLERY,
     });
-    _common_messages__WEBPACK_IMPORTED_MODULE_5__["default"].setupGallery({ imagesTab, imagesData }, galleryTab.id);
+    _common_messages__WEBPACK_IMPORTED_MODULE_5__["default"].setupGallery({ imagesData }, galleryTab.id);
 }
 function showDownload({ downloadId }) {
     browser.downloads.show(downloadId);
@@ -634,7 +648,7 @@ async function setupContextMenu(tab) {
             [TITLE.METHOD_SUBMENU(saveMethod)]: saveMehodSubmenu,
             [separator(1)]: null,
             [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAll,
-            // [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,
+            [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,
             [separator(2)]: null,
             [TITLE.SETTINGS]: _actions__WEBPACK_IMPORTED_MODULE_2__.openSettings,
         },
@@ -652,8 +666,10 @@ function changeSaveMethod(saveMethod) {
 function changeSaveNaming(saveNaming) {
     _common_state__WEBPACK_IMPORTED_MODULE_1__["default"].set({ saveNaming });
 }
-function openPagePictures() {
-    (0,_actions__WEBPACK_IMPORTED_MODULE_2__.openGalleryPage)();
+async function openPagePictures() {
+    const currentTab = await (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.getCurrentTab)();
+    const pageRules = (0,_common_state__WEBPACK_IMPORTED_MODULE_1__.getPageRules)(currentTab.url);
+    (0,_messages__WEBPACK_IMPORTED_MODULE_4__.updatePopup)({ ..._common_consts__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_DOWNLOAD_SETTINGS, isForGallery: true, log: [], ...pageRules }, currentTab);
 }
 async function downloadAll() {
     const currentTab = await (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.getCurrentTab)();
@@ -750,7 +766,7 @@ function notValidUrl(url, { urlsInclude, urlsExclude, prefix }) {
         : "";
     return {
         text: [
-            `File ${prefix} skipped`,
+            `File ${prefix ? prefix : ""} skipped`,
             url,
             `Reason: unsuitable URL. ${ignoredUrlsMessage} ${requiredUrlsMessage}`,
         ],
@@ -879,13 +895,13 @@ async function prepareDownloadingArgs(imageData, options) {
     const { saveNaming, saveFolder } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
     const pageRules = (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.getPageRules)(imageData.thumbnail.href);
     imageData.original.selector =
-        options.originalSelector || pageRules.originalSelector;
+        options?.originalSelector || pageRules.originalSelector;
     const downloadUrl = imageData.original.url || (await getOriginalUrl(imageData));
-    const folderPath = `${saveFolder ? saveFolder + "/" : ""}${options.saveFolder || pageRules.saveFolder}/`.replace(/\/+/g, "/");
+    const folderPath = `${saveFolder ? saveFolder + "/" : ""}${options?.saveFolder || pageRules.saveFolder}/`.replace(/\/+/g, "/");
     const fileExtension = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.extractExtension)(downloadUrl);
     const thumbnailExtension = imageData.thumbnail.url && (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.extractExtension)(imageData.thumbnail.url);
-    const name = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.getFileName)(imageData, options.fileNaming || pageRules.fileNaming || saveNaming);
-    const namePrefix = options.prefix ? options.prefix : "";
+    const name = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.getFileName)(imageData, options?.fileNaming || pageRules.fileNaming || saveNaming);
+    const namePrefix = options?.prefix ? options.prefix : "";
     const fileName = `${namePrefix}${name}.${fileExtension}`;
     return {
         downloadUrl,
@@ -1023,6 +1039,9 @@ _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.stopDownloading
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.showDownload(_actions__WEBPACK_IMPORTED_MODULE_3__.showDownload);
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openDownload(_actions__WEBPACK_IMPORTED_MODULE_3__.openDownload);
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openSettings(_actions__WEBPACK_IMPORTED_MODULE_3__.openSettings);
+_common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openGalleryPage((message) => {
+    (0,_actions__WEBPACK_IMPORTED_MODULE_3__.openGalleryPage)({ ...message, ...(0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.normalizeDownloadOptions)(message) });
+});
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.downloadAllOriginalImages((message) => {
     message.options = { ...message.options, ...(0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.normalizeDownloadOptions)(message.options) };
     (0,_actions__WEBPACK_IMPORTED_MODULE_3__.downloadAllOriginalImages)(message);
@@ -1125,6 +1144,7 @@ const DELIMITER = {
 };
 const DEFAULT_DOWNLOAD_SETTINGS = {
     isPreparing: false,
+    isForGallery: false,
     asArchive: true,
     startPrefix: "",
     positionFrom: "",
@@ -1317,6 +1337,7 @@ const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___defa
     "stopDownloading",
     "openSettings",
     "openDownload",
+    "openGalleryPage",
     "downloadAllOriginalImages",
 ], "MessagePopup");
 
