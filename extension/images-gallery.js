@@ -38,13 +38,14 @@ const DELIMITER = {
 };
 const DEFAULT_DOWNLOAD_SETTINGS = {
     isPreparing: false,
-    asArchive: false,
-    firstNumber: "",
-    firstFileNumber: "",
-    formatsIgnore: "",
-    formatsInclude: "",
-    filesizeMin: "",
-    filesizeMax: "",
+    asArchive: true,
+    startPrefix: "",
+    positionFrom: "",
+    positionTo: "",
+    typesExclude: "",
+    typesInclude: "",
+    sizeMin: "",
+    sizeMax: "",
 };
 
 
@@ -62,6 +63,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   DOWNLOAD_SETTINGS_NORMALIZE_FN: () => (/* binding */ DOWNLOAD_SETTINGS_NORMALIZE_FN),
 /* harmony export */   createSafeFolderName: () => (/* binding */ createSafeFolderName),
 /* harmony export */   downloadOptionSplit: () => (/* binding */ downloadOptionSplit),
+/* harmony export */   downloadOptionToMaxNumber: () => (/* binding */ downloadOptionToMaxNumber),
 /* harmony export */   downloadOptionToNumber: () => (/* binding */ downloadOptionToNumber),
 /* harmony export */   extractExtension: () => (/* binding */ extractExtension),
 /* harmony export */   getFileName: () => (/* binding */ getFileName),
@@ -75,15 +77,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
 
 const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
-    firstNumber: downloadOptionToNumber,
-    firstFileNumber: downloadOptionToNumber,
-    filesizeMin: downloadOptionToNumber,
-    filesizeMax: (val) => {
-        const number = downloadOptionToNumber(val);
-        return number === 1 ? Number.MAX_SAFE_INTEGER : number;
-    },
-    formatsInclude: downloadOptionSplit,
-    formatsIgnore: downloadOptionSplit,
+    startPrefix: downloadOptionToNumber,
+    positionFrom: downloadOptionToNumber,
+    positionTo: downloadOptionToMaxNumber,
+    sizeMin: downloadOptionToNumber,
+    sizeMax: downloadOptionToMaxNumber,
+    typesInclude: downloadOptionSplit,
+    typesExclude: downloadOptionSplit,
 };
 function removeForbiddenCharacters(str) {
     const regexpStr = ['[\\\\\?%*:|"<>', "\\/", "\\.", "]"].join("");
@@ -124,14 +124,17 @@ function getFileName(pictureData, naming, { ending, prefix } = {}) {
             ? extractOriginalFileName(original.url || original.href)
             : thumbnail.title;
     const nameEnding = naming !== "Original" && ending ? ending : "";
-    const namePrefix = prefix ? prefix : "";
-    return `${namePrefix}${removeForbiddenCharacters(name).substring(0, _consts__WEBPACK_IMPORTED_MODULE_0__.MAX_FILE_NAME)}${nameEnding}`;
+    return `${removeForbiddenCharacters(name).substring(0, _consts__WEBPACK_IMPORTED_MODULE_0__.MAX_FILE_NAME)}${nameEnding}`;
 }
 function downloadOptionToNumber(str) {
     return +str ? +str : 1;
 }
+function downloadOptionToMaxNumber(str) {
+    const number = downloadOptionToNumber(str);
+    return number === 1 ? Number.MAX_SAFE_INTEGER : number;
+}
 function downloadOptionSplit(str) {
-    return str.split(/ |,/).filter(el => el);
+    return str.split(/ |,/).map((el) => el.replace(/ /g, '')).filter(el => el);
 }
 function normalizeDownloadOptions(options) {
     const newOptions = {};

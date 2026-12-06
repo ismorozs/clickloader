@@ -23,11 +23,12 @@ export const DELIMITER = {
 
 export const DEFAULT_DOWNLOAD_SETTINGS = {
   isPreparing: false,
-  asArchive: false,
-  firstNumber: "",
-  firstFileNumber: "",
-  formatsIgnore: "",
-  formatsInclude: "",
-  filesizeMin: "",
-  filesizeMax: "",
+  asArchive: true,
+  startPrefix: "",
+  positionFrom: "",
+  positionTo: "",
+  typesExclude: "",
+  typesInclude: "",
+  sizeMin: "",
+  sizeMax: "",
 };

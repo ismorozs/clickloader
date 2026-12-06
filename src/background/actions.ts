@@ -82,7 +82,11 @@ async function downloadAllOriginalImagesRaw({
 }: IMessageDownloadAllImages) {
   isDownloadingInProgress(downloadTab.id, true);
 
-  for (let i = options.firstFileNumber - 1; i < imagesData.length; i++) {
+  for (
+    let i = options.positionFrom - 1;
+    i < imagesData.length && i !== options.positionTo;
+    i++
+  ) {
     const imageData = imagesData[i];
 
     if (isDownloadingInProgress(downloadTab.id)) {
@@ -107,13 +111,17 @@ async function downloadAllOriginalImagesAsArchive({
   downloadTab,
   options,
 }: IMessageDownloadAllImages) {
-  const { firstNumber, firstFileNumber } = options;
+  const { startPrefix, positionFrom, positionTo } = options;
   isDownloadingInProgress(downloadTab.id, true);
 
   const zip = new JSZip();
 
   var content;
-  for (let i = firstFileNumber - 1; i < imagesData.length; i++) {
+  for (
+    let i = positionFrom - 1;
+    i < imagesData.length && i !== positionTo;
+    i++
+  ) {
     if (isDownloadingInProgress(downloadTab.id)) {
       const imageData = imagesData[i];
       await updatePopup(
@@ -127,7 +135,7 @@ async function downloadAllOriginalImagesAsArchive({
 
       content = await fetchContent(imageData, {
         ...options,
-        prefix: `${firstNumber + i}. `,
+        prefix: `${startPrefix + i}. `,
       });
 
       if (!content.isValid) {
@@ -149,7 +157,7 @@ async function downloadAllOriginalImagesAsArchive({
 
   await browserDownload(
     zipData,
-    `${content?.fileName}.zip`,
+    `${content?.name}.zip`,
     content!.folderPath,
   );
 }

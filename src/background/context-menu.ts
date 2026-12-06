@@ -80,10 +80,6 @@ export async function setupContextMenu(tab?: ITab) {
         ]),
       );
 
-  const downloadAllSubmenu = Object.fromEntries(
-    DOWNLOAD_ALL_OPTIONS.map((title, i) => [title, downloadAll.bind(null, !i)]),
-  );
-
   await createContextMenu({
     [TITLE.MAIN(active)]: {
       [TITLE.SWITCH(active)]: onSwitchClicked.bind(null, !active),
@@ -92,7 +88,7 @@ export async function setupContextMenu(tab?: ITab) {
       [TITLE.NAMING_SUBMENU(currentSaveNaming)]: saveNamingSubmenu,
       [TITLE.METHOD_SUBMENU(saveMethod)]: saveMehodSubmenu,
       [separator(1)]: null,
-      [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAllSubmenu,
+      [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAll,
       // [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,
       [separator(2)]: null,
       [TITLE.SETTINGS]: openSettings,
@@ -120,6 +116,6 @@ function openPagePictures() {
   openGalleryPage();
 }
 
-function downloadAll(asArchive: boolean) {
-  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparing: true, asArchive });
+function downloadAll() {
+  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparing: true });
 }

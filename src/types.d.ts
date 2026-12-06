@@ -77,7 +77,7 @@ type IPopupState = {
   id?: number;
   isPreparing?: boolean;
   asArchive?: boolean;
-  formatsIgnore?: string;
+  typesExclude?: string;
 };
 
 type IMessageUpdatePopup = IPopupState;
@@ -120,21 +120,23 @@ type IDownloadData = {
 };
 
 type IDownloadOptionsRaw = {
-  firstNumber: string;
-  firstFileNumber: string;
-  formatsIgnore: string;
-  formatsInclude: string;
-  filesizeMin: string;
-  filesizeMax: string;
+  startPrefix: string;
+  positionFrom: string;
+  positionTo: string;
+  typesExclude: string;
+  typesInclude: string;
+  sizeMin: string;
+  sizeMax: string;
 };
 
 type IDownloadOptions = {
-  firstNumber: number;
-  firstFileNumber: number;
-  formatsIgnore: any;
-  formatsInclude: any;
-  filesizeMin: number;
-  filesizeMax: number;
+  startPrefix: number;
+  positionFrom: number;
+  positionTo: number;
+  typesExclude: any;
+  typesInclude: any;
+  sizeMin: number;
+  sizeMax: number;
   prefix?: string;
   asArchive?: boolean;
 };

@@ -1298,13 +1298,14 @@ const DELIMITER = {
 };
 const DEFAULT_DOWNLOAD_SETTINGS = {
     isPreparing: false,
-    asArchive: false,
-    firstNumber: "",
-    firstFileNumber: "",
-    formatsIgnore: "",
-    formatsInclude: "",
-    filesizeMin: "",
-    filesizeMax: "",
+    asArchive: true,
+    startPrefix: "",
+    positionFrom: "",
+    positionTo: "",
+    typesExclude: "",
+    typesInclude: "",
+    sizeMin: "",
+    sizeMax: "",
 };
 
 
@@ -1322,6 +1323,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   DOWNLOAD_SETTINGS_NORMALIZE_FN: () => (/* binding */ DOWNLOAD_SETTINGS_NORMALIZE_FN),
 /* harmony export */   createSafeFolderName: () => (/* binding */ createSafeFolderName),
 /* harmony export */   downloadOptionSplit: () => (/* binding */ downloadOptionSplit),
+/* harmony export */   downloadOptionToMaxNumber: () => (/* binding */ downloadOptionToMaxNumber),
 /* harmony export */   downloadOptionToNumber: () => (/* binding */ downloadOptionToNumber),
 /* harmony export */   extractExtension: () => (/* binding */ extractExtension),
 /* harmony export */   getFileName: () => (/* binding */ getFileName),
@@ -1335,15 +1337,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
 
 const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
-    firstNumber: downloadOptionToNumber,
-    firstFileNumber: downloadOptionToNumber,
-    filesizeMin: downloadOptionToNumber,
-    filesizeMax: (val) => {
-        const number = downloadOptionToNumber(val);
-        return number === 1 ? Number.MAX_SAFE_INTEGER : number;
-    },
-    formatsInclude: downloadOptionSplit,
-    formatsIgnore: downloadOptionSplit,
+    startPrefix: downloadOptionToNumber,
+    positionFrom: downloadOptionToNumber,
+    positionTo: downloadOptionToMaxNumber,
+    sizeMin: downloadOptionToNumber,
+    sizeMax: downloadOptionToMaxNumber,
+    typesInclude: downloadOptionSplit,
+    typesExclude: downloadOptionSplit,
 };
 function removeForbiddenCharacters(str) {
     const regexpStr = ['[\\\\\?%*:|"<>', "\\/", "\\.", "]"].join("");
@@ -1384,14 +1384,17 @@ function getFileName(pictureData, naming, { ending, prefix } = {}) {
             ? extractOriginalFileName(original.url || original.href)
             : thumbnail.title;
     const nameEnding = naming !== "Original" && ending ? ending : "";
-    const namePrefix = prefix ? prefix : "";
-    return `${namePrefix}${removeForbiddenCharacters(name).substring(0, _consts__WEBPACK_IMPORTED_MODULE_0__.MAX_FILE_NAME)}${nameEnding}`;
+    return `${removeForbiddenCharacters(name).substring(0, _consts__WEBPACK_IMPORTED_MODULE_0__.MAX_FILE_NAME)}${nameEnding}`;
 }
 function downloadOptionToNumber(str) {
     return +str ? +str : 1;
 }
+function downloadOptionToMaxNumber(str) {
+    const number = downloadOptionToNumber(str);
+    return number === 1 ? Number.MAX_SAFE_INTEGER : number;
+}
 function downloadOptionSplit(str) {
-    return str.split(/ |,/).filter(el => el);
+    return str.split(/ |,/).map((el) => el.replace(/ /g, '')).filter(el => el);
 }
 function normalizeDownloadOptions(options) {
     const newOptions = {};
@@ -3476,27 +3479,35 @@ function closeSettings () {
       ${_(_LogItem__WEBPACK_IMPORTED_MODULE_4__["default"], (log) => log)}
     </ul>
     <div @download-options>
-      <p .options-header>Download All Options <span @as-archive></span></p>
+      <p .options-header>
+        Download All
+        <select @as-archive>
+          <option value="true">As Archive</option>
+          <option value="">Raw</option>
+        </select>
+      </p>
       <div>
         <div .option title='if naming options is not "Original"'>
           <p>Start numerical naming from:</p>
-          <p .option-input><input @first-number placeholder="1" type="number" /></p>
+          <p .option-input><input @start-prefix placeholder="1. " type="number" /></p>
         </div>
         <div .option>
-          <p>Downloading from n-th found file:</p>
-          <p .option-input><input @first-file-number placeholder="1" type="number" /></p>
+          <p>Downloading found files from:</p>
+          <p .option-input><input @position-from placeholder="first" type="number" .fileposition /></p>
+          <p>to: </p>
+          <p .option-input><input @position-to placeholder="last" type="number" .fileposition /></p>
         </div>
-        <div .option title="coma or space separated file extensions, like: svg, gif...">
-          <p>Formats ignore:</p>
-          <p .option-input><input @formats-ignore /></p>
+        <div .option title="comma or space separated file extensions, like: svg, gif...">
+          <p>File types ignore:</p>
+          <p .option-input><input @types-exclude .filetypes placeholder="comma separated" /></p>
           <p>include:</p>
-          <p .option-input><input @formats-include /></p>
+          <p .option-input><input @types-include .filetypes placeholder="file extensions" /></p>
         </div>
         <div .option>
           <p>File size from:</p>
-          <p .option-input><input @filesize-min placeholder="0 bytes" type="number" /></p>
+          <p .option-input><input @size-min placeholder="0 bytes" type="number" .filesize /></p>
           <p>to:</p>
-          <p .option-input><input @filesize-max placeholder="infinite" type="number" /></p>
+          <p .option-input><input @size-max placeholder="indefinite" type="number" .filesize /></p>
         </div>
       </div>
       <div .options-buttons>
@@ -3527,25 +3538,25 @@ function closeSettings () {
     currentFile: "",
     currentCount: 0,
     total: 0,
-    firstNumber: "",
-    firstFileNumber: "",
-    formatsIgnore: "",
-    formatsInclude: "",
-    filesizeMin: "",
-    filesizeMax: "",
+    startPrefix: "",
+    positionFrom: "",
+    positionTo: "",
+    typesExclude: "",
+    typesInclude: "",
+    sizeMin: "",
+    sizeMax: "",
     container_style: (open) => ({ display: open ? "block" : "none" }),
     downloadOptions_style: (isPreparing) => ({
       display: isPreparing ? "block" : "none",
     }),
-    asArchive_text: (asArchive) => (asArchive ? "(as archive)" : ""),
-    firstNumber_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ firstNumber: e.target.value }),
-    firstFileNumber_keyup: (e) =>
-      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ firstFileNumber: e.target.value }),
-    formatsIgnore_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ formatsIgnore: e.target.value }),
-    formatsInclude_keyup: (e) =>
-      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ formatsInclude: e.target.value }),
-    filesizeMin_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ filesizeMin: e.target.value }),
-    filesizeMax_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ filesizeMax: e.target.value }),
+    asArchive_change: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ asArchive: !!e.target.value }),
+    startPrefix_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ startPrefix: e.target.value }),
+    positionFrom_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ positionFrom: e.target.value }),
+    positionTo_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ positionTo: e.target.value }),
+    typesExclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ typesExclude: e.target.value }),
+    typesInclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ typesInclude: e.target.value }),
+    sizeMin_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ sizeMin: e.target.value }),
+    sizeMax_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ sizeMax: e.target.value }),
     start_click: (e, { get }) => {
       _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.downloadAllOriginalImages({ options: get() });
       get().log.length ? closeSettings() : closePopup();
@@ -3664,6 +3675,10 @@ function closeSettings () {
       display: inline-block;
     }
 
+    .as-archive {
+      font-size: 16px;
+    }
+
     .option {
       display: flex;
       gap: 5px;
@@ -3697,6 +3712,18 @@ function closeSettings () {
       width: 100px;
     }
 
+    .fileposition {
+      width: 80px !important;
+    }
+
+    .filesize {
+      width: 140px !important;
+    }
+
+    .filetypes {
+      width: 140px !important;
+    }
+
     .option-input input:focus {
       outline: none;
     }
@@ -3704,7 +3731,7 @@ function closeSettings () {
     .options-buttons {
       display: flex;
       gap: 7px;
-      margin-top: 18px;
+      margin-top: 19px;
       margin-bottom: 5px;
     }
 
@@ -3718,7 +3745,7 @@ function closeSettings () {
       border-color: rgb(254, 119, 9);
     }
 
-    .start:active, .cancel:active, .stop:active {
+    .start:active, .cancel:active, .stop:active, .close:active {
       transform: scale(1.02);
     }
 

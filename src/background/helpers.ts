@@ -79,10 +79,9 @@ export async function prepareDownloadingArgs(
   const fileExtension = extractExtension(downloadUrl);
   const thumbnailExtension =
     imageData.thumbnail.url && extractExtension(imageData.thumbnail.url);
-  const name = getFileName(imageData, pageRules.naming || saveNaming, {
-    prefix,
-  });
-  const fileName = `${name}.${fileExtension}`;
+  const name = getFileName(imageData, pageRules.naming || saveNaming);
+  const namePrefix = prefix ? prefix : "";
+  const fileName = `${namePrefix}${name}.${fileExtension}`;
 
   return {
     downloadUrl,
@@ -90,6 +89,7 @@ export async function prepareDownloadingArgs(
     fileName,
     thumbnailFileName: `${fileName}.${thumbnailExtension}`,
     folderPath,
+    name,
   };
 }
 
@@ -198,18 +198,18 @@ function isValidFile(
     return true;
   }
 
-  const { filesizeMax, filesizeMin, formatsIgnore, formatsInclude } = options;
+  const { sizeMax, sizeMin, typesExclude, typesInclude } = options;
 
-  if (file.size > filesizeMax || file.size < filesizeMin) {
+  if (file.size > sizeMax || file.size < sizeMin) {
     updatePopupLog({ ...Errors.notValidSize(file, url, options) });
     return false;
   }
 
   if (
-    (formatsIgnore.length &&
-      formatsIgnore.some((format: string) => file.type.indexOf(format) > -1)) ||
-    (formatsInclude.length &&
-      !formatsInclude.some((format: string) => file.type.indexOf(format) > -1))
+    (typesExclude.length &&
+      typesExclude.some((format: string) => file.type.indexOf(format) > -1)) ||
+    (typesInclude.length &&
+      !typesInclude.some((format: string) => file.type.indexOf(format) > -1))
   ) {
     updatePopupLog({ ...Errors.notValidType(file, url, options) });
     return false;

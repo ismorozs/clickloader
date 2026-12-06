@@ -33,15 +33,15 @@ function noOriginalWrongSelector(imageData: IImageFullData) {
   };
 }
 
-function notValidSize(file: Blob, url: string, { filesizeMin, filesizeMax, prefix }: IDownloadOptions) {
+function notValidSize(file: Blob, url: string, { sizeMin, sizeMax, prefix }: IDownloadOptions) {
   return {
-    text: [`File ${prefix} ignored`, url, `Reason: unsuitable filesize ${file.size} bytes. Required size is between ${filesizeMin} and ${filesizeMax}`]
+    text: [`File ${prefix} ignored`, url, `Reason: unsuitable filesize ${file.size} bytes. Required size is between ${sizeMin} and ${sizeMax}`]
   }
 }
 
-function notValidType(file: Blob, url: string, { formatsIgnore, formatsInclude, prefix }: IDownloadOptions) {
-  const ignoredTypesMessage = formatsIgnore.length ? `Ignored types "${formatsIgnore}".` : "";
-  const requiredTypesMessage = formatsInclude.length ? `Required types "${formatsInclude}".` : "";
+function notValidType(file: Blob, url: string, { typesExclude, typesInclude, prefix }: IDownloadOptions) {
+  const ignoredTypesMessage = typesExclude.length ? `Ignored types "${typesExclude}".` : "";
+  const requiredTypesMessage = typesInclude.length ? `Required types "${typesInclude}".` : "";
 
   return {
     text: [`File ${prefix} ignored`, url, `Reason: unsuitable type "${file.type}". ${ignoredTypesMessage} ${requiredTypesMessage}`]

@@ -1,15 +1,13 @@
 import { MAX_FILE_NAME } from "./consts";
 
 export const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
-  firstNumber: downloadOptionToNumber,
-  firstFileNumber: downloadOptionToNumber,
-  filesizeMin: downloadOptionToNumber,
-  filesizeMax: (val: string) => {
-    const number = downloadOptionToNumber(val);
-    return number === 1 ? Number.MAX_SAFE_INTEGER : number;
-  },
-  formatsInclude: downloadOptionSplit,
-  formatsIgnore: downloadOptionSplit,
+  startPrefix: downloadOptionToNumber,
+  positionFrom: downloadOptionToNumber,
+  positionTo: downloadOptionToMaxNumber,
+  sizeMin: downloadOptionToNumber,
+  sizeMax: downloadOptionToMaxNumber,
+  typesInclude: downloadOptionSplit,
+  typesExclude: downloadOptionSplit,
 }
 
 export function removeForbiddenCharacters(str: string) {
@@ -71,17 +69,21 @@ export function getFileName(
         : thumbnail.title;
 
   const nameEnding = naming !== "Original" && ending ? ending : "";
-  const namePrefix = prefix ? prefix : "";
 
-  return `${namePrefix}${removeForbiddenCharacters(name).substring(0, MAX_FILE_NAME)}${nameEnding}`;
+  return `${removeForbiddenCharacters(name).substring(0, MAX_FILE_NAME)}${nameEnding}`;
 }
 
 export function downloadOptionToNumber (str: string) {
   return +str ? +str : 1;
 }
 
+export function downloadOptionToMaxNumber (str: string) {
+  const number = downloadOptionToNumber(str);
+  return number === 1 ? Number.MAX_SAFE_INTEGER : number;
+}
+
 export function downloadOptionSplit(str: string) {
-  return str.split(/ |,/).filter(el => el);
+  return str.split(/ |,/).map((el) => el.replace(/ /g,'')).filter(el => el);
 }
 
 export function normalizeDownloadOptions (options: IDownloadOptions) {

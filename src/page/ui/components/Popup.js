@@ -23,27 +23,35 @@ export default create(
       ${_(LogItem, (log) => log)}
     </ul>
     <div @download-options>
-      <p .options-header>Download All Options <span @as-archive></span></p>
+      <p .options-header>
+        Download All
+        <select @as-archive>
+          <option value="true">As Archive</option>
+          <option value="">Raw</option>
+        </select>
+      </p>
       <div>
         <div .option title='if naming options is not "Original"'>
           <p>Start numerical naming from:</p>
-          <p .option-input><input @first-number placeholder="1" type="number" /></p>
+          <p .option-input><input @start-prefix placeholder="1. " type="number" /></p>
         </div>
         <div .option>
-          <p>Downloading from n-th found file:</p>
-          <p .option-input><input @first-file-number placeholder="1" type="number" /></p>
+          <p>Downloading found files from:</p>
+          <p .option-input><input @position-from placeholder="first" type="number" .fileposition /></p>
+          <p>to: </p>
+          <p .option-input><input @position-to placeholder="last" type="number" .fileposition /></p>
         </div>
-        <div .option title="coma or space separated file extensions, like: svg, gif...">
-          <p>Formats ignore:</p>
-          <p .option-input><input @formats-ignore /></p>
+        <div .option title="comma or space separated file extensions, like: svg, gif...">
+          <p>File types ignore:</p>
+          <p .option-input><input @types-exclude .filetypes placeholder="comma separated" /></p>
           <p>include:</p>
-          <p .option-input><input @formats-include /></p>
+          <p .option-input><input @types-include .filetypes placeholder="file extensions" /></p>
         </div>
         <div .option>
           <p>File size from:</p>
-          <p .option-input><input @filesize-min placeholder="0 bytes" type="number" /></p>
+          <p .option-input><input @size-min placeholder="0 bytes" type="number" .filesize /></p>
           <p>to:</p>
-          <p .option-input><input @filesize-max placeholder="infinite" type="number" /></p>
+          <p .option-input><input @size-max placeholder="indefinite" type="number" .filesize /></p>
         </div>
       </div>
       <div .options-buttons>
@@ -74,25 +82,25 @@ export default create(
     currentFile: "",
     currentCount: 0,
     total: 0,
-    firstNumber: "",
-    firstFileNumber: "",
-    formatsIgnore: "",
-    formatsInclude: "",
-    filesizeMin: "",
-    filesizeMax: "",
+    startPrefix: "",
+    positionFrom: "",
+    positionTo: "",
+    typesExclude: "",
+    typesInclude: "",
+    sizeMin: "",
+    sizeMax: "",
     container_style: (open) => ({ display: open ? "block" : "none" }),
     downloadOptions_style: (isPreparing) => ({
       display: isPreparing ? "block" : "none",
     }),
-    asArchive_text: (asArchive) => (asArchive ? "(as archive)" : ""),
-    firstNumber_keyup: (e) => Varstor.set({ firstNumber: e.target.value }),
-    firstFileNumber_keyup: (e) =>
-      Varstor.set({ firstFileNumber: e.target.value }),
-    formatsIgnore_keyup: (e) => Varstor.set({ formatsIgnore: e.target.value }),
-    formatsInclude_keyup: (e) =>
-      Varstor.set({ formatsInclude: e.target.value }),
-    filesizeMin_keyup: (e) => Varstor.set({ filesizeMin: e.target.value }),
-    filesizeMax_keyup: (e) => Varstor.set({ filesizeMax: e.target.value }),
+    asArchive_change: (e) => Varstor.set({ asArchive: !!e.target.value }),
+    startPrefix_keyup: (e) => Varstor.set({ startPrefix: e.target.value }),
+    positionFrom_keyup: (e) => Varstor.set({ positionFrom: e.target.value }),
+    positionTo_keyup: (e) => Varstor.set({ positionTo: e.target.value }),
+    typesExclude_keyup: (e) => Varstor.set({ typesExclude: e.target.value }),
+    typesInclude_keyup: (e) => Varstor.set({ typesInclude: e.target.value }),
+    sizeMin_keyup: (e) => Varstor.set({ sizeMin: e.target.value }),
+    sizeMax_keyup: (e) => Varstor.set({ sizeMax: e.target.value }),
     start_click: (e, { get }) => {
       MessagePopup.downloadAllOriginalImages({ options: get() });
       get().log.length ? closeSettings() : closePopup();
@@ -211,6 +219,10 @@ export default create(
       display: inline-block;
     }
 
+    .as-archive {
+      font-size: 16px;
+    }
+
     .option {
       display: flex;
       gap: 5px;
@@ -244,6 +256,18 @@ export default create(
       width: 100px;
     }
 
+    .fileposition {
+      width: 80px !important;
+    }
+
+    .filesize {
+      width: 140px !important;
+    }
+
+    .filetypes {
+      width: 140px !important;
+    }
+
     .option-input input:focus {
       outline: none;
     }
@@ -251,7 +275,7 @@ export default create(
     .options-buttons {
       display: flex;
       gap: 7px;
-      margin-top: 18px;
+      margin-top: 19px;
       margin-bottom: 5px;
     }
 
@@ -265,7 +289,7 @@ export default create(
       border-color: rgb(254, 119, 9);
     }
 
-    .start:active, .cancel:active, .stop:active {
+    .start:active, .cancel:active, .stop:active, .close:active {
       transform: scale(1.02);
     }
 
