@@ -2,6 +2,7 @@ import { MessagePopup } from "@common/messages/popup";
 import { executeScript, getCurrentTab } from "./helpers";
 import { SCRIPTS } from "@common/consts";
 import { isScriptUsed } from "@common/state";
+import { formatTime } from "@common/helpers";
 
 // export async function updatePopupLog(downloadId: number, downloadUrl: IDownloadData, downloadTab: ITab) {
 //   await updatePopup(
@@ -24,9 +25,10 @@ export async function updatePopupLog(
   },
   downloadTab?: ITab,
 ) {
+  text[0] = `${formatTime(Date.now())} - ${text[0]}`;
   await updatePopup(
     {
-      log: [{ text, subtext, downloadId }],
+      log: [{ text, subtext, downloadId, timestamp: Date.now() }],
     },
     downloadTab,
   );

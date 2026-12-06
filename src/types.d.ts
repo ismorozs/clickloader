@@ -66,6 +66,7 @@ type IPopupLogItem = {
   downloadId?: number;
   text?: string[];
   subtext?: string[];
+  timestamp?: number;
 };
 
 type IPopupState = {

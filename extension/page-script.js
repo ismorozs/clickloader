@@ -2177,12 +2177,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-function getTime() {
-  const date = new Date();
-  return ""; // removed by dead control flow
-
-}
-
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (simple_els__WEBPACK_IMPORTED_MODULE_0___default()(
   `
   <li @item>
@@ -2195,12 +2189,12 @@ function getTime() {
 `,
   {
     item_class: (downloadId) => (downloadId ? ["success"] : ["error"]),
-    text_html: (text, downloadId) =>
+    text_html: (text) =>
       text &&
       text
         .map(
           (text, i) =>
-            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text} ${downloadId ? getTime() : ""}</span>`,
+            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text}</span>`,
         )
         .join("</br>"),
     textContainer_click: (e, { get }) => {

@@ -66,12 +66,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   downloadOptionToMaxNumber: () => (/* binding */ downloadOptionToMaxNumber),
 /* harmony export */   downloadOptionToNumber: () => (/* binding */ downloadOptionToNumber),
 /* harmony export */   extractExtension: () => (/* binding */ extractExtension),
+/* harmony export */   formatTime: () => (/* binding */ formatTime),
 /* harmony export */   getFileName: () => (/* binding */ getFileName),
 /* harmony export */   isHTTPUrl: () => (/* binding */ isHTTPUrl),
 /* harmony export */   isMediaResource: () => (/* binding */ isMediaResource),
 /* harmony export */   isValidUrl: () => (/* binding */ isValidUrl),
 /* harmony export */   isVideo: () => (/* binding */ isVideo),
 /* harmony export */   normalizeDownloadOptions: () => (/* binding */ normalizeDownloadOptions),
+/* harmony export */   padZero: () => (/* binding */ padZero),
 /* harmony export */   removeForbiddenCharacters: () => (/* binding */ removeForbiddenCharacters)
 /* harmony export */ });
 /* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
@@ -134,16 +136,27 @@ function downloadOptionToMaxNumber(str) {
     return number === 1 ? Number.MAX_SAFE_INTEGER : number;
 }
 function downloadOptionSplit(str) {
-    return str.split(/ |,/).map((el) => el.replace(/ /g, '')).filter(el => el);
+    return str
+        .split(/ |,/)
+        .map((el) => el.replace(/ /g, ""))
+        .filter((el) => el);
 }
 function normalizeDownloadOptions(options) {
     const newOptions = {};
     for (const [key, value] of Object.entries(options)) {
         if (DOWNLOAD_SETTINGS_NORMALIZE_FN[key]) {
-            newOptions[key] = DOWNLOAD_SETTINGS_NORMALIZE_FN[key](value);
+            newOptions[key] =
+                DOWNLOAD_SETTINGS_NORMALIZE_FN[key](value);
         }
     }
     return newOptions;
+}
+function formatTime(timestamp) {
+    const date = new Date(timestamp);
+    return `${padZero(date.getHours())}:${padZero(date.getMinutes())}:${padZero(date.getSeconds())}`;
+}
+function padZero(num) {
+    return num < 10 ? `0${num}` : num;
 }
 
 

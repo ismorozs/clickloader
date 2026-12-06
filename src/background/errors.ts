@@ -1,6 +1,6 @@
 function noOriginalText(imageData: IImageFullData) {
   return [
-    `Original image was not found on`,
+    `Original image was not found at`,
     imageData.original.href,
     "Thumbnail will be saved instead",
     imageData.thumbnail.url,

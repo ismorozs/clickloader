@@ -1,11 +1,6 @@
 import create from "simple-els";
 import { MessagePopup } from "@common/messages/popup";
 
-function getTime() {
-  const date = new Date();
-  return ""; `- ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
-}
-
 export default create(
   `
   <li @item>
@@ -18,12 +13,12 @@ export default create(
 `,
   {
     item_class: (downloadId) => (downloadId ? ["success"] : ["error"]),
-    text_html: (text, downloadId) =>
+    text_html: (text) =>
       text &&
       text
         .map(
           (text, i) =>
-            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text} ${downloadId ? getTime() : ""}</span>`,
+            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text}</span>`,
         )
         .join("</br>"),
     textContainer_click: (e, { get }) => {

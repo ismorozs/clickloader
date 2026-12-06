@@ -8,7 +8,7 @@ export const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
   sizeMax: downloadOptionToMaxNumber,
   typesInclude: downloadOptionSplit,
   typesExclude: downloadOptionSplit,
-}
+};
 
 export function removeForbiddenCharacters(str: string) {
   const regexpStr = ['[\\\\\?%*:|"<>', "\\/", "\\.", "]"].join("");
@@ -73,27 +73,46 @@ export function getFileName(
   return `${removeForbiddenCharacters(name).substring(0, MAX_FILE_NAME)}${nameEnding}`;
 }
 
-export function downloadOptionToNumber (str: string) {
+export function downloadOptionToNumber(str: string) {
   return +str ? +str : 1;
 }
 
-export function downloadOptionToMaxNumber (str: string) {
+export function downloadOptionToMaxNumber(str: string) {
   const number = downloadOptionToNumber(str);
   return number === 1 ? Number.MAX_SAFE_INTEGER : number;
 }
 
 export function downloadOptionSplit(str: string) {
-  return str.split(/ |,/).map((el) => el.replace(/ /g,'')).filter(el => el);
+  return str
+    .split(/ |,/)
+    .map((el) => el.replace(/ /g, ""))
+    .filter((el) => el);
 }
 
-export function normalizeDownloadOptions (options: IDownloadOptions) {
+export function normalizeDownloadOptions(options: IDownloadOptions) {
   const newOptions = {} as IDownloadOptions;
 
   for (const [key, value] of Object.entries(options)) {
-    if (DOWNLOAD_SETTINGS_NORMALIZE_FN[key as keyof typeof DOWNLOAD_SETTINGS_NORMALIZE_FN]) {
-      newOptions[key as keyof IDownloadOptions] = DOWNLOAD_SETTINGS_NORMALIZE_FN[key as keyof typeof DOWNLOAD_SETTINGS_NORMALIZE_FN](value);
+    if (
+      DOWNLOAD_SETTINGS_NORMALIZE_FN[
+        key as keyof typeof DOWNLOAD_SETTINGS_NORMALIZE_FN
+      ]
+    ) {
+      newOptions[key as keyof IDownloadOptions] =
+        DOWNLOAD_SETTINGS_NORMALIZE_FN[
+          key as keyof typeof DOWNLOAD_SETTINGS_NORMALIZE_FN
+        ](value);
     }
   }
 
   return newOptions;
+}
+
+export function formatTime(timestamp: number) {
+  const date = new Date(timestamp);
+  return `${padZero(date.getHours())}:${padZero(date.getMinutes())}:${padZero(date.getSeconds())}`;
+}
+
+export function padZero(num: number) {
+  return num < 10 ? `0${num}` : num;
 }

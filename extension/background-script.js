@@ -650,7 +650,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 function noOriginalText(imageData) {
     return [
-        `Original image was not found on`,
+        `Original image was not found at`,
         imageData.original.href,
         "Thumbnail will be saved instead",
         imageData.thumbnail.url,
@@ -947,8 +947,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./helpers */ "./src/background/helpers.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
 /* harmony import */ var _common_state__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/state */ "./src/common/state.ts");
+/* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_helpers__WEBPACK_IMPORTED_MODULE_1__, _common_state__WEBPACK_IMPORTED_MODULE_3__]);
 ([_helpers__WEBPACK_IMPORTED_MODULE_1__, _common_state__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -962,8 +964,9 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_hel
 //   );
 // }
 async function updatePopupLog({ text, subtext, downloadId, }, downloadTab) {
+    text[0] = `${(0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.formatTime)(Date.now())} - ${text[0]}`;
     await updatePopup({
-        log: [{ text, subtext, downloadId }],
+        log: [{ text, subtext, downloadId, timestamp: Date.now() }],
     }, downloadTab);
 }
 async function updatePopup(newState, popupTab) {
@@ -1045,12 +1048,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   downloadOptionToMaxNumber: () => (/* binding */ downloadOptionToMaxNumber),
 /* harmony export */   downloadOptionToNumber: () => (/* binding */ downloadOptionToNumber),
 /* harmony export */   extractExtension: () => (/* binding */ extractExtension),
+/* harmony export */   formatTime: () => (/* binding */ formatTime),
 /* harmony export */   getFileName: () => (/* binding */ getFileName),
 /* harmony export */   isHTTPUrl: () => (/* binding */ isHTTPUrl),
 /* harmony export */   isMediaResource: () => (/* binding */ isMediaResource),
 /* harmony export */   isValidUrl: () => (/* binding */ isValidUrl),
 /* harmony export */   isVideo: () => (/* binding */ isVideo),
 /* harmony export */   normalizeDownloadOptions: () => (/* binding */ normalizeDownloadOptions),
+/* harmony export */   padZero: () => (/* binding */ padZero),
 /* harmony export */   removeForbiddenCharacters: () => (/* binding */ removeForbiddenCharacters)
 /* harmony export */ });
 /* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
@@ -1113,16 +1118,27 @@ function downloadOptionToMaxNumber(str) {
     return number === 1 ? Number.MAX_SAFE_INTEGER : number;
 }
 function downloadOptionSplit(str) {
-    return str.split(/ |,/).map((el) => el.replace(/ /g, '')).filter(el => el);
+    return str
+        .split(/ |,/)
+        .map((el) => el.replace(/ /g, ""))
+        .filter((el) => el);
 }
 function normalizeDownloadOptions(options) {
     const newOptions = {};
     for (const [key, value] of Object.entries(options)) {
         if (DOWNLOAD_SETTINGS_NORMALIZE_FN[key]) {
-            newOptions[key] = DOWNLOAD_SETTINGS_NORMALIZE_FN[key](value);
+            newOptions[key] =
+                DOWNLOAD_SETTINGS_NORMALIZE_FN[key](value);
         }
     }
     return newOptions;
+}
+function formatTime(timestamp) {
+    const date = new Date(timestamp);
+    return `${padZero(date.getHours())}:${padZero(date.getMinutes())}:${padZero(date.getSeconds())}`;
+}
+function padZero(num) {
+    return num < 10 ? `0${num}` : num;
 }
 
 
