@@ -107,8 +107,8 @@ type ISpecialRule = {
   url: string;
   thumbnailSelector: string;
   originalSelector: string;
-  naming: string;
-  folder: string;
+  fileNaming: string;
+  saveFolder: string;
   isFocusOnTabRequired: boolean;
 };
 
@@ -136,12 +136,14 @@ type IDownloadOptions = {
   positionTo: number;
   typesExclude: any;
   typesInclude: any;
+  urlsExclude: any;
+  urlsInclude: any;
   sizeMin: number;
   sizeMax: number;
   prefix?: string;
   asArchive?: boolean;
+  originalSelector?: string;
+  thumbnailSelector?: string;
+  fileNaming?: string;
+  saveFolder?: string;
 };
-
-type IImageDownloadArgs = {
-  
-}

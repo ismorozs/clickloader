@@ -10,17 +10,19 @@ import {
   updateAllOriginalUrls,
   gatherAllThumbnails,
   browserDownload,
+  checkFileForErrors,
 } from "./helpers";
+import Errors, { FetchFileErrors } from "./errors";
 import { isHTTPUrl } from "@common/helpers";
 import Messages from "@common/messages";
-import { updatePopup } from "./messages";
+import { updatePopup, updatePopupLog } from "./messages";
 
 export async function runUserScript(currentTab?: ITab) {
   const { active, saveMethod, tabs } = State.get();
   const { id, url } = currentTab || (await getCurrentTab());
 
   const tab = tabs[id];
-  if (!isScriptUsed(id, SCRIPTS.PAGE)) {
+  if (isHTTPUrl(url) && !isScriptUsed(id, SCRIPTS.PAGE)) {
     if (!active) {
       return false;
     }
@@ -40,10 +42,12 @@ export async function runUserScript(currentTab?: ITab) {
 
 export async function saveContent(
   data: IMessageSaveContent,
+  downloadTab: ITab,
   options?: IDownloadOptions,
 ) {
   const { response, fileName, folderPath, isValid } = await fetchContent(
     data,
+    downloadTab,
     options,
   );
 
@@ -51,14 +55,24 @@ export async function saveContent(
     return;
   }
 
-  await browserDownload(await response.blob(), fileName, folderPath);
+  await browserDownload(
+    await response!.blob(),
+    fileName,
+    folderPath,
+    downloadTab,
+  );
 }
 
 export async function downloadAllOriginalImages(
   message: IMessageDownloadAllImages,
 ) {
-  const imagesData = message.imagesData || (await gatherAllThumbnails());
+  const imagesData = message.imagesData || (await gatherAllThumbnails(message.options));
   const downloadTab = message.downloadTab || (await getCurrentTab());
+
+  if (!imagesData.length) {
+    updatePopupLog({ ...Errors.noThumbnails(downloadTab, message.options) });
+    return;
+  }
 
   await updateAllOriginalUrls(imagesData, downloadTab);
 
@@ -90,6 +104,13 @@ async function downloadAllOriginalImagesRaw({
     const imageData = imagesData[i];
 
     if (isDownloadingInProgress(downloadTab.id)) {
+      if (checkFileForErrors({ url: imageData.original.url }, options)) {
+        updatePopupLog({
+          ...FetchFileErrors.Url(imageData.original.url, options),
+        });
+        continue;
+      }
+
       await updatePopup(
         {
           currentFile: `Downloading: ${imageData.original.url}`,
@@ -98,7 +119,7 @@ async function downloadAllOriginalImagesRaw({
         },
         downloadTab,
       );
-      await saveContent(imageData, options);
+      await saveContent(imageData, downloadTab, options);
     }
   }
 
@@ -124,6 +145,15 @@ async function downloadAllOriginalImagesAsArchive({
   ) {
     if (isDownloadingInProgress(downloadTab.id)) {
       const imageData = imagesData[i];
+      if (checkFileForErrors({ url: imageData.original.url }, options)) {
+        updatePopupLog({
+          ...FetchFileErrors.Url(imageData.original.url, {
+            ...options,
+            prefix: `${startPrefix + i}. `,
+          }),
+        });
+        continue;
+      }
       await updatePopup(
         {
           currentFile: `Downloading: ${imageData.original.url}`,
@@ -133,7 +163,7 @@ async function downloadAllOriginalImagesAsArchive({
         downloadTab,
       );
 
-      content = await fetchContent(imageData, {
+      content = await fetchContent(imageData, downloadTab, {
         ...options,
         prefix: `${startPrefix + i}. `,
       });
@@ -142,7 +172,7 @@ async function downloadAllOriginalImagesAsArchive({
         continue;
       }
 
-      const file = await content.response.arrayBuffer();
+      const file = await content.response!.arrayBuffer();
       zip.file(content.fileName, file);
     }
   }
@@ -159,6 +189,7 @@ async function downloadAllOriginalImagesAsArchive({
     zipData,
     `${content?.name}.zip`,
     content!.folderPath,
+    downloadTab,
   );
 }
 
@@ -170,9 +201,9 @@ export function openSettings(message: IMessageOpenSettings) {
   }
 }
 
-export async function openGalleryPage() {
+export async function openGalleryPage({ options }: { options: IDownloadOptions }) {
   const imagesTab = await getCurrentTab();
-  const imagesData = await gatherAllThumbnails();
+  const imagesData = await gatherAllThumbnails(options);
 
   const galleryTab = await browser.tabs.create({
     active: true,

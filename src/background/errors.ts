@@ -1,3 +1,5 @@
+import { FETCH_FILE_ERRORS } from "@common/consts";
+
 function noOriginalText(imageData: IImageFullData) {
   return [
     `Original image was not found at`,
@@ -9,7 +11,7 @@ function noOriginalText(imageData: IImageFullData) {
 
 function notMediaTip(imageData: IImageFullData) {
   return [
-    `The thumbnail link most likely points to a full HTML page. Try setting a CSS selector for an original image on that page`,
+    `The thumbnail link most likely points to a full HTML page. Try setting a CSS selector for an original image for that page`,
   ];
 }
 
@@ -33,24 +35,86 @@ function noOriginalWrongSelector(imageData: IImageFullData) {
   };
 }
 
-function notValidSize(file: Blob, url: string, { sizeMin, sizeMax, prefix }: IDownloadOptions) {
+function noThumbnails (tab: ITab, { thumbnailSelector }: IDownloadOptions) {
+  const thumbnailSelectorText = thumbnailSelector || "[src]";
   return {
-    text: [`File ${prefix} ignored`, url, `Reason: unsuitable filesize ${file.size} bytes. Required size is between ${sizeMin} and ${sizeMax}`]
+    text: [`No thumbnails found at`, tab.url, `Could not find thumbnails matching the provided CSS selector "${thumbnailSelectorText}" on the page`],
+    subtext: [`Try setting a CSS selector for a thumbnail for this page`],
   }
 }
 
-function notValidType(file: Blob, url: string, { typesExclude, typesInclude, prefix }: IDownloadOptions) {
-  const ignoredTypesMessage = typesExclude.length ? `Ignored types "${typesExclude}".` : "";
-  const requiredTypesMessage = typesInclude.length ? `Required types "${typesInclude}".` : "";
+function notValidSize(
+  url: string,
+  { sizeMin, sizeMax, prefix }: IDownloadOptions,
+  file?: Blob,
+) {
+  return {
+    text: [
+      `File ${prefix} skipped`,
+      url,
+      `Reason: unsuitable filesize ${file?.size} bytes. Required size is between ${sizeMin} and ${sizeMax}`,
+    ],
+  };
+}
+
+function notValidType(
+  url: string,
+  { typesExclude, typesInclude, prefix }: IDownloadOptions,
+  file?: Blob,
+) {
+  const ignoredTypesMessage = typesExclude.length
+    ? `Ignored types: ${typesExclude}.`
+    : "";
+  const requiredTypesMessage = typesInclude.length
+    ? `Required types: ${typesInclude}.`
+    : "";
 
   return {
-    text: [`File ${prefix} ignored`, url, `Reason: unsuitable type "${file.type}". ${ignoredTypesMessage} ${requiredTypesMessage}`]
-  }
+    text: [
+      `File ${prefix} skipped`,
+      url,
+      `Reason: unsuitable type "${file?.type}". ${ignoredTypesMessage} ${requiredTypesMessage}`,
+    ],
+  };
+}
+
+function notValidUrl(
+  url: string,
+  { urlsInclude, urlsExclude, prefix }: IDownloadOptions,
+) {
+  const ignoredUrlsMessage = urlsExclude.length
+    ? `Ignored url parts: "${urlsExclude}".`
+    : "";
+  const requiredUrlsMessage = urlsInclude.length
+    ? `Required url parts: "${urlsInclude}".`
+    : "";
+
+  return {
+    text: [
+      `File ${prefix} skipped`,
+      url,
+      `Reason: unsuitable URL. ${ignoredUrlsMessage} ${requiredUrlsMessage}`,
+    ],
+  };
+}
+
+function generalFetchError(url: string) {
+  return {
+    text: [`Unable to download resource. Network error`, url],
+  };
 }
 
 export default {
   noOriginalNotMedia,
   noOriginalWrongSelector,
+  noThumbnails,
   notValidSize,
   notValidType,
+};
+
+export const FetchFileErrors = {
+  [FETCH_FILE_ERRORS.SIZE]: notValidSize,
+  [FETCH_FILE_ERRORS.TYPE]: notValidType,
+  [FETCH_FILE_ERRORS.GENERAL]: generalFetchError,
+  [FETCH_FILE_ERRORS.URL]: notValidUrl,
 };

@@ -45,8 +45,8 @@ export async function setupContextMenu(tab?: ITab) {
   const { url } = tab || (await getCurrentTab());
   const pageRules = getPageRules(url);
 
-  const currentSaveNaming = pageRules.naming || saveNaming;
-  const currentSaveFolder = `${saveFolder}${pageRules.folder ? pageRules.folder : ""}`;
+  const currentSaveNaming = pageRules.fileNaming || saveNaming;
+  const currentSaveFolder = `${saveFolder}${pageRules.saveFolder ? pageRules.saveFolder : ""}`;
 
   const saveFoldersSubmenu = Object.fromEntries(
     saveFolders.map((folder: string) => [
@@ -68,7 +68,7 @@ export async function setupContextMenu(tab?: ITab) {
     ]),
   );
 
-  const saveNamingSubmenu = pageRules.naming
+  const saveNamingSubmenu = pageRules.fileNaming
     ? openSettings
     : Object.fromEntries(
         NAMING_STATES.map((naming) => [
@@ -116,6 +116,8 @@ function openPagePictures() {
   openGalleryPage();
 }
 
-function downloadAll() {
-  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparing: true });
+async function downloadAll() {
+  const currentTab = await getCurrentTab();
+  const pageRules = getPageRules(currentTab.url);
+  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparing: true, log: [], ...pageRules }, currentTab);
 }

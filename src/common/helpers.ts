@@ -8,6 +8,8 @@ export const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
   sizeMax: downloadOptionToMaxNumber,
   typesInclude: downloadOptionSplit,
   typesExclude: downloadOptionSplit,
+  urlsInclude: downloadOptionSplit,
+  urlsExclude: downloadOptionSplit,
 };
 
 export function removeForbiddenCharacters(str: string) {

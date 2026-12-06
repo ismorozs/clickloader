@@ -15,7 +15,7 @@ setupContextMenu();
 async function onTabActivated() {
   const tab = await getCurrentTab();
   const pageRule = getPageRules(tab.url);
-  if (pageRule.naming || pageRule.folder) {
+  if (pageRule.fileNaming || pageRule.saveFolder) {
     await setupContextMenu(tab);
   }
   await runUserScript(tab);

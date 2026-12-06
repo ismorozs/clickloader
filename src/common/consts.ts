@@ -29,6 +29,28 @@ export const DEFAULT_DOWNLOAD_SETTINGS = {
   positionTo: "",
   typesExclude: "",
   typesInclude: "",
+  urlsExclude: "",
+  urlsInclude: "",
   sizeMin: "",
   sizeMax: "",
+  thumbnailSelector: "",
+  originalSelector: "",
+  fileNaming: "Title",
+  saveFolder: "",
 };
+
+export const DEFAULT_SPECIAL_RULES = {
+  originalSelector: "",
+  fileNaming: "Title",
+  saveFolder: "",
+  url: "",
+  thumbnailSelector: "",
+  isFocusOnTabRequired: false,
+};
+
+export const FETCH_FILE_ERRORS = {
+  GENERAL: "General",
+  TYPE: "Type",
+  SIZE: "Size",
+  URL: "Url",
+}

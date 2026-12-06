@@ -1271,9 +1271,11 @@ function addClassPrefix(str, prefix) {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DEFAULT_DOWNLOAD_SETTINGS: () => (/* binding */ DEFAULT_DOWNLOAD_SETTINGS),
+/* harmony export */   DEFAULT_SPECIAL_RULES: () => (/* binding */ DEFAULT_SPECIAL_RULES),
 /* harmony export */   DELIMITER: () => (/* binding */ DELIMITER),
 /* harmony export */   EXTENSION_NAME: () => (/* binding */ EXTENSION_NAME),
 /* harmony export */   EXTENSION_TECH_NAME: () => (/* binding */ EXTENSION_TECH_NAME),
+/* harmony export */   FETCH_FILE_ERRORS: () => (/* binding */ FETCH_FILE_ERRORS),
 /* harmony export */   MAX_FILE_NAME: () => (/* binding */ MAX_FILE_NAME),
 /* harmony export */   PAGES: () => (/* binding */ PAGES),
 /* harmony export */   SCRIPTS: () => (/* binding */ SCRIPTS)
@@ -1304,8 +1306,28 @@ const DEFAULT_DOWNLOAD_SETTINGS = {
     positionTo: "",
     typesExclude: "",
     typesInclude: "",
+    urlsExclude: "",
+    urlsInclude: "",
     sizeMin: "",
     sizeMax: "",
+    thumbnailSelector: "",
+    originalSelector: "",
+    fileNaming: "Title",
+    saveFolder: "",
+};
+const DEFAULT_SPECIAL_RULES = {
+    originalSelector: "",
+    fileNaming: "Title",
+    saveFolder: "",
+    url: "",
+    thumbnailSelector: "",
+    isFocusOnTabRequired: false,
+};
+const FETCH_FILE_ERRORS = {
+    GENERAL: "General",
+    TYPE: "Type",
+    SIZE: "Size",
+    URL: "Url",
 };
 
 
@@ -1346,6 +1368,8 @@ const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
     sizeMax: downloadOptionToMaxNumber,
     typesInclude: downloadOptionSplit,
     typesExclude: downloadOptionSplit,
+    urlsInclude: downloadOptionSplit,
+    urlsExclude: downloadOptionSplit,
 };
 function removeForbiddenCharacters(str) {
     const regexpStr = ['[\\\\\?%*:|"<>', "\\/", "\\.", "]"].join("");
@@ -1504,10 +1528,11 @@ if (!window.hasRun) {
         currentCount: 0,
         id: 0,
         total: 0,
+        ..._common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_SPECIAL_RULES,
         ..._common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_DOWNLOAD_SETTINGS,
     });
     _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.update((newState) => {
-        if (newState.log) {
+        if (newState.log && newState.log.length) {
             const { log } = varstor__WEBPACK_IMPORTED_MODULE_0___default().get();
             newState.log = log.concat(newState.log);
         }
@@ -2441,11 +2466,11 @@ function closeSettings () {
       </p>
       <div>
         <div .option title='if naming options is not "Original"'>
-          <p>Start numerical naming from:</p>
+          <p>Start numerical prefixing from:</p>
           <p .option-input><input @start-prefix placeholder="1. " type="number" /></p>
         </div>
         <div .option>
-          <p>Downloading found files from:</p>
+          <p>Download found files from:</p>
           <p .option-input><input @position-from placeholder="first" type="number" .fileposition /></p>
           <p>to: </p>
           <p .option-input><input @position-to placeholder="last" type="number" .fileposition /></p>
@@ -2462,6 +2487,35 @@ function closeSettings () {
           <p>to:</p>
           <p .option-input><input @size-max placeholder="indefinite" type="number" .filesize /></p>
         </div>
+        <div .option .url-parts>
+          <p>Url parts exclude:</p>
+          <p .option-input><input @urls-exclude placeholder="comma separated strings" /></p>
+        </div>
+        <div .option .url-parts .url-parts-include>
+          <p>include:</p>
+          <p .option-input><input @urls-include placeholder="comma separated strings" /></p>
+        </div>
+
+        <div .option .thumbnail-selector>
+          <p >Thumbnail selector:</p>
+          <p .option-input><input @thumbnail-selector placeholder="CSS for a thumbnail if it can't be found automatically" /></p>
+        </div>
+        <div .option .original-selector>
+          <p >Original image selector:</p>
+          <p .option-input><input @original-selector placeholder="CSS for an original image if a thumbnail links to a HTML page" title="Required for cases when the thumbnail refers to a full HTML page instead of a media resource" /></p>
+        </div>
+        <div .option .file-naming>
+          <p >File naming:</p>
+          <p .option-input>
+            <select @file-naming>
+              ${["Title", "URL", "Original"].map((option) => `<option>${option}</option>`)}
+            </select>
+          </p>
+        </div>
+        <div .option .save-folder>
+          <p >Save folder:</p>
+          <p .option-input><input @save-folder placeholder="in addition to already defined" /></p>
+        </div>
       </div>
       <div .options-buttons>
         <button @start>Start</button>
@@ -2470,7 +2524,7 @@ function closeSettings () {
     </div>
     <div @progress-container>
       <span @current-file></span>
-      <span @progress-spinner>Loading...</span>
+      <span @progress-spinner></span>
       <p>
         <span @current-count></span>
         /
@@ -2496,20 +2550,34 @@ function closeSettings () {
     positionTo: "",
     typesExclude: "",
     typesInclude: "",
+    urlsExclude: "",
+    urlsInclude: "",
     sizeMin: "",
     sizeMax: "",
+    thumbnailSelector: "",
+    originalSelector: "",
+    fileNaming: "",
+    saveFolder: "",
     container_style: (open) => ({ display: open ? "block" : "none" }),
     downloadOptions_style: (isPreparing) => ({
       display: isPreparing ? "block" : "none",
     }),
     asArchive_change: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ asArchive: !!e.target.value }),
+    fileNaming_change: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ fileNaming: e.target.value }),
     startPrefix_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ startPrefix: e.target.value }),
     positionFrom_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ positionFrom: e.target.value }),
     positionTo_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ positionTo: e.target.value }),
     typesExclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ typesExclude: e.target.value }),
     typesInclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ typesInclude: e.target.value }),
+    urlsExclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ urlsExclude: e.target.value }),
+    urlsInclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ urlsInclude: e.target.value }),
     sizeMin_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ sizeMin: e.target.value }),
     sizeMax_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ sizeMax: e.target.value }),
+    originalSelector_keyup: (e) =>
+      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ originalSelector: e.target.value }),
+    thumbnailSelector_keyup: (e) =>
+      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ thumbnailSelector: e.target.value }),
+    saveFolder_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ saveFolder: e.target.value }),
     start_click: (e, { get }) => {
       _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.downloadAllOriginalImages({ options: get() });
       get().log.length ? closeSettings() : closePopup();
@@ -2535,6 +2603,8 @@ function closeSettings () {
   },
   ` 
     .container {
+      font-family: "Open sans", sans-serif;
+      color: black;
       z-index: 9999;
       top: unset !important;
       left: unset !important;
@@ -2674,7 +2744,31 @@ function closeSettings () {
     }
 
     .filetypes {
-      width: 140px !important;
+      width: 160px !important;
+    }
+
+    .file-naming .option-input {
+      border-bottom-width: 0;
+    }
+
+    .file-naming select {
+      font-size: 16px;
+    }
+
+    .url-parts input {
+      width: 360px;
+    }
+
+    .url-parts-include {
+      padding-left: 68px;
+    }
+
+    .option.thumbnail-selector {
+      margin-top: 10px;
+    }
+
+    .original-selector input, .save-folder input, .thumbnail-selector input {
+      width: 460px;
     }
 
     .option-input input:focus {

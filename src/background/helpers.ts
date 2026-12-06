@@ -8,8 +8,8 @@ import State, {
 import Messages from "@common/messages";
 import { updatePopup, updatePopupLog } from "./messages";
 import { extractExtension, getFileName } from "@common/helpers";
-import { SCRIPTS } from "@common/consts";
-import Errors from "./errors";
+import { SCRIPTS, FETCH_FILE_ERRORS } from "@common/consts";
+import Errors, { FetchFileErrors } from "./errors";
 
 export async function executeScript(tabId: number, file: string) {
   try {
@@ -36,55 +36,80 @@ export function getCurrentTab() {
 
 export async function fetchContent(
   data: IImageFullData,
+  tab: ITab,
   options?: IDownloadOptions,
 ) {
-  const args = await prepareDownloadingArgs(data, options?.prefix);
+  const args = await prepareDownloadingArgs(data, options!);
 
   let response;
   let file;
   let fileName = args.fileName;
   let downloadUrl = args.downloadUrl;
+  let errorName;
   try {
-    response = await fetch(downloadUrl);
-    file = await response.clone().blob();
-    if (file.type.startsWith("text")) {
-      throw Error;
+    try {
+      response = await fetch(downloadUrl);
+      file = await response.clone().blob();
+      if (file.type.startsWith("text")) {
+        throw Error;
+      }
+    } catch (e) {
+      updatePopupLog({ ...Errors.noOriginalNotMedia(data) }, tab);
+      downloadUrl = args.thumbnailUrl;
+      response = await fetch(downloadUrl);
+      file = await response.clone().blob();
+      fileName = args.thumbnailFileName;
     }
+    errorName = checkFileForErrors({ url: downloadUrl, file }, options!);
   } catch (e) {
-    updatePopupLog({ ...Errors.noOriginalNotMedia(data) });
-    downloadUrl = args.thumbnailUrl;
-    response = await fetch(downloadUrl);
-    file = await response.clone().blob();
-    fileName = args.thumbnailFileName;
+    errorName = FETCH_FILE_ERRORS.GENERAL;
+  }
+
+  if (FetchFileErrors[errorName as keyof typeof FetchFileErrors]) {
+    updatePopupLog(
+      {
+        ...FetchFileErrors[errorName as keyof typeof FetchFileErrors](
+          downloadUrl,
+          options!,
+          file,
+        ),
+      },
+      tab,
+    );
   }
 
   return {
     response,
     ...args,
     fileName,
-    isValid: isValidFile(file, downloadUrl, options!),
+    isValid: !errorName,
   };
 }
 
 export async function prepareDownloadingArgs(
   imageData: IImageFullData,
-  prefix?: string,
+  options: IDownloadOptions,
 ) {
   const { saveNaming, saveFolder } = State.get();
   const pageRules = getPageRules(imageData.thumbnail.href);
+  imageData.original.selector =
+    options.originalSelector || pageRules.originalSelector;
 
   const downloadUrl =
     imageData.original.url || (await getOriginalUrl(imageData));
   const folderPath =
-    `${saveFolder ? saveFolder + "/" : ""}${pageRules.folder}/`.replace(
+    `${saveFolder ? saveFolder + "/" : ""}${options.saveFolder || pageRules.saveFolder}/`.replace(
       /\/+/g,
       "/",
     );
   const fileExtension = extractExtension(downloadUrl);
   const thumbnailExtension =
     imageData.thumbnail.url && extractExtension(imageData.thumbnail.url);
-  const name = getFileName(imageData, pageRules.naming || saveNaming);
-  const namePrefix = prefix ? prefix : "";
+  const name = getFileName(
+    imageData,
+    options.fileNaming || pageRules.fileNaming || saveNaming,
+  );
+  const namePrefix = options.prefix ? options.prefix : "";
   const fileName = `${namePrefix}${name}.${fileExtension}`;
 
   return {
@@ -105,7 +130,7 @@ export async function getOriginalUrl(imageData: IImageFullData) {
   const { originalSelector, isFocusOnTabRequired } = getPageRules(
     imageData.original.href,
   );
-  imageData.original.selector = originalSelector;
+  imageData.original.selector = imageData.original.selector || originalSelector;
   const { id } = await getCurrentTab();
 
   let originalUrl;
@@ -167,22 +192,22 @@ export async function updateAllOriginalUrls(
   return imagesData;
 }
 
-export async function gatherAllThumbnails() {
+export async function gatherAllThumbnails(options: IDownloadOptions) {
   const { id, url } = await getCurrentTab();
-  const { thumbnailSelector } = getPageRules(url);
 
   if (!isScriptUsed(id, SCRIPTS.PAGE)) {
     await executeScript(id, SCRIPTS.PAGE);
     isScriptUsed(id, SCRIPTS.PAGE, true);
   }
 
-  return Messages.gatherAllThumbnails({ thumbnailSelector }, id);
+  return Messages.gatherAllThumbnails(options, id);
 }
 
 export async function browserDownload(
   file: Blob,
   filename: string,
   fileFolder: string,
+  tab: ITab,
 ) {
   const downloadId = await browser.downloads.download({
     url: URL.createObjectURL(file),
@@ -190,34 +215,49 @@ export async function browserDownload(
     filename: `${fileFolder}${filename}`,
   });
 
-  updatePopupLog({ downloadId, text: [filename] });
+  updatePopupLog({ downloadId, text: [filename] }, tab);
 }
 
-function isValidFile(
-  file: Blob,
-  url: string,
+export function checkFileForErrors(
+  { url, file }: { url: string; file?: Blob },
   options: IDownloadOptions,
 ) {
   if (!options) {
-    return true;
+    return;
   }
 
-  const { sizeMax, sizeMin, typesExclude, typesInclude } = options;
-
-  if (file.size > sizeMax || file.size < sizeMin) {
-    updatePopupLog({ ...Errors.notValidSize(file, url, options) });
-    return false;
-  }
+  const {
+    urlsExclude,
+    urlsInclude,
+    sizeMax,
+    sizeMin,
+    typesExclude,
+    typesInclude,
+  } = options;
 
   if (
-    (typesExclude.length &&
-      typesExclude.some((format: string) => file.type.indexOf(format) > -1)) ||
-    (typesInclude.length &&
-      !typesInclude.some((format: string) => file.type.indexOf(format) > -1))
+    (urlsExclude.length &&
+      urlsExclude.some((str: string) => url.indexOf(str) > -1)) ||
+    (urlsInclude.length &&
+      !urlsInclude.some((str: string) => url.indexOf(str) > -1))
   ) {
-    updatePopupLog({ ...Errors.notValidType(file, url, options) });
-    return false;
+    return FETCH_FILE_ERRORS.URL;
   }
 
-  return true;
+  if (file) {
+    if (file.size > sizeMax || file.size < sizeMin) {
+      return FETCH_FILE_ERRORS.SIZE;
+    }
+
+    if (
+      (typesExclude.length &&
+        typesExclude.some(
+          (format: string) => file.type.indexOf(format) > -1,
+        )) ||
+      (typesInclude.length &&
+        !typesInclude.some((format: string) => file.type.indexOf(format) > -1))
+    ) {
+      return FETCH_FILE_ERRORS.TYPE;
+    }
+  }
 }

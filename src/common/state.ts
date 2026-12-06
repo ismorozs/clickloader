@@ -23,8 +23,8 @@ export function getPageRules(url: string): ISpecialRule {
         url: params[0],
         thumbnailSelector: params[1],
         originalSelector: params[2],
-        naming: params[3],
-        folder: params[4],
+        fileNaming: params[3],
+        saveFolder: params[4],
         isFocusOnTabRequired: params[5],
       };
     }

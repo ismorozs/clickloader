@@ -11,9 +11,11 @@
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DEFAULT_DOWNLOAD_SETTINGS: () => (/* binding */ DEFAULT_DOWNLOAD_SETTINGS),
+/* harmony export */   DEFAULT_SPECIAL_RULES: () => (/* binding */ DEFAULT_SPECIAL_RULES),
 /* harmony export */   DELIMITER: () => (/* binding */ DELIMITER),
 /* harmony export */   EXTENSION_NAME: () => (/* binding */ EXTENSION_NAME),
 /* harmony export */   EXTENSION_TECH_NAME: () => (/* binding */ EXTENSION_TECH_NAME),
+/* harmony export */   FETCH_FILE_ERRORS: () => (/* binding */ FETCH_FILE_ERRORS),
 /* harmony export */   MAX_FILE_NAME: () => (/* binding */ MAX_FILE_NAME),
 /* harmony export */   PAGES: () => (/* binding */ PAGES),
 /* harmony export */   SCRIPTS: () => (/* binding */ SCRIPTS)
@@ -44,8 +46,28 @@ const DEFAULT_DOWNLOAD_SETTINGS = {
     positionTo: "",
     typesExclude: "",
     typesInclude: "",
+    urlsExclude: "",
+    urlsInclude: "",
     sizeMin: "",
     sizeMax: "",
+    thumbnailSelector: "",
+    originalSelector: "",
+    fileNaming: "Title",
+    saveFolder: "",
+};
+const DEFAULT_SPECIAL_RULES = {
+    originalSelector: "",
+    fileNaming: "Title",
+    saveFolder: "",
+    url: "",
+    thumbnailSelector: "",
+    isFocusOnTabRequired: false,
+};
+const FETCH_FILE_ERRORS = {
+    GENERAL: "General",
+    TYPE: "Type",
+    SIZE: "Size",
+    URL: "Url",
 };
 
 
@@ -86,6 +108,8 @@ const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
     sizeMax: downloadOptionToMaxNumber,
     typesInclude: downloadOptionSplit,
     typesExclude: downloadOptionSplit,
+    urlsInclude: downloadOptionSplit,
+    urlsExclude: downloadOptionSplit,
 };
 function removeForbiddenCharacters(str) {
     const regexpStr = ['[\\\\\?%*:|"<>', "\\/", "\\.", "]"].join("");
