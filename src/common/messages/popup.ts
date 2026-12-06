@@ -6,6 +6,7 @@ export const MessagePopup = createMessages(
     "showDownload",
     "stopDownloading",
     "openSettings",
+    "openDownload",
     "downloadAllOriginalImages",
   ],
   "MessagePopup",

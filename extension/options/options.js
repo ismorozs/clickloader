@@ -1551,6 +1551,7 @@ const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___defa
     "showDownload",
     "stopDownloading",
     "openSettings",
+    "openDownload",
     "downloadAllOriginalImages",
 ], "MessagePopup");
 
@@ -3442,6 +3443,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
+/* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
+
 
 
 
@@ -3450,7 +3453,7 @@ __webpack_require__.r(__webpack_exports__);
   <li @item>
     <span @bullet></span>
     <div @text-container >
-      <p @text ></p>
+      <p @text></p>
       <p @subtext ></p>
     </div>
   </li>
@@ -3460,9 +3463,10 @@ __webpack_require__.r(__webpack_exports__);
     text_html: (text) =>
       text &&
       text
-        .map(
-          (text, i) =>
-            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text}</span>`,
+        .map((text) =>
+          (0,_common_helpers__WEBPACK_IMPORTED_MODULE_2__.isHTTPUrl)(text)
+            ? `<a href="${text}" target="_blank">${text}</a>`
+            : `<span>${text}</span>`,
         )
         .join("</br>"),
     textContainer_click: (e, { get }) => {
@@ -3526,6 +3530,10 @@ __webpack_require__.r(__webpack_exports__);
 
     .error {
       color: #7C0A02;
+    }
+
+    .error a {
+      color: #CE2029;
     }
 
     .success:hover .text, .subtext:hover {

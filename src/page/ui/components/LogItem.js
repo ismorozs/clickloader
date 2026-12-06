@@ -1,12 +1,13 @@
 import create from "simple-els";
 import { MessagePopup } from "@common/messages/popup";
+import { isHTTPUrl } from "@common/helpers";
 
 export default create(
   `
   <li @item>
     <span @bullet></span>
     <div @text-container >
-      <p @text ></p>
+      <p @text></p>
       <p @subtext ></p>
     </div>
   </li>
@@ -16,9 +17,10 @@ export default create(
     text_html: (text) =>
       text &&
       text
-        .map(
-          (text, i) =>
-            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text}</span>`,
+        .map((text) =>
+          isHTTPUrl(text)
+            ? `<a href="${text}" target="_blank">${text}</a>`
+            : `<span>${text}</span>`,
         )
         .join("</br>"),
     textContainer_click: (e, { get }) => {
@@ -82,6 +84,10 @@ export default create(
 
     .error {
       color: #7C0A02;
+    }
+
+    .error a {
+      color: #CE2029;
     }
 
     .success:hover .text, .subtext:hover {

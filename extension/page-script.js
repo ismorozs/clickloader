@@ -1311,6 +1311,117 @@ const DEFAULT_DOWNLOAD_SETTINGS = {
 
 /***/ },
 
+/***/ "./src/common/helpers.ts"
+/*!*******************************!*\
+  !*** ./src/common/helpers.ts ***!
+  \*******************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DOWNLOAD_SETTINGS_NORMALIZE_FN: () => (/* binding */ DOWNLOAD_SETTINGS_NORMALIZE_FN),
+/* harmony export */   createSafeFolderName: () => (/* binding */ createSafeFolderName),
+/* harmony export */   downloadOptionSplit: () => (/* binding */ downloadOptionSplit),
+/* harmony export */   downloadOptionToMaxNumber: () => (/* binding */ downloadOptionToMaxNumber),
+/* harmony export */   downloadOptionToNumber: () => (/* binding */ downloadOptionToNumber),
+/* harmony export */   extractExtension: () => (/* binding */ extractExtension),
+/* harmony export */   formatTime: () => (/* binding */ formatTime),
+/* harmony export */   getFileName: () => (/* binding */ getFileName),
+/* harmony export */   isHTTPUrl: () => (/* binding */ isHTTPUrl),
+/* harmony export */   isMediaResource: () => (/* binding */ isMediaResource),
+/* harmony export */   isValidUrl: () => (/* binding */ isValidUrl),
+/* harmony export */   isVideo: () => (/* binding */ isVideo),
+/* harmony export */   normalizeDownloadOptions: () => (/* binding */ normalizeDownloadOptions),
+/* harmony export */   padZero: () => (/* binding */ padZero),
+/* harmony export */   removeForbiddenCharacters: () => (/* binding */ removeForbiddenCharacters)
+/* harmony export */ });
+/* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
+
+const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
+    startPrefix: downloadOptionToNumber,
+    positionFrom: downloadOptionToNumber,
+    positionTo: downloadOptionToMaxNumber,
+    sizeMin: downloadOptionToNumber,
+    sizeMax: downloadOptionToMaxNumber,
+    typesInclude: downloadOptionSplit,
+    typesExclude: downloadOptionSplit,
+};
+function removeForbiddenCharacters(str) {
+    const regexpStr = ['[\\\\\?%*:|"<>', "\\/", "\\.", "]"].join("");
+    const regexp = new RegExp(regexpStr, "g");
+    return str.replace(regexp, "_");
+}
+function isHTTPUrl(url) {
+    return url.indexOf("http") === 0;
+}
+function extractExtension(url) {
+    return url.split(".").slice(-1)[0].split("?")[0].split("/")[0];
+}
+function isVideo(url) {
+    const extension = extractExtension(url);
+    return ["mp4", "webm", "mov"].includes(extension);
+}
+function isValidUrl(url) {
+    return url && url !== null && url.length && url !== "null";
+}
+function createSafeFolderName(string) {
+    let folderName = removeForbiddenCharacters(string)
+        .replace(/\/+/g, "/")
+        .replace(/^\/|\/$/g, "");
+    return folderName;
+}
+function isMediaResource(url, domainName) {
+    return ((domainName.length && url.slice(domainName.length).split(".")[1]) ||
+        url.split(".").length > 3);
+}
+function extractOriginalFileName(url) {
+    return url.split("/").slice(-1)[0].split(".")[0];
+}
+function getFileName(pictureData, naming, { ending, prefix } = {}) {
+    const { thumbnail, original } = pictureData;
+    const name = naming === "URL"
+        ? thumbnail.href
+        : naming === "Original"
+            ? extractOriginalFileName(original.url || original.href)
+            : thumbnail.title;
+    const nameEnding = naming !== "Original" && ending ? ending : "";
+    return `${removeForbiddenCharacters(name).substring(0, _consts__WEBPACK_IMPORTED_MODULE_0__.MAX_FILE_NAME)}${nameEnding}`;
+}
+function downloadOptionToNumber(str) {
+    return +str ? +str : 1;
+}
+function downloadOptionToMaxNumber(str) {
+    const number = downloadOptionToNumber(str);
+    return number === 1 ? Number.MAX_SAFE_INTEGER : number;
+}
+function downloadOptionSplit(str) {
+    return str
+        .split(/ |,/)
+        .map((el) => el.replace(/ /g, ""))
+        .filter((el) => el);
+}
+function normalizeDownloadOptions(options) {
+    const newOptions = {};
+    for (const [key, value] of Object.entries(options)) {
+        if (DOWNLOAD_SETTINGS_NORMALIZE_FN[key]) {
+            newOptions[key] =
+                DOWNLOAD_SETTINGS_NORMALIZE_FN[key](value);
+        }
+    }
+    return newOptions;
+}
+function formatTime(timestamp) {
+    const date = new Date(timestamp);
+    return `${padZero(date.getHours())}:${padZero(date.getMinutes())}:${padZero(date.getSeconds())}`;
+}
+function padZero(num) {
+    return num < 10 ? `0${num}` : num;
+}
+
+
+/***/ },
+
 /***/ "./src/common/messages/index.ts"
 /*!**************************************!*\
   !*** ./src/common/messages/index.ts ***!
@@ -1356,6 +1467,7 @@ const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___defa
     "showDownload",
     "stopDownloading",
     "openSettings",
+    "openDownload",
     "downloadAllOriginalImages",
 ], "MessagePopup");
 
@@ -2174,6 +2286,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
+/* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
+
 
 
 
@@ -2182,7 +2296,7 @@ __webpack_require__.r(__webpack_exports__);
   <li @item>
     <span @bullet></span>
     <div @text-container >
-      <p @text ></p>
+      <p @text></p>
       <p @subtext ></p>
     </div>
   </li>
@@ -2192,9 +2306,10 @@ __webpack_require__.r(__webpack_exports__);
     text_html: (text) =>
       text &&
       text
-        .map(
-          (text, i) =>
-            `<span style="color:${i % 2 ? "#CE2029" : ""}">${text}</span>`,
+        .map((text) =>
+          (0,_common_helpers__WEBPACK_IMPORTED_MODULE_2__.isHTTPUrl)(text)
+            ? `<a href="${text}" target="_blank">${text}</a>`
+            : `<span>${text}</span>`,
         )
         .join("</br>"),
     textContainer_click: (e, { get }) => {
@@ -2258,6 +2373,10 @@ __webpack_require__.r(__webpack_exports__);
 
     .error {
       color: #7C0A02;
+    }
+
+    .error a {
+      color: #CE2029;
     }
 
     .success:hover .text, .subtext:hover {

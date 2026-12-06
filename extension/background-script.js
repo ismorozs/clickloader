@@ -385,6 +385,7 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   downloadAllOriginalImages: () => (/* binding */ downloadAllOriginalImages),
+/* harmony export */   openDownload: () => (/* binding */ openDownload),
 /* harmony export */   openGalleryPage: () => (/* binding */ openGalleryPage),
 /* harmony export */   openSettings: () => (/* binding */ openSettings),
 /* harmony export */   runUserScript: () => (/* binding */ runUserScript),
@@ -511,6 +512,9 @@ async function openGalleryPage() {
 }
 function showDownload({ downloadId }) {
     browser.downloads.show(downloadId);
+}
+function openDownload({ downloadId }) {
+    browser.downloads.open(downloadId);
 }
 
 __webpack_async_result__();
@@ -924,6 +928,7 @@ _common_messages__WEBPACK_IMPORTED_MODULE_0__["default"].updateState(async (stat
 });
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.stopDownloading(({ id }) => (0,_common_state__WEBPACK_IMPORTED_MODULE_2__.isDownloadingInProgress)(id, false));
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.showDownload(_actions__WEBPACK_IMPORTED_MODULE_3__.showDownload);
+_common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openDownload(_actions__WEBPACK_IMPORTED_MODULE_3__.openDownload);
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openSettings(_actions__WEBPACK_IMPORTED_MODULE_3__.openSettings);
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.downloadAllOriginalImages((message) => {
     message.options = { ...message.options, ...(0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.normalizeDownloadOptions)(message.options) };
@@ -1194,6 +1199,7 @@ const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___defa
     "showDownload",
     "stopDownloading",
     "openSettings",
+    "openDownload",
     "downloadAllOriginalImages",
 ], "MessagePopup");
 

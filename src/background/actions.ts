@@ -185,3 +185,7 @@ export async function openGalleryPage() {
 export function showDownload({ downloadId }: IMessageShowDownload) {
   browser.downloads.show(downloadId);
 }
+
+export function openDownload({ downloadId }: IMessageShowDownload) {
+  browser.downloads.open(downloadId);
+}
