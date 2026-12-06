@@ -1,6 +1,6 @@
 import State from '@common/state';
 import Messages from "@common/messages";
-import "@page/scripts/show-popup";
+import "../page-script";
 import { createSafeFolderName } from '@common/helpers';
 import {
   createElement,

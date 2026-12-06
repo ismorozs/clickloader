@@ -13,14 +13,18 @@ import Errors from "./errors";
 
 export async function executeScript(tabId: number, file: string) {
   try {
-    return await browser.scripting.executeScript({
-      target: {
-        tabId,
-      },
-      files: [file],
-    });
+    try {
+      return await browser.scripting.executeScript({
+        target: {
+          tabId,
+        },
+        files: [file],
+      });
+    } catch (e) {
+      return await browser.tabs.executeScript(tabId, { file });
+    }
   } catch (e) {
-    return await browser.tabs.executeScript(tabId, { file });
+    console.error(e);
   }
 }
 

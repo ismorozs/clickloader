@@ -736,15 +736,20 @@ const browser = __webpack_require__(/*! webextension-polyfill */ "./node_modules
 
 async function executeScript(tabId, file) {
     try {
-        return await browser.scripting.executeScript({
-            target: {
-                tabId,
-            },
-            files: [file],
-        });
+        try {
+            return await browser.scripting.executeScript({
+                target: {
+                    tabId,
+                },
+                files: [file],
+            });
+        }
+        catch (e) {
+            return await browser.tabs.executeScript(tabId, { file });
+        }
     }
     catch (e) {
-        return await browser.tabs.executeScript(tabId, { file });
+        console.error(e);
     }
 }
 function getCurrentTab() {

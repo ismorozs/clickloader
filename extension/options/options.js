@@ -1634,10 +1634,10 @@ __webpack_async_result__();
 
 /***/ },
 
-/***/ "./src/page/scripts/show-popup.ts"
-/*!****************************************!*\
-  !*** ./src/page/scripts/show-popup.ts ***!
-  \****************************************/
+/***/ "./src/page-script.ts"
+/*!****************************!*\
+  !*** ./src/page-script.ts ***!
+  \****************************/
 (module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -1648,11 +1648,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _page_ui_components_Popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/ui/components/Popup */ "./src/page/ui/components/Popup.js");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
+/* harmony import */ var _page_actions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @page/actions */ "./src/page/actions.ts");
 
 
 
 
-if (!window.popupScriptRun) {
+
+
+if (!window.hasRun) {
     await varstor__WEBPACK_IMPORTED_MODULE_0___default().add({
         open: false,
         log: [],
@@ -1670,11 +1674,102 @@ if (!window.popupScriptRun) {
         varstor__WEBPACK_IMPORTED_MODULE_0___default().set(newState);
     });
     _page_ui_components_Popup__WEBPACK_IMPORTED_MODULE_2__["default"].asPopup();
-    window.popupScriptRun = true;
+    _common_messages__WEBPACK_IMPORTED_MODULE_4__["default"].switchClickHandler(_page_actions__WEBPACK_IMPORTED_MODULE_5__.switchClickHandler);
+    _common_messages__WEBPACK_IMPORTED_MODULE_4__["default"].gatherAllThumbnails(_page_actions__WEBPACK_IMPORTED_MODULE_5__.gatherAllThumbnails);
+    window.hasRun = true;
 }
 
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } }, 1);
+
+/***/ },
+
+/***/ "./src/page/actions.ts"
+/*!*****************************!*\
+  !*** ./src/page/actions.ts ***!
+  \*****************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   gatherAllThumbnails: () => (/* binding */ gatherAllThumbnails),
+/* harmony export */   switchClickHandler: () => (/* binding */ switchClickHandler)
+/* harmony export */ });
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
+
+const REDUNDANT_ELEMENTS = ["SCRIPT", "IFRAME"];
+function switchClickHandler(data) {
+    if (window.saveMethod !== data.saveMethod) {
+        document.body.removeEventListener(window.saveMethod, sendImageUrl);
+    }
+    const operation = data.active ? "add" : "remove";
+    const listenerMutation = operation + "EventListener";
+    document.body[listenerMutation](data.saveMethod, sendImageUrl);
+    window.saveMethod = data.saveMethod;
+}
+function sendImageUrl(e) {
+    if (window.saveMethod === "mousedown" && !e.shiftKey) {
+        return;
+    }
+    const { thumbUrl, originalHref } = extractSrc(e.target);
+    if (thumbUrl || originalHref) {
+        _common_messages__WEBPACK_IMPORTED_MODULE_0__["default"].saveContent({
+            thumbnail: {
+                title: document.title,
+                url: thumbUrl,
+                href: document.location.href,
+            },
+            original: {
+                href: originalHref,
+            },
+        });
+    }
+}
+function extractSrc(el) {
+    let url;
+    const testEl = document.createElement(el.tagName);
+    const possibleSources = el.querySelectorAll("source");
+    if (possibleSources.length) {
+        for (let i = 0; i < possibleSources.length; i++) {
+            const source = possibleSources[i];
+            if (!!testEl.canPlayType(source.type)) {
+                url = source.src;
+                break;
+            }
+        }
+        if (!url) {
+            url = possibleSources[0].src;
+        }
+    }
+    else {
+        url = el.src;
+    }
+    const a = el.closest("a");
+    const originalHref = a && a.href;
+    return { thumbUrl: url, originalHref };
+}
+function gatherAllThumbnails({ thumbnailSelector, }) {
+    const imageSelector = thumbnailSelector || "[src]";
+    return Array.from(document.querySelectorAll(imageSelector))
+        .filter((el) => {
+        return !REDUNDANT_ELEMENTS.includes(el.nodeName);
+    })
+        .map((img) => {
+        const a = img.closest("a");
+        return {
+            thumbnail: {
+                url: img.src,
+                href: document.location.href,
+                title: document.title,
+            },
+            original: {
+                href: a && a.href,
+            },
+        };
+    });
+}
+
 
 /***/ },
 
@@ -3105,12 +3200,12 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_state__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/state */ "./src/common/state.ts");
 /* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
-/* harmony import */ var _page_scripts_show_popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/scripts/show-popup */ "./src/page/scripts/show-popup.ts");
+/* harmony import */ var _page_script__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../page-script */ "./src/page-script.ts");
 /* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
 /* harmony import */ var _common_markup__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/markup */ "./src/common/markup.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_scripts_show_popup__WEBPACK_IMPORTED_MODULE_2__]);
-([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_scripts_show_popup__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__]);
+([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
 
 
