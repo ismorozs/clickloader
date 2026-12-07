@@ -115,11 +115,11 @@ function changeSaveNaming(saveNaming: string) {
 async function openPagePictures() {
   const currentTab = await getCurrentTab();
   const pageRules = getPageRules(currentTab.url);
-  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isForGallery: true, log: [], ...pageRules }, currentTab);
+  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparingGallery: true, log: [], ...pageRules }, currentTab);
 }
 
 async function downloadAll() {
   const currentTab = await getCurrentTab();
   const pageRules = getPageRules(currentTab.url);
-  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparing: true, log: [], ...pageRules }, currentTab);
+  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparingDownload: true, log: [], ...pageRules }, currentTab);
 }

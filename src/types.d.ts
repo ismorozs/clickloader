@@ -76,8 +76,8 @@ type IPopupState = {
   currentCount?: number;
   total?: number;
   id?: number;
-  isPreparing?: boolean;
-  isForGallery?: boolean;
+  isPreparingDownload?: boolean;
+  isPreparingGallery?: boolean;
   asArchive?: boolean;
   typesExclude?: string;
 };
@@ -102,6 +102,11 @@ type IImageData = {
 type IImageFullData = {
   thumbnail: IImageData;
   original: IImageData;
+  orderedNumber: number;
+  downloadUrl: string;
+  name?: string;
+  filename?: string;
+  folderPath?: string;
 };
 
 type ISpecialRule = {
@@ -122,7 +127,7 @@ type IDownloadData = {
 };
 
 type IDownloadOptionsRaw = {
-  startPrefix: string;
+  startingNumber: string;
   positionFrom: string;
   positionTo: string;
   typesExclude: string;
@@ -132,7 +137,9 @@ type IDownloadOptionsRaw = {
 };
 
 type IDownloadOptions = {
-  startPrefix: number;
+  prefix?: boolean;
+  suffix?: boolean;
+  startingNumber: number;
   positionFrom: number;
   positionTo: number;
   typesExclude: any;
@@ -147,4 +154,5 @@ type IDownloadOptions = {
   thumbnailSelector?: string;
   fileNaming?: string;
   saveFolder?: string;
+  filenameLength?: number;
 };

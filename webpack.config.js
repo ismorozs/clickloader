@@ -35,6 +35,14 @@ module.exports = {
   module: {
     rules: [
       {
+        test: /\.css$/i,
+        use: ["css-loader"],
+      },
+      {
+        test: /\.html$/,
+        loader: "html-loader",
+      },
+      {
         test: /\.(ts|tsx)$/i,
         loader: "ts-loader",
         exclude: /node_modules|\.d\.ts$/,

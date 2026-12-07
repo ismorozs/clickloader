@@ -42,12 +42,13 @@ export async function runUserScript(currentTab?: ITab) {
 
 export async function saveContent(
   data: IMessageSaveContent,
-  downloadTab: ITab,
+  currentTab: ITab,
   options?: IDownloadOptions,
 ) {
-  const { response, fileName, folderPath, isValid } = await fetchContent(
+  const tab = currentTab || (await getCurrentTab());
+  const { response, filename, folderPath, isValid } = await fetchContent(
     data,
-    downloadTab,
+    tab,
     options,
   );
 
@@ -55,46 +56,50 @@ export async function saveContent(
     return;
   }
 
-  await browserDownload(
-    await response!.blob(),
-    fileName,
-    folderPath,
-    downloadTab,
-  );
+  await browserDownload(await response!.blob(), filename!, folderPath!, tab);
 }
 
-export async function downloadAllOriginalImages(
-  message: IMessageDownloadAllImages,
-) {
-  const imagesData = message.imagesData || (await gatherAllThumbnails(message.options));
-  const downloadTab = message.downloadTab || (await getCurrentTab());
+export async function downloadAllOriginalImages(options: IDownloadOptions) {
+  const tab = await getCurrentTab();
+  const imagesData = await gatherAllThumbnails(options, tab);
 
   if (!imagesData.length) {
-    updatePopupLog({ ...Errors.noThumbnails(downloadTab, message.options) });
+    updatePopupLog({ ...Errors.noThumbnails(tab, options) });
     return;
   }
 
-  await updateAllOriginalUrls(imagesData, downloadTab);
+  await updateAllOriginalUrls(imagesData, options, tab);
 
-  message.options.asArchive
-    ? await downloadAllOriginalImagesAsArchive({
-        ...message,
-        imagesData,
-        downloadTab,
-      })
-    : await downloadAllOriginalImagesRaw({
-        ...message,
-        imagesData,
-        downloadTab,
+  const filteredImagesData = [] as IImageFullData[];
+  imagesData.forEach((imageData: IImageFullData, i: number) => {
+    imageData.orderedNumber = options.startingNumber + i;
+    imageData.downloadUrl = imageData.original.url;
+
+    if (checkFileForErrors({ url: imageData.original.url }, options)) {
+      updatePopupLog({
+        ...FetchFileErrors.Url(imageData, options),
       });
+      return;
+    }
+
+    filteredImagesData.push(imageData);
+  });
+
+  if (!filteredImagesData.length) {
+    return;
+  }
+
+  options.asArchive
+    ? await downloadAllOriginalImagesAsArchive(options, filteredImagesData, tab)
+    : await downloadAllOriginalImagesRaw(options, filteredImagesData, tab);
 }
 
-async function downloadAllOriginalImagesRaw({
-  imagesData,
-  downloadTab,
-  options,
-}: IMessageDownloadAllImages) {
-  isDownloadingInProgress(downloadTab.id, true);
+async function downloadAllOriginalImagesRaw(
+  options: IDownloadOptions,
+  imagesData: IImageFullData[],
+  tab: ITab,
+) {
+  isDownloadingInProgress(tab.id, true);
 
   for (
     let i = options.positionFrom - 1;
@@ -102,38 +107,30 @@ async function downloadAllOriginalImagesRaw({
     i++
   ) {
     const imageData = imagesData[i];
-
-    if (isDownloadingInProgress(downloadTab.id)) {
-      if (checkFileForErrors({ url: imageData.original.url }, options)) {
-        updatePopupLog({
-          ...FetchFileErrors.Url(imageData.original.url, options),
-        });
-        continue;
-      }
-
+    if (isDownloadingInProgress(tab.id)) {
       await updatePopup(
         {
           currentFile: `Downloading: ${imageData.original.url}`,
           currentCount: i + 1,
           total: imagesData.length,
         },
-        downloadTab,
+        tab,
       );
-      await saveContent(imageData, downloadTab, options);
+      await saveContent(imageData, tab, options);
     }
   }
 
-  await updatePopup({ total: 0 }, downloadTab);
-  isDownloadingInProgress(downloadTab.id, false);
+  await updatePopup({ total: 0 }, tab);
+  isDownloadingInProgress(tab.id, false);
 }
 
-async function downloadAllOriginalImagesAsArchive({
-  imagesData,
-  downloadTab,
-  options,
-}: IMessageDownloadAllImages) {
-  const { startPrefix, positionFrom, positionTo } = options;
-  isDownloadingInProgress(downloadTab.id, true);
+async function downloadAllOriginalImagesAsArchive(
+  options: IDownloadOptions,
+  imagesData: IImageFullData[],
+  tab: ITab,
+) {
+  const { positionFrom, positionTo } = options;
+  isDownloadingInProgress(tab.id, true);
 
   const zip = new JSZip();
 
@@ -143,37 +140,25 @@ async function downloadAllOriginalImagesAsArchive({
     i < imagesData.length && i !== positionTo;
     i++
   ) {
-    if (isDownloadingInProgress(downloadTab.id)) {
+    if (isDownloadingInProgress(tab.id)) {
       const imageData = imagesData[i];
-      if (checkFileForErrors({ url: imageData.original.url }, options)) {
-        updatePopupLog({
-          ...FetchFileErrors.Url(imageData.original.url, {
-            ...options,
-            prefix: `${startPrefix + i}. `,
-          }),
-        });
-        continue;
-      }
       await updatePopup(
         {
           currentFile: `Downloading: ${imageData.original.url}`,
           currentCount: i + 1,
           total: imagesData.length,
         },
-        downloadTab,
+        tab,
       );
 
-      content = await fetchContent(imageData, downloadTab, {
-        ...options,
-        prefix: `${startPrefix + i}. `,
-      });
+      content = await fetchContent(imageData, tab, options);
 
       if (!content.isValid) {
         continue;
       }
 
       const file = await content.response!.arrayBuffer();
-      zip.file(content.fileName, file);
+      zip.file(content.filename, file);
     }
   }
 
@@ -182,14 +167,14 @@ async function downloadAllOriginalImagesAsArchive({
     streamFiles: true,
   });
 
-  await updatePopup({ total: 0 }, downloadTab);
-  isDownloadingInProgress(downloadTab.id, false);
+  await updatePopup({ total: 0 }, tab);
+  isDownloadingInProgress(tab.id, false);
 
   await browserDownload(
     zipData,
     `${content?.name}.zip`,
-    content!.folderPath,
-    downloadTab,
+    content!.folderPath!,
+    tab,
   );
 }
 
@@ -203,18 +188,21 @@ export function openSettings(message: IMessageOpenSettings) {
 
 export async function openGalleryPage(options: IDownloadOptions) {
   const imagesTab = await getCurrentTab();
-  const imagesData = await gatherAllThumbnails(options);
+  const imagesData = await gatherAllThumbnails(options, imagesTab);
 
   const filteredImagesData = [] as IImageFullData[];
 
   imagesData.forEach((imageData: IImageFullData) => {
     if (checkFileForErrors({ url: imageData.original.href }, options)) {
-      updatePopupLog({
-        ...FetchFileErrors.Url(imageData.original.href, options),
-      }, imagesTab);
+      updatePopupLog(
+        {
+          ...FetchFileErrors.Url(imageData, options),
+        },
+        imagesTab,
+      );
       return;
     }
-    filteredImagesData.push(imageData)
+    filteredImagesData.push(imageData);
   });
 
   if (!filteredImagesData.length) {

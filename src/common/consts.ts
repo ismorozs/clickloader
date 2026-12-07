@@ -22,10 +22,12 @@ export const DELIMITER = {
 };
 
 export const DEFAULT_DOWNLOAD_SETTINGS = {
-  isPreparing: false,
-  isForGallery: false,
+  isPreparingDownload: false,
+  isPreparingGallery: false,
   asArchive: true,
-  startPrefix: "",
+  startingNumber: "",
+  suffix: true,
+  prefix: false,
   positionFrom: "",
   positionTo: "",
   typesExclude: "",
@@ -38,6 +40,7 @@ export const DEFAULT_DOWNLOAD_SETTINGS = {
   originalSelector: "",
   fileNaming: "Title",
   saveFolder: "",
+  filenameLength: MAX_FILE_NAME,
 };
 
 export const DEFAULT_SPECIAL_RULES = {

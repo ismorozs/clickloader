@@ -1261,6 +1261,433 @@ function addClassPrefix(str, prefix) {
 
 /***/ },
 
+/***/ "./src/page/ui/components/Popup/styles.css"
+/*!*************************************************!*\
+  !*** ./src/page/ui/components/Popup/styles.css ***!
+  \*************************************************/
+(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../../node_modules/css-loader/dist/runtime/noSourceMaps.js */ "./node_modules/css-loader/dist/runtime/noSourceMaps.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);
+// Imports
+
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, `.container {
+  font-family:
+    Open sans,
+    sans-serif;
+  color: black;
+  z-index: 9999;
+  top: unset !important;
+  left: unset !important;
+  transform: unset !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding: 15px;
+  padding-bottom: 10px;
+  gap: 5px;
+  border-radius: 20px;
+  border: 5px solid rgb(254, 119, 9);
+}
+
+@keyframes spinnerAnimation {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.topbar {
+  position: relative;
+  display: flex;
+  margin-bottom: 6px;
+}
+
+.extension-name {
+  font-size: 18px;
+  border-bottom: 1px solid black;
+}
+
+.log {
+  padding: 0;
+  margin: 0;
+  margin-bottom: 10px;
+  max-height: 66vh;
+  overflow: auto;
+}
+
+.close {
+  width: 18px;
+  height: 18px;
+  padding: 0px;
+  border: none;
+  position: absolute;
+  top: -4px;
+  right: 0px;
+  background-color: transparent;
+}
+
+.close::before,
+.close::after {
+  content: "";
+  display: block;
+  position: absolute;
+  background: black;
+  cursor: pointer;
+  width: 100%;
+}
+
+.close::before,
+.close::after {
+  background: DarkRed;
+  height: 4px;
+  top: 12px;
+}
+
+.close:hover::before,
+.close:hover::after {
+  background: OrangeRed;
+}
+
+.close::before {
+  transform: rotate(45deg);
+}
+
+.close::after {
+  transform: rotate(-45deg);
+}
+
+.options {
+  display: flex;
+  flex-direction: row;
+}
+
+.header {
+  font-size: 18px;
+  border-bottom: 1px solid black;
+  margin: 0;
+  display: inline-block;
+}
+
+.default .download-header,
+.default .gallery-header {
+  display: none;
+}
+
+.gallery .download-header,
+.gallery .default-header,
+.gallery .save-folder,
+.gallery .file-naming,
+.gallery .filetypes,
+.gallery .filesize,
+.gallery .fileposition,
+.gallery .starting-number,
+.gallery .original-selector,
+.gallery .start,
+.gallery .filename-length {
+  display: none;
+}
+
+.download .gallery-header,
+.download .default-header,
+.download .find {
+  display: none;
+}
+
+.as-archive {
+  font-size: 16px;
+}
+
+.option {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.option p {
+  margin-top: 4px;
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+
+.option p:has(input:focus) {
+  border-bottom-color: #0040ff;
+}
+
+.option-input {
+  border-bottom: 2px solid black;
+}
+
+.option-input input {
+  border: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  width: 100px;
+}
+
+.option-input select {
+  border-bottom: none;
+}
+
+.starting-number .prefix {
+  font-size: 16px;
+}
+
+.fileposition input {
+  width: 80px !important;
+}
+
+.filesize input {
+  width: 140px !important;
+}
+
+.filetypes input {
+  width: 160px !important;
+}
+
+.file-naming .option-input {
+  border-bottom-width: 0;
+}
+
+.file-naming select {
+  font-size: 16px;
+}
+
+.url-parts input {
+  width: 360px;
+}
+
+.url-parts-include {
+  padding-left: 68px;
+}
+
+.option.thumbnail-selector {
+  margin-top: 10px;
+}
+
+.original-selector input,
+.save-folder input,
+.thumbnail-selector input {
+  width: 460px;
+}
+
+.option-input input:focus {
+  outline: none;
+}
+
+.options-buttons {
+  display: flex;
+  gap: 7px;
+  margin-top: 19px;
+  margin-bottom: 5px;
+}
+
+.start:hover,
+.find:hover {
+  color: #3cb371;
+  border-color: #3cb371;
+}
+
+.cancel:hover {
+  color: rgb(254, 119, 9);
+  border-color: rgb(254, 119, 9);
+}
+
+.start:active,
+.find:active,
+.cancel:active,
+.stop:active,
+.close:active {
+  transform: scale(1.02);
+}
+
+.options-buttons button,
+.stop {
+  display: inline-block;
+  text-align: center;
+  background: none;
+  font-size: 18px;
+  min-width: 68px;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  vertical-align: bottom;
+  width: 90px;
+  align-self: end;
+  background-color: white;
+  border: 2px solid black;
+  cursor: pointer;
+  position: relative;
+  top: -2px;
+}
+
+.stop:hover {
+  border-color: #dc0000;
+  color: #dc0000;
+}
+
+.progress-container {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 10px;
+  margin-right: 3px;
+  gap: 15px;
+}
+
+.progress-container p {
+  margin: 0;
+}
+
+.progress-spinner {
+  margin-top: 5px;
+  width: 20px;
+  padding: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(254, 119, 9);
+  --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+  -webkit-mask: var(--_m);
+  mask: var(--_m);
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+  animation: spinnerAnimation 1.5s infinite linear;
+}
+`, ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ },
+
+/***/ "./node_modules/css-loader/dist/runtime/api.js"
+/*!*****************************************************!*\
+  !*** ./node_modules/css-loader/dist/runtime/api.js ***!
+  \*****************************************************/
+(module) {
+
+"use strict";
+
+
+/*
+  MIT License http://www.opensource.org/licenses/mit-license.php
+  Author Tobias Koppers @sokra
+*/
+module.exports = function (cssWithMappingToString) {
+  var list = [];
+
+  // return the list of modules as css string
+  list.toString = function toString() {
+    return this.map(function (item) {
+      var content = "";
+      var needLayer = typeof item[5] !== "undefined";
+      if (item[4]) {
+        content += "@supports (".concat(item[4], ") {");
+      }
+      if (item[2]) {
+        content += "@media ".concat(item[2], " {");
+      }
+      if (needLayer) {
+        content += "@layer".concat(item[5].length > 0 ? " ".concat(item[5]) : "", " {");
+      }
+      content += cssWithMappingToString(item);
+      if (needLayer) {
+        content += "}";
+      }
+      if (item[2]) {
+        content += "}";
+      }
+      if (item[4]) {
+        content += "}";
+      }
+      return content;
+    }).join("");
+  };
+
+  // import a list of modules into the list
+  list.i = function i(modules, media, dedupe, supports, layer) {
+    if (typeof modules === "string") {
+      modules = [[null, modules, undefined]];
+    }
+    var alreadyImportedModules = {};
+    if (dedupe) {
+      for (var k = 0; k < this.length; k++) {
+        var id = this[k][0];
+        if (id != null) {
+          alreadyImportedModules[id] = true;
+        }
+      }
+    }
+    for (var _k = 0; _k < modules.length; _k++) {
+      var item = [].concat(modules[_k]);
+      if (dedupe && alreadyImportedModules[item[0]]) {
+        continue;
+      }
+      if (typeof layer !== "undefined") {
+        if (typeof item[5] === "undefined") {
+          item[5] = layer;
+        } else {
+          item[1] = "@layer".concat(item[5].length > 0 ? " ".concat(item[5]) : "", " {").concat(item[1], "}");
+          item[5] = layer;
+        }
+      }
+      if (media) {
+        if (!item[2]) {
+          item[2] = media;
+        } else {
+          item[1] = "@media ".concat(item[2], " {").concat(item[1], "}");
+          item[2] = media;
+        }
+      }
+      if (supports) {
+        if (!item[4]) {
+          item[4] = "".concat(supports);
+        } else {
+          item[1] = "@supports (".concat(item[4], ") {").concat(item[1], "}");
+          item[4] = supports;
+        }
+      }
+      list.push(item);
+    }
+  };
+  return list;
+};
+
+/***/ },
+
+/***/ "./node_modules/css-loader/dist/runtime/noSourceMaps.js"
+/*!**************************************************************!*\
+  !*** ./node_modules/css-loader/dist/runtime/noSourceMaps.js ***!
+  \**************************************************************/
+(module) {
+
+"use strict";
+
+
+module.exports = function (i) {
+  return i[1];
+};
+
+/***/ },
+
 /***/ "./src/common/consts.ts"
 /*!******************************!*\
   !*** ./src/common/consts.ts ***!
@@ -1299,10 +1726,12 @@ const DELIMITER = {
     V: "\n",
 };
 const DEFAULT_DOWNLOAD_SETTINGS = {
-    isPreparing: false,
-    isForGallery: false,
+    isPreparingDownload: false,
+    isPreparingGallery: false,
     asArchive: true,
-    startPrefix: "",
+    startingNumber: "",
+    suffix: true,
+    prefix: false,
     positionFrom: "",
     positionTo: "",
     typesExclude: "",
@@ -1315,6 +1744,7 @@ const DEFAULT_DOWNLOAD_SETTINGS = {
     originalSelector: "",
     fileNaming: "Title",
     saveFolder: "",
+    filenameLength: MAX_FILE_NAME,
 };
 const DEFAULT_SPECIAL_RULES = {
     originalSelector: "",
@@ -1338,9 +1768,10 @@ const FETCH_FILE_ERRORS = {
 /*!*******************************!*\
   !*** ./src/common/helpers.ts ***!
   \*******************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
+__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DOWNLOAD_SETTINGS_NORMALIZE_FN: () => (/* binding */ DOWNLOAD_SETTINGS_NORMALIZE_FN),
@@ -1359,10 +1790,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   padZero: () => (/* binding */ padZero),
 /* harmony export */   removeForbiddenCharacters: () => (/* binding */ removeForbiddenCharacters)
 /* harmony export */ });
-/* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
+/* harmony import */ var _state__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./state */ "./src/common/state.ts");
+/* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_state__WEBPACK_IMPORTED_MODULE_0__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_state__WEBPACK_IMPORTED_MODULE_0__ = __webpack_async_dependencies_result__[0];
+
+
 
 const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
-    startPrefix: downloadOptionToNumber,
+    startingNumber: downloadOptionToNumber,
     positionFrom: downloadOptionToNumber,
     positionTo: downloadOptionToMaxNumber,
     sizeMin: downloadOptionToNumber,
@@ -1371,6 +1808,7 @@ const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
     typesExclude: downloadOptionSplit,
     urlsInclude: downloadOptionSplit,
     urlsExclude: downloadOptionSplit,
+    filenameLength: downloadOptionToNumber,
 };
 function removeForbiddenCharacters(str) {
     const regexpStr = ['[\\\\\?%*:|"<>', "\\/", "\\.", "]"].join("");
@@ -1403,15 +1841,24 @@ function isMediaResource(url, domainName) {
 function extractOriginalFileName(url) {
     return url.split("/").slice(-1)[0].split(".")[0];
 }
-function getFileName(pictureData, naming, { ending, prefix } = {}) {
-    const { thumbnail, original } = pictureData;
-    const name = naming === "URL"
+function getFileName(pictureData, options) {
+    const defaultRules = _state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
+    const { thumbnail, original, orderedNumber, downloadUrl } = pictureData;
+    const pageRules = (0,_state__WEBPACK_IMPORTED_MODULE_0__.getPageRules)(thumbnail.href);
+    const { suffix, prefix, filenameLength } = options || {};
+    const fileNaming = options?.fileNaming || pageRules.fileNaming || defaultRules.saveNaming;
+    const longName = fileNaming === "URL"
         ? thumbnail.href
-        : naming === "Original"
+        : fileNaming === "Original"
             ? extractOriginalFileName(original.url || original.href)
             : thumbnail.title;
-    const nameEnding = naming !== "Original" && ending ? ending : "";
-    return `${removeForbiddenCharacters(name).substring(0, _consts__WEBPACK_IMPORTED_MODULE_0__.MAX_FILE_NAME)}${nameEnding}`;
+    const prefixText = fileNaming !== "Original" ? (prefix ? `${orderedNumber}. ` : "") : "";
+    const nameEnding = fileNaming !== "Original" ? (suffix ? ` (${orderedNumber})` : "") : "";
+    const name = removeForbiddenCharacters(longName).substring(0, filenameLength || _consts__WEBPACK_IMPORTED_MODULE_1__.MAX_FILE_NAME);
+    const folderPath = `${defaultRules.saveFolder ? defaultRules.saveFolder + "/" : ""}${options?.saveFolder || pageRules.saveFolder}/`.replace(/\/+/g, "/");
+    const fileExtension = extractExtension(downloadUrl);
+    const filename = `${prefixText}${name}${nameEnding}.${fileExtension}`;
+    return { name, filename, folderPath };
 }
 function downloadOptionToNumber(str) {
     return +str ? +str : 1;
@@ -1434,7 +1881,7 @@ function normalizeDownloadOptions(options) {
                 DOWNLOAD_SETTINGS_NORMALIZE_FN[key](value);
         }
     }
-    return newOptions;
+    return { ...options, ...newOptions };
 }
 function formatTime(timestamp) {
     const date = new Date(timestamp);
@@ -1444,6 +1891,8 @@ function padZero(num) {
     return num < 10 ? `0${num}` : num;
 }
 
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -1673,10 +2122,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
-/* harmony import */ var _page_ui_components_Popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/ui/components/Popup */ "./src/page/ui/components/Popup.js");
+/* harmony import */ var _page_ui_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/ui/components/Popup/Popup */ "./src/page/ui/components/Popup/Popup.js");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
 /* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
 /* harmony import */ var _page_actions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @page/actions */ "./src/page/actions.ts");
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_page_ui_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_page_ui_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_async_dependencies_result__[0];
 
 
 
@@ -1701,7 +2153,7 @@ if (!window.hasRun) {
         }
         varstor__WEBPACK_IMPORTED_MODULE_0___default().set(newState);
     });
-    _page_ui_components_Popup__WEBPACK_IMPORTED_MODULE_2__["default"].asPopup();
+    _page_ui_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__["default"].asPopup();
     _common_messages__WEBPACK_IMPORTED_MODULE_4__["default"].switchClickHandler(_page_actions__WEBPACK_IMPORTED_MODULE_5__.switchClickHandler);
     _common_messages__WEBPACK_IMPORTED_MODULE_4__["default"].gatherAllThumbnails(_page_actions__WEBPACK_IMPORTED_MODULE_5__.gatherAllThumbnails);
     window.hasRun = true;
@@ -1796,6 +2248,54 @@ function gatherAllThumbnails({ thumbnailSelector, }) {
             },
         };
     });
+}
+
+
+/***/ },
+
+/***/ "./src/page/ui/helpers.ts"
+/*!********************************!*\
+  !*** ./src/page/ui/helpers.ts ***!
+  \********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   input: () => (/* binding */ input),
+/* harmony export */   select: () => (/* binding */ select)
+/* harmony export */ });
+function input(binding, attrs) {
+    const label = attrs.label ? `<p>${attrs.label}</p>` : "";
+    const type = attrs.type ? "" : "type='text'";
+    delete attrs.label;
+    const attrsStr = Object.entries(attrs)
+        .map(([key, value]) => ` ${key}="${value}"`)
+        .join(" ");
+    return `
+    ${label}
+    <p .option-input>
+      <input @${binding} ${type} name="${binding}" ${attrsStr} />
+    </p>`;
+}
+function select(binding, options, attrs) {
+    const label = attrs.label ? `<p>${attrs.label}</p>` : "";
+    delete attrs.label;
+    const attrsStr = Object.entries(attrs)
+        .map(([key, value]) => ` ${key}="${value}"`)
+        .join(" ");
+    return `
+    ${label}
+    <p .option-input>
+      <select @${binding} name="${binding}" ${attrsStr}>
+        ${options
+        .map((option) => {
+        const [name, value] = option.length === 2 ? option : [option, option];
+        return `<option value="${value}">${name}</option>`;
+    })
+        .join("")}
+      </select>
+    </p>`;
 }
 
 
@@ -3232,8 +3732,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
 /* harmony import */ var _common_markup__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/markup */ "./src/common/markup.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__]);
-([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__, _common_helpers__WEBPACK_IMPORTED_MODULE_3__]);
+([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__, _common_helpers__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
 
 
@@ -3456,13 +3956,14 @@ __webpack_async_result__();
 
 /***/ },
 
-/***/ "./src/page/ui/components/LogItem.js"
-/*!*******************************************!*\
-  !*** ./src/page/ui/components/LogItem.js ***!
-  \*******************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+/***/ "./src/page/ui/components/LogItem/LogItem.js"
+/*!***************************************************!*\
+  !*** ./src/page/ui/components/LogItem/LogItem.js ***!
+  \***************************************************/
+(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
+__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
@@ -3471,6 +3972,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_helpers__WEBPACK_IMPORTED_MODULE_2__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_common_helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_async_dependencies_result__[0];
 
 
 
@@ -3570,16 +4074,19 @@ __webpack_require__.r(__webpack_exports__);
   `,
 ));
 
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
-/***/ "./src/page/ui/components/Popup.js"
-/*!*****************************************!*\
-  !*** ./src/page/ui/components/Popup.js ***!
-  \*****************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+/***/ "./src/page/ui/components/Popup/Popup.js"
+/*!***********************************************!*\
+  !*** ./src/page/ui/components/Popup/Popup.js ***!
+  \***********************************************/
+(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
+__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
@@ -3590,18 +4097,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
-/* harmony import */ var _LogItem__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./LogItem */ "./src/page/ui/components/LogItem.js");
+/* harmony import */ var _LogItem_LogItem__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../LogItem/LogItem */ "./src/page/ui/components/LogItem/LogItem.js");
+/* harmony import */ var _page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @page/ui/helpers */ "./src/page/ui/helpers.ts");
+/* harmony import */ var _styles_css__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./styles.css */ "./src/page/ui/components/Popup/styles.css");
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_LogItem_LogItem__WEBPACK_IMPORTED_MODULE_4__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_LogItem_LogItem__WEBPACK_IMPORTED_MODULE_4__ = __webpack_async_dependencies_result__[0];
 
 
 
 
 
 
-function closePopup () {
+
+
+function closePopup() {
   varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ open: false, total: 0, log: [], ..._common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_DOWNLOAD_SETTINGS });
 }
 
-function closeSettings () {
+function closeSettings() {
   varstor__WEBPACK_IMPORTED_MODULE_0___default().set(_common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_DOWNLOAD_SETTINGS);
 }
 
@@ -3609,77 +4123,64 @@ function closeSettings () {
   (_) =>
     `<div @container>
     <div .topbar>
-      <div .extension-name>${_common_consts__WEBPACK_IMPORTED_MODULE_3__.EXTENSION_NAME}</div>
-      <div @close title="Close"></div>
-    </div>
-    <ul @log>
-      ${_(_LogItem__WEBPACK_IMPORTED_MODULE_4__["default"], (log) => log)}
-    </ul>
-    <div @options>
-      <p .options-header .download-header>
+      <p .header .download-header>
         Download All
         <select @as-archive>
           <option value="true">As Archive</option>
           <option value="">Raw</option>
         </select>
       </p>
-      <p .options-header .gallery-header>Find and open images in gallery</p>
+      <p .header .gallery-header>Find and open images in a separate page</p>
+      <p .header .default-header>${_common_consts__WEBPACK_IMPORTED_MODULE_3__.EXTENSION_NAME}</p>
+      <div @close title="Close"></div>
+    </div>
+    <ul @log>
+      ${_(_LogItem_LogItem__WEBPACK_IMPORTED_MODULE_4__["default"], (log) => log)}
+    </ul>
+    <div @options>
       <div>
-        <div .option .start-prefix title='if naming options is not "Original"'>
-          <p>Start numerical prefixing from:</p>
-          <p .option-input><input @start-prefix placeholder="1. " type="number" /></p>
+        <div .option .starting-number title='if naming options is not "Original"'>
+          <p>Add numeric <select @prefix ><option value="false">suffixes</option><option value="true">prefixes</option></select> starting from:</p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("starting-number", { placeholder: 1, type: "number" })}
         </div>
         <div .option .fileposition>
-          <p>Download found files from:</p>
-          <p .option-input><input @position-from placeholder="first" type="number" /></p>
-          <p>to: </p>
-          <p .option-input><input @position-to placeholder="last" type="number" /></p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("position-from", { placeholder: "first", type: "number", label: "Download found files from:" })}
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("position-to", { placeholder: "last", type: "number", label: "to: " })}
         </div>
         <div .option .filetypes title="comma or space separated file extensions, like: svg, gif...">
-          <p>File types ignore:</p>
-          <p .option-input><input @types-exclude placeholder="comma separated" /></p>
-          <p>include:</p>
-          <p .option-input><input @types-include placeholder="file extensions" /></p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("types-exclude", { placeholder: "comma separated", label: "File types ignore:" })}
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("types-include", { placeholder: "file extensions", label: "include:" })}
         </div>
         <div .option .filesize>
-          <p>File size from:</p>
-          <p .option-input><input @size-min placeholder="0 bytes" type="number" /></p>
-          <p>to:</p>
-          <p .option-input><input @size-max placeholder="indefinite" type="number" /></p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("size-min", { placeholder: "0 bytes", type: "number", label: "File size from:" })}
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("size-max", { placeholder: "indefinite", type: "number", label: "to:" })}
         </div>
         <div .option .url-parts>
-          <p>Url parts exclude:</p>
-          <p .option-input><input @urls-exclude placeholder="comma separated strings" /></p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("urls-exclude", { placeholder: "comma separated strings", label: "Url parts exclude:" })}
         </div>
         <div .option .url-parts .url-parts-include>
-          <p>include:</p>
-          <p .option-input><input @urls-include placeholder="comma separated strings" /></p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("urls-include", { placeholder: "comma separated strings", label: "include:" })}
         </div>
 
         <div .option .thumbnail-selector>
-          <p >Thumbnail selector:</p>
-          <p .option-input><input @thumbnail-selector placeholder="CSS for a thumbnail if it can't be found automatically" /></p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("thumbnail-selector", { placeholder: "CSS for a thumbnail if it can't be found automatically", label: "Thumbnail selector:" })}
         </div>
         <div .option .original-selector>
-          <p >Original image selector:</p>
-          <p .option-input><input @original-selector placeholder="CSS for an original image if a thumbnail links to a HTML page" title="Required for cases when the thumbnail refers to a full HTML page instead of a media resource" /></p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("original-selector", { placeholder: "CSS for an original image if a thumbnail links to a HTML page", title: "Required for cases when the thumbnail refers to a full HTML page instead of a media resource", label: "Original image selector:" })}
         </div>
         <div .option .file-naming>
-          <p >File naming:</p>
-          <p .option-input>
-            <select @file-naming>
-              ${["Title", "URL", "Original"].map((option) => `<option>${option}</option>`)}
-            </select>
-          </p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.select)("file-naming", ["Title", "URL", "Original"], { label: "File naming:" })}
         </div>
         <div .option .save-folder>
-          <p >Save folder:</p>
-          <p .option-input><input @save-folder placeholder="in addition to already defined" /></p>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("save-folder", { placeholder: "in addition to already defined", label: "Save folder:" })}
+        </div>
+        <div .option .filename-length>
+          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("filename-length", { placeholder: "100", type: "number", label: "Max filename length:" })}
         </div>
       </div>
       <div .options-buttons>
         <button @start>Start</button>
-        <button @find>Find</button>
+        <button @find>Open</button>
         <button @cancel>Cancel</button>
       </div>
     </div>
@@ -3703,10 +4204,13 @@ function closeSettings () {
         el.scrollTop = el.scrollHeight;
       },
     },
+    id: 0,
     currentFile: "",
     currentCount: 0,
     total: 0,
-    startPrefix: "",
+    startingNumber: "",
+    prefix: false,
+    suffix: false,
     positionFrom: "",
     positionTo: "",
     typesExclude: "",
@@ -3720,14 +4224,23 @@ function closeSettings () {
     fileNaming: "",
     saveFolder: "",
     container_style: (open) => ({ display: open ? "block" : "none" }),
-    options_style: (isPreparing, isForGallery) => ({
-      display: isPreparing || isForGallery ? "block" : "none",
+    options_style: (isPreparingDownload, isPreparingGallery) => ({
+      display: isPreparingDownload || isPreparingGallery ? "block" : "none",
     }),
-    options_class: (isForGallery) =>
-      isForGallery ? ["gallery"] : ["download"],
+    container_class: (isPreparingDownload, isPreparingGallery) =>
+      isPreparingGallery
+        ? ["gallery"]
+        : isPreparingDownload
+          ? ["download"]
+          : ["default"],
     asArchive_change: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ asArchive: !!e.target.value }),
     fileNaming_change: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ fileNaming: e.target.value }),
-    startPrefix_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ startPrefix: e.target.value }),
+    prefix_change: (e) => {
+      const prefix = !!e.target.value;
+      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ suffix: !prefix, prefix });
+    },
+    startingNumber_keyup: (e) =>
+      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ startingNumber: e.target.value }),
     positionFrom_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ positionFrom: e.target.value }),
     positionTo_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ positionTo: e.target.value }),
     typesExclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ typesExclude: e.target.value }),
@@ -3736,6 +4249,8 @@ function closeSettings () {
     urlsInclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ urlsInclude: e.target.value }),
     sizeMin_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ sizeMin: e.target.value }),
     sizeMax_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ sizeMax: e.target.value }),
+    filenameLength_keyup: (e) =>
+      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ filenameLength: e.target.value }),
     originalSelector_keyup: (e) =>
       varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ originalSelector: e.target.value }),
     thumbnailSelector_keyup: (e) =>
@@ -3746,8 +4261,8 @@ function closeSettings () {
       closePopup();
     },
     start_click: (e, { get }) => {
-      _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.downloadAllOriginalImages({ options: get() });
-      get().log.length ? closeSettings() : closePopup();
+      _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.downloadAllOriginalImages(get());
+      closePopup();
     },
     cancel_click: (e, { get }) =>
       get().log.length ? closeSettings() : closePopup(),
@@ -3768,265 +4283,11 @@ function closeSettings () {
       }
     },
   },
-  ` 
-    .container {
-      font-family: "Open sans", sans-serif;
-      color: black;
-      z-index: 9999;
-      top: unset !important;
-      left: unset !important;
-      transform: unset !important;
-      bottom: 20px !important;
-      right: 20px !important;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      background: white;
-      padding: 15px;
-      padding-bottom: 10px;
-      gap: 5px;
-      border-radius: 20px;
-      border: 5px solid rgb(254, 119, 9);
-    }
-
-    @keyframes spinnerAnimation {
-      to{
-        transform: rotate(1turn)
-      }
-    }
-
-    .topbar {
-      position: relative;
-      display: flex;
-      margin-bottom: 6px;
-    }
-
-    .extension-name {
-      font-size: 18px;
-      border-bottom: 1px solid black;
-    }
-
-    .log {
-      padding: 0;
-      margin: 0;
-      margin-bottom: 10px;
-      max-height: 66vh;
-      overflow: auto;
-    }
-
-    .close {
-      width: 18px;
-      height: 18px;
-      padding: 0px;
-      border: none;
-      position: absolute;
-      top: -4px;
-      right: 0px;
-      background-color: transparent;
-    }
-
-    .close::before, .close::after {
-      content: '';
-      display: block;
-      position: absolute;
-      background: black;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    .close::before, .close::after {
-      background: DarkRed;
-      height: 4px;
-      top: 12px;
-    }
-
-    .close:hover::before, .close:hover::after {
-      background: OrangeRed;
-    }
-
-    .close::before {
-      transform: rotate(45deg);
-    }
-
-    .close::after {
-      transform: rotate(-45deg);
-    }
-
-    .options {
-      display: flex;
-      flex-direction: row;
-    }
-
-    .options-header {
-      font-size: 18px;
-      border-bottom: 1px solid black;
-      margin-top: 12px;
-      margin-bottom: 12px;
-      display: inline-block;
-    }
-
-    .gallery .download-header, .gallery .save-folder, .gallery .file-naming, .gallery .filetypes, .gallery .filesize, .gallery .fileposition, .gallery .start-prefix, .gallery .original-selector, .gallery .start {
-      display: none;
-    }
-
-    .download .gallery-header, .download .find {
-      display: none;
-    }
-
-    .as-archive {
-      font-size: 16px;
-    }
-
-    .option {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .option p {
-      margin-top: 4px;
-      margin-bottom: 7px;
-      font-size: 16px;
-    }
-
-    .option p:has(input:focus) {
-      border-bottom-color: #0040ff;
-    }
-
-    .option-input {
-      border-bottom: 2px solid black;
-    }
-
-    .option-input input {
-      border: none;
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      border: none;
-      padding: 0;
-      margin: 0;
-      font: inherit;
-      color: inherit;
-      width: 100px;
-    }
-
-    .fileposition input {
-      width: 80px !important;
-    }
-
-    .filesize input {
-      width: 140px !important;
-    }
-
-    .filetypes input {
-      width: 160px !important;
-    }
-
-    .file-naming .option-input {
-      border-bottom-width: 0;
-    }
-
-    .file-naming select {
-      font-size: 16px;
-    }
-
-    .url-parts input {
-      width: 360px;
-    }
-
-    .url-parts-include {
-      padding-left: 68px;
-    }
-
-    .option.thumbnail-selector {
-      margin-top: 10px;
-    }
-
-    .original-selector input, .save-folder input, .thumbnail-selector input {
-      width: 460px;
-    }
-
-    .option-input input:focus {
-      outline: none;
-    }
-
-    .options-buttons {
-      display: flex;
-      gap: 7px;
-      margin-top: 19px;
-      margin-bottom: 5px;
-    }
-
-    .start:hover {
-      color: #3CB371;
-      border-color: #3CB371;
-    }
-
-    .cancel:hover {
-      color: rgb(254, 119, 9);
-      border-color: rgb(254, 119, 9);
-    }
-
-    .start:active, .cancel:active, .stop:active, .close:active {
-      transform: scale(1.02);
-    }
-
-    .options-buttons button, .stop {
-      display: inline-block;
-      text-align: center;
-      background: none;
-      font-size: 18px;
-      min-width: 68px;
-      box-sizing: border-box;
-      padding: 5px 8px;
-      vertical-align: bottom;
-      width: 90px;
-      align-self: end;
-      background-color: white;
-      border: 2px solid black;
-      cursor: pointer;
-      position: relative;
-      top: -2px;
-    }
-
-    .stop:hover {
-      border-color: #dc0000;
-      color: #dc0000;
-    }
-
-    .progress-container {
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      margin-top: 10px;
-      margin-right: 3px;
-      gap: 15px;
-    }
-
-    .progress-container p {
-      margin: 0;
-    }
-
-    .progress-spinner {
-      margin-top: 5px;
-      width: 20px;
-      padding: 8px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: rgb(254, 119, 9);
-      --_m: 
-        conic-gradient(#0000 10%,#000),
-        linear-gradient(#000 0 0) content-box;
-      -webkit-mask: var(--_m);
-              mask: var(--_m);
-      -webkit-mask-composite: source-out;
-              mask-composite: subtract;
-      animation: spinnerAnimation 1.5s infinite linear;
-    }
-  `,
+  _styles_css__WEBPACK_IMPORTED_MODULE_6__["default"].toString(),
 ));
 
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ }
 
@@ -4044,7 +4305,7 @@ function closeSettings () {
 /******/ 		}
 /******/ 		// Create a new module (and put it into the cache)
 /******/ 		const module = __webpack_module_cache__[moduleId] = {
-/******/ 			// no module.id needed
+/******/ 			id: moduleId,
 /******/ 			// no module.loaded needed
 /******/ 			exports: {}
 /******/ 		};

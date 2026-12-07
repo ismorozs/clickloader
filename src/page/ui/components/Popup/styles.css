@@ -1,0 +1,290 @@
+.container {
+  font-family:
+    Open sans,
+    sans-serif;
+  color: black;
+  z-index: 9999;
+  top: unset !important;
+  left: unset !important;
+  transform: unset !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding: 15px;
+  padding-bottom: 10px;
+  gap: 5px;
+  border-radius: 20px;
+  border: 5px solid rgb(254, 119, 9);
+}
+
+@keyframes spinnerAnimation {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.topbar {
+  position: relative;
+  display: flex;
+  margin-bottom: 6px;
+}
+
+.extension-name {
+  font-size: 18px;
+  border-bottom: 1px solid black;
+}
+
+.log {
+  padding: 0;
+  margin: 0;
+  margin-bottom: 10px;
+  max-height: 66vh;
+  overflow: auto;
+}
+
+.close {
+  width: 18px;
+  height: 18px;
+  padding: 0px;
+  border: none;
+  position: absolute;
+  top: -4px;
+  right: 0px;
+  background-color: transparent;
+}
+
+.close::before,
+.close::after {
+  content: "";
+  display: block;
+  position: absolute;
+  background: black;
+  cursor: pointer;
+  width: 100%;
+}
+
+.close::before,
+.close::after {
+  background: DarkRed;
+  height: 4px;
+  top: 12px;
+}
+
+.close:hover::before,
+.close:hover::after {
+  background: OrangeRed;
+}
+
+.close::before {
+  transform: rotate(45deg);
+}
+
+.close::after {
+  transform: rotate(-45deg);
+}
+
+.options {
+  display: flex;
+  flex-direction: row;
+}
+
+.header {
+  font-size: 18px;
+  border-bottom: 1px solid black;
+  margin: 0;
+  display: inline-block;
+}
+
+.default .download-header,
+.default .gallery-header {
+  display: none;
+}
+
+.gallery .download-header,
+.gallery .default-header,
+.gallery .save-folder,
+.gallery .file-naming,
+.gallery .filetypes,
+.gallery .filesize,
+.gallery .fileposition,
+.gallery .starting-number,
+.gallery .original-selector,
+.gallery .start,
+.gallery .filename-length {
+  display: none;
+}
+
+.download .gallery-header,
+.download .default-header,
+.download .find {
+  display: none;
+}
+
+.as-archive {
+  font-size: 16px;
+}
+
+.option {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.option p {
+  margin-top: 4px;
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+
+.option p:has(input:focus) {
+  border-bottom-color: #0040ff;
+}
+
+.option-input {
+  border-bottom: 2px solid black;
+}
+
+.option-input input {
+  border: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  width: 100px;
+}
+
+.option-input select {
+  border-bottom: none;
+}
+
+.starting-number .prefix {
+  font-size: 16px;
+}
+
+.fileposition input {
+  width: 80px !important;
+}
+
+.filesize input {
+  width: 140px !important;
+}
+
+.filetypes input {
+  width: 160px !important;
+}
+
+.file-naming .option-input {
+  border-bottom-width: 0;
+}
+
+.file-naming select {
+  font-size: 16px;
+}
+
+.url-parts input {
+  width: 360px;
+}
+
+.url-parts-include {
+  padding-left: 68px;
+}
+
+.option.thumbnail-selector {
+  margin-top: 10px;
+}
+
+.original-selector input,
+.save-folder input,
+.thumbnail-selector input {
+  width: 460px;
+}
+
+.option-input input:focus {
+  outline: none;
+}
+
+.options-buttons {
+  display: flex;
+  gap: 7px;
+  margin-top: 19px;
+  margin-bottom: 5px;
+}
+
+.start:hover,
+.find:hover {
+  color: #3cb371;
+  border-color: #3cb371;
+}
+
+.cancel:hover {
+  color: rgb(254, 119, 9);
+  border-color: rgb(254, 119, 9);
+}
+
+.start:active,
+.find:active,
+.cancel:active,
+.stop:active,
+.close:active {
+  transform: scale(1.02);
+}
+
+.options-buttons button,
+.stop {
+  display: inline-block;
+  text-align: center;
+  background: none;
+  font-size: 18px;
+  min-width: 68px;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  vertical-align: bottom;
+  width: 90px;
+  align-self: end;
+  background-color: white;
+  border: 2px solid black;
+  cursor: pointer;
+  position: relative;
+  top: -2px;
+}
+
+.stop:hover {
+  border-color: #dc0000;
+  color: #dc0000;
+}
+
+.progress-container {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 10px;
+  margin-right: 3px;
+  gap: 15px;
+}
+
+.progress-container p {
+  margin: 0;
+}
+
+.progress-spinner {
+  margin-top: 5px;
+  width: 20px;
+  padding: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(254, 119, 9);
+  --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+  -webkit-mask: var(--_m);
+  mask: var(--_m);
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+  animation: spinnerAnimation 1.5s infinite linear;
+}

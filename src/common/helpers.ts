@@ -1,7 +1,9 @@
+import State from "./state";
 import { MAX_FILE_NAME } from "./consts";
+import { getPageRules } from "./state";
 
 export const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
-  startPrefix: downloadOptionToNumber,
+  startingNumber: downloadOptionToNumber,
   positionFrom: downloadOptionToNumber,
   positionTo: downloadOptionToMaxNumber,
   sizeMin: downloadOptionToNumber,
@@ -10,6 +12,7 @@ export const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
   typesExclude: downloadOptionSplit,
   urlsInclude: downloadOptionSplit,
   urlsExclude: downloadOptionSplit,
+  filenameLength: downloadOptionToNumber,
 };
 
 export function removeForbiddenCharacters(str: string) {
@@ -58,21 +61,40 @@ function extractOriginalFileName(url: string) {
 
 export function getFileName(
   pictureData: IImageFullData,
-  naming: string,
-  { ending, prefix }: { ending?: string; prefix?: string } = {},
+  options: IDownloadOptions,
 ) {
-  const { thumbnail, original } = pictureData;
+  const defaultRules = State.get();
+  const { thumbnail, original, orderedNumber, downloadUrl } = pictureData;
+  const pageRules = getPageRules(thumbnail.href);
+  const { suffix, prefix, filenameLength } = options || {};
 
-  const name =
-    naming === "URL"
+  const fileNaming =
+    options?.fileNaming || pageRules.fileNaming || defaultRules.saveNaming;
+
+  const longName =
+    fileNaming === "URL"
       ? thumbnail.href
-      : naming === "Original"
+      : fileNaming === "Original"
         ? extractOriginalFileName(original.url || original.href)
         : thumbnail.title;
 
-  const nameEnding = naming !== "Original" && ending ? ending : "";
+  const prefixText =
+    fileNaming !== "Original" ? (prefix ? `${orderedNumber}. ` : "") : "";
+  const nameEnding =
+    fileNaming !== "Original" ? (suffix ? ` (${orderedNumber})` : "") : "";
+  const name = removeForbiddenCharacters(longName).substring(
+    0,
+    filenameLength || MAX_FILE_NAME,
+  );
+  const folderPath =
+    `${defaultRules.saveFolder ? defaultRules.saveFolder + "/" : ""}${options?.saveFolder || pageRules.saveFolder}/`.replace(
+      /\/+/g,
+      "/",
+    );
+  const fileExtension = extractExtension(downloadUrl);
+  const filename = `${prefixText}${name}${nameEnding}.${fileExtension}`;
 
-  return `${removeForbiddenCharacters(name).substring(0, MAX_FILE_NAME)}${nameEnding}`;
+  return { name, filename, folderPath };
 }
 
 export function downloadOptionToNumber(str: string) {
@@ -107,7 +129,7 @@ export function normalizeDownloadOptions(options: IDownloadOptions) {
     }
   }
 
-  return newOptions;
+  return { ...options, ...newOptions };
 }
 
 export function formatTime(timestamp: number) {

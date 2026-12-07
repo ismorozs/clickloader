@@ -35,31 +35,35 @@ function noOriginalWrongSelector(imageData: IImageFullData) {
   };
 }
 
-function noThumbnails (tab: ITab, { thumbnailSelector }: IDownloadOptions) {
+function noThumbnails(tab: ITab, { thumbnailSelector }: IDownloadOptions) {
   const thumbnailSelectorText = thumbnailSelector || "[src]";
   return {
-    text: [`No thumbnails found at`, tab.url, `Could not find thumbnails matching the provided CSS selector "${thumbnailSelectorText}" on the page`],
+    text: [
+      `No thumbnails found at`,
+      tab.url,
+      `Could not find thumbnails matching the provided CSS selector "${thumbnailSelectorText}" on the page`,
+    ],
     subtext: [`Try setting a CSS selector for a thumbnail for this page`],
-  }
+  };
 }
 
 function notValidSize(
-  url: string,
-  { sizeMin, sizeMax, prefix }: IDownloadOptions,
+  imageData: IImageFullData,
+  { sizeMin, sizeMax }: IDownloadOptions,
   file?: Blob,
 ) {
   return {
     text: [
-      `File ${prefix} skipped`,
-      url,
+      `File ${imageData.orderedNumber} skipped`,
+      imageData.downloadUrl,
       `Reason: unsuitable filesize ${file?.size} bytes. Required size is between ${sizeMin} and ${sizeMax}`,
     ],
   };
 }
 
 function notValidType(
-  url: string,
-  { typesExclude, typesInclude, prefix }: IDownloadOptions,
+  imageData: IImageFullData,
+  { typesExclude, typesInclude }: IDownloadOptions,
   file?: Blob,
 ) {
   const ignoredTypesMessage = typesExclude.length
@@ -71,16 +75,16 @@ function notValidType(
 
   return {
     text: [
-      `File ${prefix} skipped`,
-      url,
+      `File ${imageData.orderedNumber} skipped`,
+      imageData.downloadUrl,
       `Reason: unsuitable type "${file?.type}". ${ignoredTypesMessage} ${requiredTypesMessage}`,
     ],
   };
 }
 
 function notValidUrl(
-  url: string,
-  { urlsInclude, urlsExclude, prefix }: IDownloadOptions,
+  imageData: IImageFullData,
+  { urlsInclude, urlsExclude }: IDownloadOptions,
 ) {
   const ignoredUrlsMessage = urlsExclude.length
     ? `Ignored url parts: "${urlsExclude}".`
@@ -91,16 +95,19 @@ function notValidUrl(
 
   return {
     text: [
-      `File ${prefix ? prefix : ""} skipped`,
-      url,
+      `File ${imageData.orderedNumber} skipped`,
+      imageData.downloadUrl,
       `Reason: unsuitable URL. ${ignoredUrlsMessage} ${requiredUrlsMessage}`,
     ],
   };
 }
 
-function generalFetchError(url: string) {
+function generalFetchError(imageData: IImageFullData) {
   return {
-    text: [`Unable to download resource. Network error`, url],
+    text: [
+      `Unable to download resource. Network error`,
+      imageData.downloadUrl,
+    ],
   };
 }
 

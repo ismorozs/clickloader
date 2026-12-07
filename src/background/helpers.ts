@@ -7,7 +7,7 @@ import State, {
 } from "@common/state";
 import Messages from "@common/messages";
 import { updatePopup, updatePopupLog } from "./messages";
-import { extractExtension, getFileName } from "@common/helpers";
+import { getFileName } from "@common/helpers";
 import { SCRIPTS, FETCH_FILE_ERRORS } from "@common/consts";
 import Errors, { FetchFileErrors } from "./errors";
 
@@ -39,37 +39,36 @@ export async function fetchContent(
   tab: ITab,
   options?: IDownloadOptions,
 ) {
-  const args = await prepareDownloadingArgs(data, options!);
-
   let response;
   let file;
-  let fileName = args.fileName;
-  let downloadUrl = args.downloadUrl;
+  data.downloadUrl =
+    data.original.url || (await getOriginalUrl(data, options!, tab));
   let errorName;
   try {
     try {
-      response = await fetch(downloadUrl);
+      response = await fetch(data.downloadUrl);
       file = await response.clone().blob();
       if (file.type.startsWith("text")) {
         throw Error;
       }
     } catch (e) {
       updatePopupLog({ ...Errors.noOriginalNotMedia(data) }, tab);
-      downloadUrl = args.thumbnailUrl;
-      response = await fetch(downloadUrl);
+      data.downloadUrl = data.thumbnail.url;
+      response = await fetch(data.downloadUrl);
       file = await response.clone().blob();
-      fileName = args.thumbnailFileName;
     }
-    errorName = checkFileForErrors({ url: downloadUrl, file }, options!);
+    errorName = checkFileForErrors({ url: data.downloadUrl, file }, options!);
   } catch (e) {
     errorName = FETCH_FILE_ERRORS.GENERAL;
   }
+
+  Object.assign(data, getFileName(data, options!));
 
   if (FetchFileErrors[errorName as keyof typeof FetchFileErrors]) {
     updatePopupLog(
       {
         ...FetchFileErrors[errorName as keyof typeof FetchFileErrors](
-          downloadUrl,
+          data,
           options!,
           file,
         ),
@@ -80,49 +79,16 @@ export async function fetchContent(
 
   return {
     response,
-    ...args,
-    fileName,
     isValid: !errorName,
+    ...data,
   };
 }
 
-export async function prepareDownloadingArgs(
+export async function getOriginalUrl(
   imageData: IImageFullData,
   options: IDownloadOptions,
+  tab: ITab,
 ) {
-  const { saveNaming, saveFolder } = State.get();
-  const pageRules = getPageRules(imageData.thumbnail.href);
-  imageData.original.selector =
-    options?.originalSelector || pageRules.originalSelector;
-
-  const downloadUrl =
-    imageData.original.url || (await getOriginalUrl(imageData));
-    const folderPath =
-    `${saveFolder ? saveFolder + "/" : ""}${options?.saveFolder || pageRules.saveFolder}/`.replace(
-      /\/+/g,
-      "/",
-    );
-  const fileExtension = extractExtension(downloadUrl);
-  const thumbnailExtension =
-    imageData.thumbnail.url && extractExtension(imageData.thumbnail.url);
-  const name = getFileName(
-    imageData,
-    options?.fileNaming || pageRules.fileNaming || saveNaming,
-  );
-  const namePrefix = options?.prefix ? options.prefix : "";
-  const fileName = `${namePrefix}${name}.${fileExtension}`;
-
-  return {
-    downloadUrl,
-    thumbnailUrl: imageData.thumbnail.url,
-    fileName,
-    thumbnailFileName: `${fileName}.${thumbnailExtension}`,
-    folderPath,
-    name,
-  };
-}
-
-export async function getOriginalUrl(imageData: IImageFullData) {
   if (!imageData.original.href) {
     return imageData.thumbnail.url;
   }
@@ -130,7 +96,7 @@ export async function getOriginalUrl(imageData: IImageFullData) {
   const { originalSelector, isFocusOnTabRequired } = getPageRules(
     imageData.original.href,
   );
-  imageData.original.selector = imageData.original.selector || originalSelector;
+  imageData.original.selector = options?.originalSelector || originalSelector;
   const { id } = await getCurrentTab();
 
   let originalUrl;
@@ -157,7 +123,7 @@ export async function getOriginalUrl(imageData: IImageFullData) {
       browser.tabs.remove([newTab.id]);
     } catch (e) {
       originalUrl = imageData.thumbnail.url;
-      updatePopupLog({ ...Errors.noOriginalWrongSelector(imageData) });
+      updatePopupLog({ ...Errors.noOriginalWrongSelector(imageData) }, tab);
     }
   } else {
     originalUrl = imageData.original.href;
@@ -168,39 +134,41 @@ export async function getOriginalUrl(imageData: IImageFullData) {
 
 export async function updateAllOriginalUrls(
   imagesData: IImageFullData[],
-  downloadTab: ITab,
+  options: IDownloadOptions,
+  tab: ITab,
 ) {
-  isDownloadingInProgress(downloadTab.id, true);
+  isDownloadingInProgress(tab.id, true);
 
   for (let i = 0; i < imagesData.length; i++) {
     const { original } = imagesData[i];
-    if (!original.url && isDownloadingInProgress(downloadTab.id)) {
+    if (!original.url && isDownloadingInProgress(tab.id)) {
       await updatePopup(
         {
-          currentFile: `Fetching: ${imagesData[i].original.url}`,
+          currentFile: `Fetching: ${imagesData[i].original.href}`,
           currentCount: i + 1,
           total: imagesData.length,
         },
-        downloadTab,
+        tab,
       );
-      original.url = await getOriginalUrl(imagesData[i]);
+      original.url = await getOriginalUrl(imagesData[i], options, tab);
     }
   }
 
-  isDownloadingInProgress(downloadTab.id, false);
+  isDownloadingInProgress(tab.id, false);
 
   return imagesData;
 }
 
-export async function gatherAllThumbnails(options: IDownloadOptions) {
-  const { id, url } = await getCurrentTab();
-
-  if (!isScriptUsed(id, SCRIPTS.PAGE)) {
-    await executeScript(id, SCRIPTS.PAGE);
-    isScriptUsed(id, SCRIPTS.PAGE, true);
+export async function gatherAllThumbnails(
+  options: IDownloadOptions,
+  tab: ITab,
+) {
+  if (!isScriptUsed(tab.id, SCRIPTS.PAGE)) {
+    await executeScript(tab.id, SCRIPTS.PAGE);
+    isScriptUsed(tab.id, SCRIPTS.PAGE, true);
   }
 
-  return Messages.gatherAllThumbnails(options, id);
+  return Messages.gatherAllThumbnails(options, tab.id);
 }
 
 export async function browserDownload(

@@ -1,7 +1,10 @@
 import Varstor from "varstor";
 import { MessagePopup } from "@common/messages/popup";
-import Popup from "@page/ui/components/Popup";
-import { DEFAULT_DOWNLOAD_SETTINGS, DEFAULT_SPECIAL_RULES } from "@common/consts";
+import Popup from "@page/ui/components/Popup/Popup";
+import {
+  DEFAULT_DOWNLOAD_SETTINGS,
+  DEFAULT_SPECIAL_RULES,
+} from "@common/consts";
 import Messages from "@common/messages";
 import { switchClickHandler, gatherAllThumbnails } from "@page/actions";
 
