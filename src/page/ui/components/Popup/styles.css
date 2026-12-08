@@ -112,6 +112,7 @@
 .gallery .fileposition,
 .gallery .starting-number,
 .gallery .original-selector,
+.gallery .url-parts,
 .gallery .start,
 .gallery .filename-length {
   display: none;
@@ -119,6 +120,8 @@
 
 .download .gallery-header,
 .download .default-header,
+.download .thumbnail-url-parts,
+.download .original-href,
 .download .find {
   display: none;
 }
@@ -188,16 +191,25 @@
   font-size: 16px;
 }
 
-.url-parts input {
-  width: 360px;
+.url-parts input, .thumbnail-url-parts input, .original-href input {
+  width: 390px;
 }
 
-.url-parts-include {
+.url-parts.include {
   padding-left: 68px;
 }
 
-.option.thumbnail-selector {
-  margin-top: 10px;
+.thumbnail-url-parts.include {
+  padding-left: 151px;
+}
+
+.original-href.include {
+  padding-left: 98px;
+}
+
+
+.option.thumbnail-selector, :nth-child(1 of .original-href), :nth-child(1 of .thumbnail-url-parts) {
+  margin-top: 15px;
 }
 
 .original-selector input,

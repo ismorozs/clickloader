@@ -19,6 +19,7 @@ Messages.updateState(async (state: IMessageNewState) => {
 
   State.set(state);
 });
+Messages.setupGallery(() => State.get().galleryData);
 
 MessagePopup.stopDownloading(({ id }: IMessageStopDownloading) =>
   isDownloadingInProgress(id, false),

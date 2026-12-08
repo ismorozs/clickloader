@@ -45,7 +45,7 @@ State.onChange(
     "active",
     "saveMethod",
     "saveFolder",
-    "saveNaming",
+    "fileNaming",
     "saveFolders",
     "tryOriginal",
   ],

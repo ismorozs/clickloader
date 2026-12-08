@@ -6,7 +6,7 @@ module.exports = {
     "background-script": "./src/background-script.ts",
     "page-script": "./src/page-script.ts",
     options: "./src/options/index.js",
-    "images-gallery": "./src/images-gallery/images-gallery.js",
+    "images-gallery": "./src/images-gallery/images-gallery.ts",
     "get-original-url": "./src/page/scripts/get-original-url.ts",
   },
 
@@ -77,8 +77,8 @@ module.exports = {
 
 function createCopyPattern(endPoint) {
   return {
-    from: path.resolve(__dirname, 'src', endPoint),
-    to: path.resolve(__dirname, 'extension', endPoint),
-    filter: (path) => !path.endsWith('.js'),
+    from: path.resolve(__dirname, "src", endPoint),
+    to: path.resolve(__dirname, "extension", endPoint),
+    filter: (path) => !path.endsWith(".js") || !path.endsWith(".ts"),
   };
 }

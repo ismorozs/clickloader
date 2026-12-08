@@ -92,6 +92,10 @@ type IMessageOpenSettings = {
   url: string;
 };
 
+type IMessageSetupGallery = {
+  id: number;
+};
+
 type IImageData = {
   title: string;
   href: string;
@@ -139,15 +143,19 @@ type IDownloadOptionsRaw = {
 type IDownloadOptions = {
   prefix?: boolean;
   suffix?: boolean;
-  startingNumber: number;
-  positionFrom: number;
-  positionTo: number;
-  typesExclude: any;
-  typesInclude: any;
-  urlsExclude: any;
-  urlsInclude: any;
-  sizeMin: number;
-  sizeMax: number;
+  startingNumber?: number;
+  positionFrom?: number;
+  positionTo?: number;
+  typesExclude?: any;
+  typesInclude?: any;
+  urlsExclude?: any;
+  urlsInclude?: any;
+  thumbnailUrlsExclude?: any;
+  thumbnailUrlsInclude?: any;
+  originalHrefExclude?: any;
+  originalHrefInclude?: any;
+  sizeMin?: number;
+  sizeMax?: number;
   prefix?: string;
   asArchive?: boolean;
   originalSelector?: string;
@@ -155,4 +163,5 @@ type IDownloadOptions = {
   fileNaming?: string;
   saveFolder?: string;
   filenameLength?: number;
+  imagesData?: IImageFullData;
 };

@@ -1,4 +1,4 @@
-import createMessages from "webextension-messages/min";
+import createMessages from "webextension-messages";
 
 export default createMessages([
   "switchClickHandler",

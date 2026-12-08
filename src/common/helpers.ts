@@ -12,6 +12,10 @@ export const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
   typesExclude: downloadOptionSplit,
   urlsInclude: downloadOptionSplit,
   urlsExclude: downloadOptionSplit,
+  thumbnailUrlsExclude: downloadOptionSplit,
+  thumbnailUrlsInclude: downloadOptionSplit,
+  originalHrefExclude: downloadOptionSplit,
+  originalHrefInclude: downloadOptionSplit,
   filenameLength: downloadOptionToNumber,
 };
 
@@ -69,7 +73,7 @@ export function getFileName(
   const { suffix, prefix, filenameLength } = options || {};
 
   const fileNaming =
-    options?.fileNaming || pageRules.fileNaming || defaultRules.saveNaming;
+    options?.fileNaming || pageRules.fileNaming || defaultRules.fileNaming;
 
   const longName =
     fileNaming === "URL"
@@ -139,4 +143,8 @@ export function formatTime(timestamp: number) {
 
 export function padZero(num: number) {
   return num < 10 ? `0${num}` : num;
+}
+
+export function isIncluded(str: string, strings: string[]) {
+  return strings.length && strings.some((s: string) => str.indexOf(s) > -1);
 }

@@ -48,23 +48,23 @@ function noThumbnails(tab: ITab, { thumbnailSelector }: IDownloadOptions) {
 }
 
 function notValidSize(
-  imageData: IImageFullData,
+  { file, url }: { url: string, file?: Blob },
   { sizeMin, sizeMax }: IDownloadOptions,
-  file?: Blob,
+  orderedNumber?: number,
 ) {
   return {
     text: [
-      `File ${imageData.orderedNumber} skipped`,
-      imageData.downloadUrl,
+      `File ${orderedNumber} skipped`,
+      url,
       `Reason: unsuitable filesize ${file?.size} bytes. Required size is between ${sizeMin} and ${sizeMax}`,
     ],
   };
 }
 
 function notValidType(
-  imageData: IImageFullData,
+  { file, url }: { url: string, file?: Blob },
   { typesExclude, typesInclude }: IDownloadOptions,
-  file?: Blob,
+  orderedNumber?: number,
 ) {
   const ignoredTypesMessage = typesExclude.length
     ? `Ignored types: ${typesExclude}.`
@@ -75,16 +75,17 @@ function notValidType(
 
   return {
     text: [
-      `File ${imageData.orderedNumber} skipped`,
-      imageData.downloadUrl,
+      `File ${orderedNumber} skipped`,
+      url,
       `Reason: unsuitable type "${file?.type}". ${ignoredTypesMessage} ${requiredTypesMessage}`,
     ],
   };
 }
 
 function notValidUrl(
-  imageData: IImageFullData,
+  { url } : { url: string },
   { urlsInclude, urlsExclude }: IDownloadOptions,
+  orderedNumber?: number,
 ) {
   const ignoredUrlsMessage = urlsExclude.length
     ? `Ignored url parts: "${urlsExclude}".`
@@ -95,18 +96,18 @@ function notValidUrl(
 
   return {
     text: [
-      `File ${imageData.orderedNumber} skipped`,
-      imageData.downloadUrl,
+      `File ${orderedNumber} skipped`,
+      url,
       `Reason: unsuitable URL. ${ignoredUrlsMessage} ${requiredUrlsMessage}`,
     ],
   };
 }
 
-function generalFetchError(imageData: IImageFullData) {
+function generalFetchError({ url }: { url: string }, options: IDownloadOptions, orderedNumber?: number) {
   return {
     text: [
-      `Unable to download resource. Network error`,
-      imageData.downloadUrl,
+      `Unable to download ${orderedNumber} file. Network error`,
+      url,
     ],
   };
 }
@@ -117,6 +118,8 @@ export default {
   noThumbnails,
   notValidSize,
   notValidType,
+  generalFetchError,
+  notValidUrl
 };
 
 export const FetchFileErrors = {

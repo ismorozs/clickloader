@@ -31,7 +31,7 @@ const TITLE = {
   DOWNLOAD_ALL_SUBMENU: "Download all from the page",
   TRY_DOWNLOAD_ORIGINAL: (isTryOriginal: boolean) =>
     `Try download original ${isTryOriginal ? "(+)" : ""}`,
-  SHOW_PICTURES_GALERY: "Show page pictures",
+  SHOW_PICTURES_GALERY: "Find and show pictures from the page",
   SETTINGS: "Settings",
 };
 
@@ -40,12 +40,12 @@ function separator(str: number) {
 }
 
 export async function setupContextMenu(tab?: ITab) {
-  const { active, saveFolders, saveFolder, saveMethod, saveNaming } =
+  const { active, saveFolders, saveFolder, saveMethod, fileNaming } =
     State.get();
   const { url } = tab || (await getCurrentTab());
   const pageRules = getPageRules(url);
 
-  const currentSaveNaming = pageRules.fileNaming || saveNaming;
+  const currentSaveNaming = pageRules.fileNaming || fileNaming;
   const currentSaveFolder = `${saveFolder}${pageRules.saveFolder ? pageRules.saveFolder : ""}`;
 
   const saveFoldersSubmenu = Object.fromEntries(
@@ -74,7 +74,7 @@ export async function setupContextMenu(tab?: ITab) {
         NAMING_STATES.map((naming) => [
           naming,
           [
-            naming === saveNaming ? [true] : [],
+            naming === fileNaming ? [true] : [],
             changeSaveNaming.bind(null, naming),
           ],
         ]),
@@ -108,8 +108,8 @@ function changeSaveMethod(saveMethod: string) {
   State.set({ saveMethod });
 }
 
-function changeSaveNaming(saveNaming: string) {
-  State.set({ saveNaming });
+function changeSaveNaming(fileNaming: string) {
+  State.set({ fileNaming });
 }
 
 async function openPagePictures() {

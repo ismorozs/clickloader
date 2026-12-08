@@ -1,43 +1,48 @@
 const browser = require("webextension-polyfill");
 
-import State, {
+import {
   getPageRules,
   isDownloadingInProgress,
   isScriptUsed,
 } from "@common/state";
 import Messages from "@common/messages";
 import { updatePopup, updatePopupLog } from "./messages";
-import { getFileName } from "@common/helpers";
+import { getFileName, isHTTPUrl, isIncluded } from "@common/helpers";
 import { SCRIPTS, FETCH_FILE_ERRORS } from "@common/consts";
 import Errors, { FetchFileErrors } from "./errors";
 
-export async function executeScript(tabId: number, file: string) {
+export async function executeScript(tab: ITab, file: string) {
+  if (!isHTTPUrl(tab.url)) {
+    console.error(`Tried to execute script "${file}" on non HTTP tab ${tab.url}`);
+    return;
+  }
+  
   try {
     try {
       return await browser.scripting.executeScript({
         target: {
-          tabId,
+          tabId: tab.id,
         },
         files: [file],
       });
     } catch (e) {
-      return await browser.tabs.executeScript(tabId, { file });
+      return await browser.tabs.executeScript(tab.id, { file });
     }
   } catch (e) {
     console.error(e);
   }
 }
 
-export function getCurrentTab() {
-  return browser.tabs
-    .query({ active: true, currentWindow: true })
-    .then((tabs: ITab[]) => tabs[0]);
+export async function getCurrentTab() {
+  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  return tab;
 }
 
 export async function fetchContent(
   data: IImageFullData,
   tab: ITab,
-  options?: IDownloadOptions,
+  options: IDownloadOptions,
+  orderedNumber?: number,
 ) {
   let response;
   let file;
@@ -68,9 +73,9 @@ export async function fetchContent(
     updatePopupLog(
       {
         ...FetchFileErrors[errorName as keyof typeof FetchFileErrors](
-          data,
-          options!,
-          file,
+          { url: data.downloadUrl, file: file! },
+          options,
+          orderedNumber
         ),
       },
       tab,
@@ -107,7 +112,7 @@ export async function getOriginalUrl(
         url: imageData.original.href,
         active: !!isFocusOnTabRequired,
       });
-      await executeScript(newTab.id, SCRIPTS.GET_ORIGINAL_IMAGE_URL);
+      await executeScript(newTab, SCRIPTS.GET_ORIGINAL_IMAGE_URL);
       originalUrl = await Messages.getOriginalImageUrl(
         originalSelector,
         newTab.id,
@@ -164,7 +169,7 @@ export async function gatherAllThumbnails(
   tab: ITab,
 ) {
   if (!isScriptUsed(tab.id, SCRIPTS.PAGE)) {
-    await executeScript(tab.id, SCRIPTS.PAGE);
+    await executeScript(tab, SCRIPTS.PAGE);
     isScriptUsed(tab.id, SCRIPTS.PAGE, true);
   }
 
@@ -203,28 +208,16 @@ export function checkFileForErrors(
     typesInclude,
   } = options;
 
-  if (
-    (urlsExclude.length &&
-      urlsExclude.some((str: string) => url.indexOf(str) > -1)) ||
-    (urlsInclude.length &&
-      !urlsInclude.some((str: string) => url.indexOf(str) > -1))
-  ) {
+  if (isIncluded(url, urlsExclude) || urlsInclude.length && !isIncluded(url, urlsInclude)) {
     return FETCH_FILE_ERRORS.URL;
   }
 
   if (file) {
-    if (file.size > sizeMax || file.size < sizeMin) {
+    if (file.size > sizeMax! || file.size < sizeMin!) {
       return FETCH_FILE_ERRORS.SIZE;
     }
 
-    if (
-      (typesExclude.length &&
-        typesExclude.some(
-          (format: string) => file.type.indexOf(format) > -1,
-        )) ||
-      (typesInclude.length &&
-        !typesInclude.some((format: string) => file.type.indexOf(format) > -1))
-    ) {
+    if (isIncluded(file.type, typesExclude) || typesInclude.length && !isIncluded(file.type, typesInclude)) {
       return FETCH_FILE_ERRORS.TYPE;
     }
   }

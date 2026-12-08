@@ -13,43 +13,45 @@ import {
   checkFileForErrors,
 } from "./helpers";
 import Errors, { FetchFileErrors } from "./errors";
-import { isHTTPUrl } from "@common/helpers";
 import Messages from "@common/messages";
 import { updatePopup, updatePopupLog } from "./messages";
 
 export async function runUserScript(currentTab?: ITab) {
   const { active, saveMethod, tabs } = State.get();
-  const { id, url } = currentTab || (await getCurrentTab());
+  const tab = currentTab || (await getCurrentTab());
+  const { id } = tab;
 
-  const tab = tabs[id];
-  if (isHTTPUrl(url) && !isScriptUsed(id, SCRIPTS.PAGE)) {
+  const tabState = tabs[id];
+  if (!isScriptUsed(id, SCRIPTS.PAGE)) {
     if (!active) {
       return false;
     }
 
-    await executeScript(id, SCRIPTS.PAGE);
+    await executeScript(tab, SCRIPTS.PAGE);
     isScriptUsed(id, SCRIPTS.PAGE, true);
   }
 
-  if (tab && tab.active === active && tab.saveMethod === saveMethod) {
+  if (tabState && tabState.active === active && tabState.saveMethod === saveMethod) {
     return;
   }
 
   await Messages.switchClickHandler({ active, saveMethod });
-  tabs[id] = { ...tab, active, saveMethod };
+  tabs[id] = { ...tabState, active, saveMethod };
   await State.set({ tabs });
 }
 
 export async function saveContent(
   data: IMessageSaveContent,
   currentTab: ITab,
-  options?: IDownloadOptions,
+  options: IDownloadOptions,
+  orderedNumber: number,
 ) {
   const tab = currentTab || (await getCurrentTab());
   const { response, filename, folderPath, isValid } = await fetchContent(
     data,
     tab,
     options,
+    orderedNumber,
   );
 
   if (!isValid) {
@@ -61,7 +63,7 @@ export async function saveContent(
 
 export async function downloadAllOriginalImages(options: IDownloadOptions) {
   const tab = await getCurrentTab();
-  const imagesData = await gatherAllThumbnails(options, tab);
+  const imagesData = options.imagesData || await gatherAllThumbnails(options, tab);
 
   if (!imagesData.length) {
     updatePopupLog({ ...Errors.noThumbnails(tab, options) });
@@ -72,12 +74,12 @@ export async function downloadAllOriginalImages(options: IDownloadOptions) {
 
   const filteredImagesData = [] as IImageFullData[];
   imagesData.forEach((imageData: IImageFullData, i: number) => {
-    imageData.orderedNumber = options.startingNumber + i;
+    imageData.orderedNumber = options.startingNumber! + i;
     imageData.downloadUrl = imageData.original.url;
 
     if (checkFileForErrors({ url: imageData.original.url }, options)) {
       updatePopupLog({
-        ...FetchFileErrors.Url(imageData, options),
+        ...FetchFileErrors.Url({ url: imageData.original.url }, options, i),
       });
       return;
     }
@@ -102,7 +104,7 @@ async function downloadAllOriginalImagesRaw(
   isDownloadingInProgress(tab.id, true);
 
   for (
-    let i = options.positionFrom - 1;
+    let i = options.positionFrom! - 1;
     i < imagesData.length && i !== options.positionTo;
     i++
   ) {
@@ -116,7 +118,7 @@ async function downloadAllOriginalImagesRaw(
         },
         tab,
       );
-      await saveContent(imageData, tab, options);
+      await saveContent(imageData, tab, options, i);
     }
   }
 
@@ -136,7 +138,7 @@ async function downloadAllOriginalImagesAsArchive(
 
   var content;
   for (
-    let i = positionFrom - 1;
+    let i = positionFrom! - 1;
     i < imagesData.length && i !== positionTo;
     i++
   ) {
@@ -151,7 +153,7 @@ async function downloadAllOriginalImagesAsArchive(
         tab,
       );
 
-      content = await fetchContent(imageData, tab, options);
+      content = await fetchContent(imageData, tab, options, i);
 
       if (!content.isValid) {
         continue;
@@ -188,20 +190,42 @@ export function openSettings(message: IMessageOpenSettings) {
 
 export async function openGalleryPage(options: IDownloadOptions) {
   const imagesTab = await getCurrentTab();
-  const imagesData = await gatherAllThumbnails(options, imagesTab);
+  const imagesData = options.imagesData || await gatherAllThumbnails(options, imagesTab);
 
   const filteredImagesData = [] as IImageFullData[];
+  const originalHrefs = {
+    urlsExclude: options.originalHrefExclude,
+    urlsInclude: options.originalHrefInclude,
+  };
+  const thumbnailUrls = {
+    urlsExclude: options.thumbnailUrlsExclude,
+    urlsInclude: options.thumbnailUrlsInclude,
+  };
 
-  imagesData.forEach((imageData: IImageFullData) => {
-    if (checkFileForErrors({ url: imageData.original.href }, options)) {
-      updatePopupLog(
-        {
-          ...FetchFileErrors.Url(imageData, options),
-        },
-        imagesTab,
-      );
-      return;
+  imagesData.forEach((imageData: IImageFullData, i: number) => {
+    const urls = [
+      {
+        url: imageData.original.href,
+        options: originalHrefs,
+      },
+      {
+        url: imageData.thumbnail.url,
+        options: thumbnailUrls,
+      },
+    ];
+
+    for (const { url, options } of urls) {
+      if (checkFileForErrors({ url }, options)) {
+        updatePopupLog(
+          {
+            ...FetchFileErrors.Url({ url }, options, i),
+          },
+          imagesTab,
+        );
+        return;
+      }
     }
+
     filteredImagesData.push(imageData);
   });
 
@@ -210,12 +234,12 @@ export async function openGalleryPage(options: IDownloadOptions) {
     return;
   }
 
-  const galleryTab = await browser.tabs.create({
+  await State.set({ galleryData: { imagesData: filteredImagesData, options } });
+
+  await browser.tabs.create({
     active: true,
     url: PAGES.IMAGES_GALLERY,
   });
-
-  Messages.setupGallery({ imagesData }, galleryTab.id);
 }
 
 export function showDownload({ downloadId }: IMessageShowDownload) {

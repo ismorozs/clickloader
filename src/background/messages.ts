@@ -38,12 +38,12 @@ export async function updatePopup(
   newState: IMessageUpdatePopup,
   popupTab?: ITab,
 ) {
-  const { id } = popupTab || (await getCurrentTab());
+  const tab = popupTab || (await getCurrentTab());
 
-  if (!isScriptUsed(id, SCRIPTS.PAGE)) {
-    await executeScript(id, SCRIPTS.PAGE);
-    isScriptUsed(id, SCRIPTS.PAGE, true);
+  if (!isScriptUsed(tab.id, SCRIPTS.PAGE)) {
+    await executeScript(tab, SCRIPTS.PAGE);
+    isScriptUsed(tab.id, SCRIPTS.PAGE, true);
   }
 
-  return MessagePopup.update({ ...newState, id, open: true }, id);
+  return MessagePopup.update({ ...newState, open: true }, tab.id);
 }
