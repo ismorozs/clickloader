@@ -169,12 +169,8 @@ function addHandlerOrSendMessage(answers, messageName, messagesId, payload, tabI
     return sendMessageForResult(messageName, payload, messagesId, tabId);
 }
 async function onMessage(message, actions = {}) {
-    let extensionTab;
-    try {
-        extensionTab = await browser.tabs.getCurrent();
-    }
-    catch (e) { }
-    if (isBackgroundScript() && extensionTab && message.tabId !== extensionTab?.id) {
+    const extensionTab = await getExtensionTab();
+    if (extensionTab && message.tabId !== extensionTab?.id) {
         return;
     }
     if (RESULT_PROMISES[message.resultId]) {
@@ -241,6 +237,14 @@ function generateId() {
 }
 async function getCurrentTab() {
     return browser.tabs.query({ active: true, currentWindow: true });
+}
+async function getExtensionTab() {
+    let extensionTab;
+    try {
+        extensionTab = await browser.tabs.getCurrent();
+    }
+    catch (e) { }
+    return extensionTab;
 }
 function stopListening(messagesId, bothSides) {
     browser.runtime.onMessage.removeListener(ACTIONS[messagesId]);

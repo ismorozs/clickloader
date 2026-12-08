@@ -5,6 +5,8 @@ import Gallery from '@page/ui/components/Gallery/Gallery';
 await Varstor.add({
   imagesData: [],
   options: {},
+  pageHref: "",
+  pageTitle: "",
 });
 
-Gallery({}, document.body);
+Gallery({}, document.body, { isNoShadow: true });

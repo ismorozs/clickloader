@@ -530,6 +530,7 @@ function addChildMarkup(parentNode, component, options) {
     let el;
     if (isNoShadow) {
         el = markup;
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, ...styles];
     }
     else {
         el = document.createElement("div");
@@ -566,19 +567,19 @@ function fastApply(el, value = "") {
 /*!**********************!*\
   !*** ./src/index.ts ***!
   \**********************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_21289__) {
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_21372__) {
 
-__nested_webpack_require_21289__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_21289__.d(__nested_webpack_exports__, {
+__nested_webpack_require_21372__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_21372__.d(__nested_webpack_exports__, {
 /* harmony export */   append: () => (/* binding */ append),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _state__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_21289__(/*! ./state */ "./src/state.ts");
-/* harmony import */ var _html__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_21289__(/*! ./html */ "./src/html.ts");
-/* harmony import */ var _styles__WEBPACK_IMPORTED_MODULE_2__ = __nested_webpack_require_21289__(/*! ./styles */ "./src/styles.ts");
-/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_3__ = __nested_webpack_require_21289__(/*! ./helpers */ "./src/helpers.ts");
-/* harmony import */ var _combine__WEBPACK_IMPORTED_MODULE_4__ = __nested_webpack_require_21289__(/*! ./combine */ "./src/combine.ts");
-/* harmony import */ var _lifecycle__WEBPACK_IMPORTED_MODULE_5__ = __nested_webpack_require_21289__(/*! ./lifecycle */ "./src/lifecycle.ts");
+/* harmony import */ var _state__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_21372__(/*! ./state */ "./src/state.ts");
+/* harmony import */ var _html__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_21372__(/*! ./html */ "./src/html.ts");
+/* harmony import */ var _styles__WEBPACK_IMPORTED_MODULE_2__ = __nested_webpack_require_21372__(/*! ./styles */ "./src/styles.ts");
+/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_3__ = __nested_webpack_require_21372__(/*! ./helpers */ "./src/helpers.ts");
+/* harmony import */ var _combine__WEBPACK_IMPORTED_MODULE_4__ = __nested_webpack_require_21372__(/*! ./combine */ "./src/combine.ts");
+/* harmony import */ var _lifecycle__WEBPACK_IMPORTED_MODULE_5__ = __nested_webpack_require_21372__(/*! ./lifecycle */ "./src/lifecycle.ts");
 
 
 
@@ -650,14 +651,14 @@ function append(parentNode, component, options = {}) {
 /*!**************************!*\
   !*** ./src/lifecycle.ts ***!
   \**************************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_25687__) {
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_25770__) {
 
-__nested_webpack_require_25687__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_25687__.d(__nested_webpack_exports__, {
+__nested_webpack_require_25770__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_25770__.d(__nested_webpack_exports__, {
 /* harmony export */   runStateChangeListeners: () => (/* binding */ runStateChangeListeners)
 /* harmony export */ });
-/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_25687__(/*! ./helpers */ "./src/helpers.ts");
-/* harmony import */ var _state__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_25687__(/*! ./state */ "./src/state.ts");
+/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_25770__(/*! ./helpers */ "./src/helpers.ts");
+/* harmony import */ var _state__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_25770__(/*! ./state */ "./src/state.ts");
 
 
 function runStateChangeListeners(changes, state) {
@@ -682,14 +683,14 @@ function runStateChangeListeners(changes, state) {
 /*!**********************!*\
   !*** ./src/popup.ts ***!
   \**********************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_27084__) {
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_27167__) {
 
-__nested_webpack_require_27084__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_27084__.d(__nested_webpack_exports__, {
+__nested_webpack_require_27167__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_27167__.d(__nested_webpack_exports__, {
 /* harmony export */   addPopupLogic: () => (/* binding */ addPopupLogic)
 /* harmony export */ });
-/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_27084__(/*! ./helpers */ "./src/helpers.ts");
-/* harmony import */ var _styles__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_27084__(/*! ./styles */ "./src/styles.ts");
+/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_27167__(/*! ./helpers */ "./src/helpers.ts");
+/* harmony import */ var _styles__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_27167__(/*! ./styles */ "./src/styles.ts");
 
 
 const AXIS = {
@@ -768,10 +769,10 @@ function positionPopup(markup, options) {
 /*!**********************!*\
   !*** ./src/state.ts ***!
   \**********************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_30548__) {
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_30631__) {
 
-__nested_webpack_require_30548__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_30548__.d(__nested_webpack_exports__, {
+__nested_webpack_require_30631__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_30631__.d(__nested_webpack_exports__, {
 /* harmony export */   createChildrenApi: () => (/* binding */ createChildrenApi),
 /* harmony export */   createStateApi: () => (/* binding */ createStateApi),
 /* harmony export */   getArguments: () => (/* binding */ getArguments),
@@ -781,10 +782,10 @@ __nested_webpack_require_30548__.r(__nested_webpack_exports__);
 /* harmony export */   setupComponentMarkup: () => (/* binding */ setupComponentMarkup),
 /* harmony export */   updateTemplateMarkup: () => (/* binding */ updateTemplateMarkup)
 /* harmony export */ });
-/* harmony import */ var _html__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_30548__(/*! ./html */ "./src/html.ts");
-/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_30548__(/*! ./helpers */ "./src/helpers.ts");
-/* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_2__ = __nested_webpack_require_30548__(/*! ./consts */ "./src/consts.ts");
-/* harmony import */ var _lifecycle__WEBPACK_IMPORTED_MODULE_3__ = __nested_webpack_require_30548__(/*! ./lifecycle */ "./src/lifecycle.ts");
+/* harmony import */ var _html__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_30631__(/*! ./html */ "./src/html.ts");
+/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_30631__(/*! ./helpers */ "./src/helpers.ts");
+/* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_2__ = __nested_webpack_require_30631__(/*! ./consts */ "./src/consts.ts");
+/* harmony import */ var _lifecycle__WEBPACK_IMPORTED_MODULE_3__ = __nested_webpack_require_30631__(/*! ./lifecycle */ "./src/lifecycle.ts");
 
 
 
@@ -1133,10 +1134,10 @@ function updateAnonymousChildren(state) {
 /*!***********************!*\
   !*** ./src/styles.ts ***!
   \***********************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_47927__) {
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_48010__) {
 
-__nested_webpack_require_47927__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_47927__.d(__nested_webpack_exports__, {
+__nested_webpack_require_48010__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_48010__.d(__nested_webpack_exports__, {
 /* harmony export */   addClassPrefix: () => (/* binding */ addClassPrefix),
 /* harmony export */   prepareStyles: () => (/* binding */ prepareStyles)
 /* harmony export */ });
@@ -1165,7 +1166,7 @@ function addClassPrefix(str, prefix) {
 /******/ 	const __webpack_module_cache__ = {};
 /******/ 	
 /******/ 	// The require function
-/******/ 	function __nested_webpack_require_48942__(moduleId) {
+/******/ 	function __nested_webpack_require_49025__(moduleId) {
 /******/ 		// Check if module is in cache
 /******/ 		const cachedModule = __webpack_module_cache__[moduleId];
 /******/ 		if (cachedModule !== undefined) {
@@ -1185,7 +1186,7 @@ function addClassPrefix(str, prefix) {
 /******/ 			e.code = 'MODULE_NOT_FOUND';
 /******/ 			throw e;
 /******/ 		}
-/******/ 		__webpack_modules__[moduleId](module, module.exports, __nested_webpack_require_48942__);
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __nested_webpack_require_49025__);
 /******/ 	
 /******/ 		// Return the exports of the module
 /******/ 		return module.exports;
@@ -1195,13 +1196,13 @@ function addClassPrefix(str, prefix) {
 /******/ 	/* webpack/runtime/define property getters */
 /******/ 	(() => {
 /******/ 		// define getter/value functions for harmony exports
-/******/ 		__nested_webpack_require_48942__.d = (exports, definition) => {
+/******/ 		__nested_webpack_require_49025__.d = (exports, definition) => {
 /******/ 			if(Array.isArray(definition)) {
 /******/ 				var i = 0;
 /******/ 				while(i < definition.length) {
 /******/ 					var key = definition[i++];
 /******/ 					var binding = definition[i++];
-/******/ 					if(!__nested_webpack_require_48942__.o(exports, key)) {
+/******/ 					if(!__nested_webpack_require_49025__.o(exports, key)) {
 /******/ 						if(binding === 0) {
 /******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
 /******/ 						} else {
@@ -1211,7 +1212,7 @@ function addClassPrefix(str, prefix) {
 /******/ 				}
 /******/ 			} else {
 /******/ 				for(var key in definition) {
-/******/ 					if(__nested_webpack_require_48942__.o(definition, key) && !__nested_webpack_require_48942__.o(exports, key)) {
+/******/ 					if(__nested_webpack_require_49025__.o(definition, key) && !__nested_webpack_require_49025__.o(exports, key)) {
 /******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 					}
 /******/ 				}
@@ -1221,13 +1222,13 @@ function addClassPrefix(str, prefix) {
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
 /******/ 	(() => {
-/******/ 		__nested_webpack_require_48942__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 		__nested_webpack_require_49025__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
 /******/ 	(() => {
 /******/ 		// define __esModule on exports
-/******/ 		__nested_webpack_require_48942__.r = (exports) => {
+/******/ 		__nested_webpack_require_49025__.r = (exports) => {
 /******/ 			if(Symbol.toStringTag) {
 /******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 /******/ 			}
@@ -1240,7 +1241,7 @@ function addClassPrefix(str, prefix) {
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module is referenced by other modules so it can't be inlined
-/******/ 	let __nested_webpack_exports__ = __nested_webpack_require_48942__("./src/index.ts");
+/******/ 	let __nested_webpack_exports__ = __nested_webpack_require_49025__("./src/index.ts");
 /******/ 	__nested_webpack_exports__ = __nested_webpack_exports__["default"];
 /******/ 	
 /******/ 	return __nested_webpack_exports__;
@@ -2834,12 +2835,8 @@ function addHandlerOrSendMessage(answers, messageName, messagesId, payload, tabI
     return sendMessageForResult(messageName, payload, messagesId, tabId);
 }
 async function onMessage(message, actions = {}) {
-    let extensionTab;
-    try {
-        extensionTab = await browser.tabs.getCurrent();
-    }
-    catch (e) { }
-    if (isBackgroundScript() && extensionTab && message.tabId !== extensionTab?.id) {
+    const extensionTab = await getExtensionTab();
+    if (extensionTab && message.tabId !== extensionTab?.id) {
         return;
     }
     if (RESULT_PROMISES[message.resultId]) {
@@ -2907,6 +2904,14 @@ function generateId() {
 async function getCurrentTab() {
     return browser.tabs.query({ active: true, currentWindow: true });
 }
+async function getExtensionTab() {
+    let extensionTab;
+    try {
+        extensionTab = await browser.tabs.getCurrent();
+    }
+    catch (e) { }
+    return extensionTab;
+}
 function stopListening(messagesId, bothSides) {
     browser.runtime.onMessage.removeListener(ACTIONS[messagesId]);
     if (bothSides) {
@@ -2942,17 +2947,6 @@ __nested_webpack_exports__ = __nested_webpack_exports__["default"];
 /******/ })()
 ;
 });
-
-/***/ },
-
-/***/ "../webextension-messages/dist/webextension-messages.min.js"
-/*!******************************************************************!*\
-  !*** ../webextension-messages/dist/webextension-messages.min.js ***!
-  \******************************************************************/
-(module) {
-
-/*! For license information please see webextension-messages.min.js.LICENSE.txt */
-!function(e,r){ true?module.exports=r():0}(this,()=>(()=>{var e={"./node_modules/webextension-polyfill/dist/browser-polyfill.min.js"(e,r){var s,n,t;"undefined"==typeof globalThis?"undefined"==typeof self||self:globalThis,n=[e],void 0===(t="function"==typeof(s=function(e){"use strict";if(!(globalThis.chrome&&globalThis.chrome.runtime&&globalThis.chrome.runtime.id))throw new Error("This script should only be loaded in a browser extension.");globalThis.browser&&globalThis.browser.runtime&&globalThis.browser.runtime.id?e.exports=globalThis.browser:e.exports=(e=>{const r={alarms:{clear:{minArgs:0,maxArgs:1},clearAll:{minArgs:0,maxArgs:0},get:{minArgs:0,maxArgs:1},getAll:{minArgs:0,maxArgs:0}},bookmarks:{create:{minArgs:1,maxArgs:1},get:{minArgs:1,maxArgs:1},getChildren:{minArgs:1,maxArgs:1},getRecent:{minArgs:1,maxArgs:1},getSubTree:{minArgs:1,maxArgs:1},getTree:{minArgs:0,maxArgs:0},move:{minArgs:2,maxArgs:2},remove:{minArgs:1,maxArgs:1},removeTree:{minArgs:1,maxArgs:1},search:{minArgs:1,maxArgs:1},update:{minArgs:2,maxArgs:2}},browserAction:{disable:{minArgs:0,maxArgs:1,fallbackToNoCallback:!0},enable:{minArgs:0,maxArgs:1,fallbackToNoCallback:!0},getBadgeBackgroundColor:{minArgs:1,maxArgs:1},getBadgeText:{minArgs:1,maxArgs:1},getPopup:{minArgs:1,maxArgs:1},getTitle:{minArgs:1,maxArgs:1},openPopup:{minArgs:0,maxArgs:0},setBadgeBackgroundColor:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setBadgeText:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setIcon:{minArgs:1,maxArgs:1},setPopup:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setTitle:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0}},browsingData:{remove:{minArgs:2,maxArgs:2},removeCache:{minArgs:1,maxArgs:1},removeCookies:{minArgs:1,maxArgs:1},removeDownloads:{minArgs:1,maxArgs:1},removeFormData:{minArgs:1,maxArgs:1},removeHistory:{minArgs:1,maxArgs:1},removeLocalStorage:{minArgs:1,maxArgs:1},removePasswords:{minArgs:1,maxArgs:1},removePluginData:{minArgs:1,maxArgs:1},settings:{minArgs:0,maxArgs:0}},commands:{getAll:{minArgs:0,maxArgs:0}},contextMenus:{remove:{minArgs:1,maxArgs:1},removeAll:{minArgs:0,maxArgs:0},update:{minArgs:2,maxArgs:2}},cookies:{get:{minArgs:1,maxArgs:1},getAll:{minArgs:1,maxArgs:1},getAllCookieStores:{minArgs:0,maxArgs:0},remove:{minArgs:1,maxArgs:1},set:{minArgs:1,maxArgs:1}},devtools:{inspectedWindow:{eval:{minArgs:1,maxArgs:2,singleCallbackArg:!1}},panels:{create:{minArgs:3,maxArgs:3,singleCallbackArg:!0},elements:{createSidebarPane:{minArgs:1,maxArgs:1}}}},downloads:{cancel:{minArgs:1,maxArgs:1},download:{minArgs:1,maxArgs:1},erase:{minArgs:1,maxArgs:1},getFileIcon:{minArgs:1,maxArgs:2},open:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},pause:{minArgs:1,maxArgs:1},removeFile:{minArgs:1,maxArgs:1},resume:{minArgs:1,maxArgs:1},search:{minArgs:1,maxArgs:1},show:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0}},extension:{isAllowedFileSchemeAccess:{minArgs:0,maxArgs:0},isAllowedIncognitoAccess:{minArgs:0,maxArgs:0}},history:{addUrl:{minArgs:1,maxArgs:1},deleteAll:{minArgs:0,maxArgs:0},deleteRange:{minArgs:1,maxArgs:1},deleteUrl:{minArgs:1,maxArgs:1},getVisits:{minArgs:1,maxArgs:1},search:{minArgs:1,maxArgs:1}},i18n:{detectLanguage:{minArgs:1,maxArgs:1},getAcceptLanguages:{minArgs:0,maxArgs:0}},identity:{launchWebAuthFlow:{minArgs:1,maxArgs:1}},idle:{queryState:{minArgs:1,maxArgs:1}},management:{get:{minArgs:1,maxArgs:1},getAll:{minArgs:0,maxArgs:0},getSelf:{minArgs:0,maxArgs:0},setEnabled:{minArgs:2,maxArgs:2},uninstallSelf:{minArgs:0,maxArgs:1}},notifications:{clear:{minArgs:1,maxArgs:1},create:{minArgs:1,maxArgs:2},getAll:{minArgs:0,maxArgs:0},getPermissionLevel:{minArgs:0,maxArgs:0},update:{minArgs:2,maxArgs:2}},pageAction:{getPopup:{minArgs:1,maxArgs:1},getTitle:{minArgs:1,maxArgs:1},hide:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setIcon:{minArgs:1,maxArgs:1},setPopup:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},setTitle:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0},show:{minArgs:1,maxArgs:1,fallbackToNoCallback:!0}},permissions:{contains:{minArgs:1,maxArgs:1},getAll:{minArgs:0,maxArgs:0},remove:{minArgs:1,maxArgs:1},request:{minArgs:1,maxArgs:1}},runtime:{getBackgroundPage:{minArgs:0,maxArgs:0},getPlatformInfo:{minArgs:0,maxArgs:0},openOptionsPage:{minArgs:0,maxArgs:0},requestUpdateCheck:{minArgs:0,maxArgs:0},sendMessage:{minArgs:1,maxArgs:3},sendNativeMessage:{minArgs:2,maxArgs:2},setUninstallURL:{minArgs:1,maxArgs:1}},sessions:{getDevices:{minArgs:0,maxArgs:1},getRecentlyClosed:{minArgs:0,maxArgs:1},restore:{minArgs:0,maxArgs:1}},storage:{local:{clear:{minArgs:0,maxArgs:0},get:{minArgs:0,maxArgs:1},getBytesInUse:{minArgs:0,maxArgs:1},remove:{minArgs:1,maxArgs:1},set:{minArgs:1,maxArgs:1}},managed:{get:{minArgs:0,maxArgs:1},getBytesInUse:{minArgs:0,maxArgs:1}},sync:{clear:{minArgs:0,maxArgs:0},get:{minArgs:0,maxArgs:1},getBytesInUse:{minArgs:0,maxArgs:1},remove:{minArgs:1,maxArgs:1},set:{minArgs:1,maxArgs:1}}},tabs:{captureVisibleTab:{minArgs:0,maxArgs:2},create:{minArgs:1,maxArgs:1},detectLanguage:{minArgs:0,maxArgs:1},discard:{minArgs:0,maxArgs:1},duplicate:{minArgs:1,maxArgs:1},executeScript:{minArgs:1,maxArgs:2},get:{minArgs:1,maxArgs:1},getCurrent:{minArgs:0,maxArgs:0},getZoom:{minArgs:0,maxArgs:1},getZoomSettings:{minArgs:0,maxArgs:1},goBack:{minArgs:0,maxArgs:1},goForward:{minArgs:0,maxArgs:1},highlight:{minArgs:1,maxArgs:1},insertCSS:{minArgs:1,maxArgs:2},move:{minArgs:2,maxArgs:2},query:{minArgs:1,maxArgs:1},reload:{minArgs:0,maxArgs:2},remove:{minArgs:1,maxArgs:1},removeCSS:{minArgs:1,maxArgs:2},sendMessage:{minArgs:2,maxArgs:3},setZoom:{minArgs:1,maxArgs:2},setZoomSettings:{minArgs:1,maxArgs:2},update:{minArgs:1,maxArgs:2}},topSites:{get:{minArgs:0,maxArgs:0}},webNavigation:{getAllFrames:{minArgs:1,maxArgs:1},getFrame:{minArgs:1,maxArgs:1}},webRequest:{handlerBehaviorChanged:{minArgs:0,maxArgs:0}},windows:{create:{minArgs:0,maxArgs:1},get:{minArgs:1,maxArgs:2},getAll:{minArgs:0,maxArgs:1},getCurrent:{minArgs:0,maxArgs:1},getLastFocused:{minArgs:0,maxArgs:1},remove:{minArgs:1,maxArgs:1},update:{minArgs:2,maxArgs:2}}};if(0===Object.keys(r).length)throw new Error("api-metadata.json has not been included in browser-polyfill");class s extends WeakMap{constructor(e,r=void 0){super(r),this.createItem=e}get(e){return this.has(e)||this.set(e,this.createItem(e)),super.get(e)}}const n=e=>e&&"object"==typeof e&&"function"==typeof e.then,t=(r,s)=>(...n)=>{e.runtime.lastError?r.reject(new Error(e.runtime.lastError.message)):s.singleCallbackArg||1>=n.length&&!1!==s.singleCallbackArg?r.resolve(n[0]):r.resolve(n)},a=e=>1==e?"argument":"arguments",g=(e,r)=>function(s,...n){if(n.length<r.minArgs)throw new Error(`Expected at least ${r.minArgs} ${a(r.minArgs)} for ${e}(), got ${n.length}`);if(n.length>r.maxArgs)throw new Error(`Expected at most ${r.maxArgs} ${a(r.maxArgs)} for ${e}(), got ${n.length}`);return new Promise((a,g)=>{if(r.fallbackToNoCallback)try{s[e](...n,t({resolve:a,reject:g},r))}catch(t){console.warn(`${e} API method doesn't seem to support the callback parameter, falling back to call it without a callback: `,t),s[e](...n),r.fallbackToNoCallback=!1,r.noCallback=!0,a()}else r.noCallback?(s[e](...n),a()):s[e](...n,t({resolve:a,reject:g},r))})},m=(e,r,s)=>new Proxy(r,{apply:(r,n,t)=>s.call(n,e,...t)});let o=Function.call.bind(Object.prototype.hasOwnProperty);const i=(e,r={},s={})=>{let n=Object.create(null),t=Object.create(e);return new Proxy(t,{has:(r,s)=>s in e||s in n,get(t,a){if(a in n)return n[a];if(!(a in e))return;let A=e[a];if("function"==typeof A)if("function"==typeof r[a])A=m(e,e[a],r[a]);else if(o(s,a)){let r=g(a,s[a]);A=m(e,e[a],r)}else A=A.bind(e);else if("object"==typeof A&&null!==A&&(o(r,a)||o(s,a)))A=i(A,r[a],s[a]);else{if(!o(s,"*"))return Object.defineProperty(n,a,{configurable:!0,enumerable:!0,get:()=>e[a],set(r){e[a]=r}}),A;A=i(A,r[a],s["*"])}return n[a]=A,A},set:(r,s,t)=>(s in n?n[s]=t:e[s]=t,!0),defineProperty:(e,r,s)=>Reflect.defineProperty(n,r,s),deleteProperty:(e,r)=>Reflect.deleteProperty(n,r)})},A=e=>({addListener(r,s,...n){r.addListener(e.get(s),...n)},hasListener:(r,s)=>r.hasListener(e.get(s)),removeListener(r,s){r.removeListener(e.get(s))}}),l=new s(e=>"function"==typeof e?function(r){const s=i(r,{},{getContent:{minArgs:0,maxArgs:0}});e(s)}:e),c=new s(e=>"function"==typeof e?function(r,s,t){let a,g,m=!1,o=new Promise(e=>{a=function(r){m=!0,e(r)}});try{g=e(r,s,a)}catch(e){g=Promise.reject(e)}const i=!0!==g&&n(g);if(!0!==g&&!i&&!m)return!1;const A=e=>{e.then(e=>{t(e)},e=>{let r;r=e&&(e instanceof Error||"string"==typeof e.message)?e.message:"An unexpected error occurred",t({__mozWebExtensionPolyfillReject__:!0,message:r})}).catch(e=>{console.error("Failed to send onMessage rejected reply",e)})};return A(i?g:o),!0}:e),x=({reject:r,resolve:s},n)=>{e.runtime.lastError?"The message port closed before a response was received."===e.runtime.lastError.message?s():r(new Error(e.runtime.lastError.message)):n&&n.__mozWebExtensionPolyfillReject__?r(new Error(n.message)):s(n)},d=(e,r,s,...n)=>{if(n.length<r.minArgs)throw new Error(`Expected at least ${r.minArgs} ${a(r.minArgs)} for ${e}(), got ${n.length}`);if(n.length>r.maxArgs)throw new Error(`Expected at most ${r.maxArgs} ${a(r.maxArgs)} for ${e}(), got ${n.length}`);return new Promise((e,r)=>{const t=x.bind(null,{resolve:e,reject:r});n.push(t),s.sendMessage(...n)})},u={devtools:{network:{onRequestFinished:A(l)}},runtime:{onMessage:A(c),onMessageExternal:A(c),sendMessage:d.bind(null,"sendMessage",{minArgs:1,maxArgs:3})},tabs:{sendMessage:d.bind(null,"sendMessage",{minArgs:2,maxArgs:3})}},f={clear:{minArgs:1,maxArgs:1},get:{minArgs:1,maxArgs:1},set:{minArgs:1,maxArgs:1}};return r.privacy={network:{"*":f},services:{"*":f},websites:{"*":f}},i(e,u,r)})(chrome)})?s.apply(r,n):s)||(e.exports=t)}};const r={};function s(n){const t=r[n];if(void 0!==t)return t.exports;const a=r[n]={exports:{}};if(!(n in e)){delete r[n];const e=new Error("Cannot find module '"+n+"'");throw e.code="MODULE_NOT_FOUND",e}return e[n].call(a.exports,a,a.exports,s),a.exports}s.d=(e,r)=>{if(Array.isArray(r))for(var n=0;n<r.length;){var t=r[n++],a=r[n++];s.o(e,t)?0===a&&n++:0===a?Object.defineProperty(e,t,{enumerable:!0,value:r[n++]}):Object.defineProperty(e,t,{enumerable:!0,get:a})}else for(var t in r)s.o(r,t)&&!s.o(e,t)&&Object.defineProperty(e,t,{enumerable:!0,get:r[t]})},s.o=(e,r)=>Object.prototype.hasOwnProperty.call(e,r),s.r=e=>{Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})};let n={};return(()=>{"use strict";s.r(n),s.d(n,{default:()=>f});const e=s("./node_modules/webextension-polyfill/dist/browser-polyfill.min.js"),r="WEBEXTENSION_MESSAGES_STOP_COMMUNICATION",t="WEBEXTENSION_MESSAGES_RESUME_COMMUNICATION",a=()=>Promise.resolve(),g={},m={};function o(e,r,s,n,t){return("[object Function]"===d(n)||u(n))&&(e[r]=n),function(e,r,s,n){if(!A(s))return Promise.resolve();const{resultId:t,promise:a}=function(){const e=l();return{promise:new Promise(r=>g[e]=r),resultId:e}}();return i(e,r,t,n),a}(r,n,s,t)}async function i(r,s,n,t,a){const g={action:r,payload:s,resultId:n,tabId:t,isAnswer:a};if("chrome-extension:"===window.location.protocol||"moz-extension:"===window.location.protocol){const[r]=await e.tabs.query({active:!0,currentWindow:!0});!function(e){return window.location.href===e?.url}(r)?e.tabs.sendMessage(t||r.id,g):e.runtime.sendMessage(g)}else e.runtime.sendMessage(g)}function A(r){return e.runtime.onMessage.hasListener(m[r])}function l(){return`${Date.now()}-${Math.random()}`}function c(s,n){e.runtime.onMessage.removeListener(m[s]),n&&i(r,s)}function x(r,s){A(r)||e.runtime.onMessage.addListener(m[r]),s&&i(t,r)}function d(e){return Object.prototype.toString.call(e)}function u(e){return"[object AsyncFunction]"===d(e)}e.runtime.onMessage.addListener(e=>{e.action===r&&c(e.payload),e.action===t&&x(e.payload)});const f=function(r,s=l()){const[n,t]="[object Array]"===d(r)?[r,s]:[[r],r],A=Object.fromEntries(n.map(e=>[e,a])),f=Object.fromEntries(n.map(e=>[e,(r,s)=>o(A,e,t,r,s)]));m[t]=e=>async function(e,r={}){if(g[e.resultId])return g[e.resultId](e.payload),void delete g[e.resultId];if(e.isAnswer)return;if(r[e.action]){const s=r[e.action].bind(null,e.payload),n=u(s)?await s():s();e.resultId&&i(e.action,n,e.resultId,e.tabId,!0)}}(e,A),e.runtime.onMessage.addListener(m[t]);const b={stop:e=>c(t,e),resume:e=>x(t,e)};return Object.assign(o.bind(null,A,Object.keys(f)[0],t),{...b,$:b,...f})}})(),n=n.default,n})());
 
 /***/ },
 
@@ -3451,10 +3445,6 @@ const DEFAULT_DOWNLOAD_SETTINGS = {
     urlsInclude: "",
     sizeMin: "",
     sizeMax: "",
-    thumbnailSelector: "",
-    originalSelector: "",
-    fileNaming: "Title",
-    saveFolder: "",
     filenameLength: MAX_FILE_NAME,
 };
 const DEFAULT_SPECIAL_RULES = {
@@ -3532,7 +3522,7 @@ function removeForbiddenCharacters(str) {
     return str.replace(regexp, "_");
 }
 function isHTTPUrl(url) {
-    return url.indexOf("http") === 0;
+    return isValidUrl(url) && url.indexOf("http") === 0;
 }
 function extractExtension(url) {
     return url.split(".").slice(-1)[0].split("?")[0].split("/")[0];
@@ -3607,7 +3597,7 @@ function padZero(num) {
     return num < 10 ? `0${num}` : num;
 }
 function isIncluded(str, strings) {
-    return strings.length && strings.some((s) => str.indexOf(s) > -1);
+    return strings.length && strings.some((s) => str && str.indexOf(s) > -1);
 }
 
 __webpack_async_result__();
@@ -3736,10 +3726,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   MessagePopup: () => (/* binding */ MessagePopup)
 /* harmony export */ });
-/* harmony import */ var webextension_messages_min__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-messages/min */ "../webextension-messages/dist/webextension-messages.min.js");
-/* harmony import */ var webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_messages_min__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var webextension_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-messages */ "../webextension-messages/dist/webextension-messages.js");
+/* harmony import */ var webextension_messages__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_messages__WEBPACK_IMPORTED_MODULE_0__);
 
-const MessagePopup = webextension_messages_min__WEBPACK_IMPORTED_MODULE_0___default()([
+const MessagePopup = webextension_messages__WEBPACK_IMPORTED_MODULE_0___default()([
     "update",
     "showDownload",
     "stopDownloading",
@@ -3776,6 +3766,7 @@ __webpack_require__.r(__webpack_exports__);
 await varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().add({
     active: false,
     tabs: {},
+    galleryData: {},
 });
 await varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().addPersistent({
     saveFolder: _consts__WEBPACK_IMPORTED_MODULE_1__.EXTENSION_NAME + "/",
@@ -3783,11 +3774,11 @@ await varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().addPersistent(
     fileNaming: "Title",
     saveFolders: ["", _consts__WEBPACK_IMPORTED_MODULE_1__.EXTENSION_NAME + "/"],
     tryOriginal: false,
-    specialRules: [["", "", "", "", ""]],
+    pageRules: [["", "", "", "", ""]],
 });
 function getPageRules(url) {
-    const { specialRules, fileNaming } = varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().get();
-    for (const params of specialRules) {
+    const { pageRules, fileNaming } = varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().get();
+    for (const params of pageRules) {
         if (url.startsWith(params[0])) {
             return {
                 url: params[0],
@@ -3896,6 +3887,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   switchClickHandler: () => (/* binding */ switchClickHandler)
 /* harmony export */ });
 /* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! varstor */ "../varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_1__);
+
 
 const REDUNDANT_ELEMENTS = ["SCRIPT", "IFRAME"];
 function switchClickHandler(data) {
@@ -3913,11 +3907,12 @@ function sendImageUrl(e) {
     }
     const { thumbUrl, originalHref } = extractSrc(e.target);
     if (thumbUrl || originalHref) {
+        const { pageHref, pageTitle } = varstor__WEBPACK_IMPORTED_MODULE_1___default().get();
         _common_messages__WEBPACK_IMPORTED_MODULE_0__["default"].saveContent({
             thumbnail: {
-                title: document.title,
+                title: pageTitle || document.title,
                 url: thumbUrl,
-                href: document.location.href,
+                href: pageHref || document.location.href,
             },
             original: {
                 href: originalHref,
@@ -3949,6 +3944,7 @@ function extractSrc(el) {
     return { thumbUrl: url, originalHref };
 }
 function gatherAllThumbnails({ thumbnailSelector, }) {
+    const { pageHref, pageTitle } = varstor__WEBPACK_IMPORTED_MODULE_1___default().get();
     const imageSelector = thumbnailSelector || "[src]";
     return Array.from(document.querySelectorAll(imageSelector))
         .filter((el) => {
@@ -3959,8 +3955,8 @@ function gatherAllThumbnails({ thumbnailSelector, }) {
         return {
             thumbnail: {
                 url: img.src,
-                href: document.location.href,
-                title: document.title,
+                href: pageHref || document.location.href,
+                title: pageTitle || document.title,
             },
             original: {
                 href: a && a.href,
@@ -4070,10 +4066,10 @@ async function setupOptions () {
 }
 
 async function setupSpecialRules () {
-  const { specialRules } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
+  const { pageRules } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
   (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.emptyNode)(SPECIAL_RULES_LIST);
 
-  specialRules.forEach((params, rowIdx) => {
+  pageRules.forEach((params, rowIdx) => {
     const row = (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.createElement)("tr", "");
     
     params.forEach((value, i) => {
@@ -4095,7 +4091,7 @@ async function setupSpecialRules () {
       row.appendChild(cell);
     });
 
-    if (rowIdx !== specialRules.length - 1) {
+    if (rowIdx !== pageRules.length - 1) {
       const removeButton = (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.createElement)("button", "Remove", [
         "remove",
         "attentionButton",
@@ -4168,11 +4164,11 @@ function handleSpecialRules (e) {
 }
 
 function removeRule (index) {
-  const { specialRules } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
+  const { pageRules } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
 
-  specialRules.splice(index, 1);
+  pageRules.splice(index, 1);
 
-  _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ specialRules });
+  _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ pageRules });
 }
 
 function editFolder (folder) {
@@ -4216,7 +4212,7 @@ function saveSpecialRules () {
     newSpecialRules.push(["", "", "", "", ""]);
   }
 
-  _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ specialRules: newSpecialRules });
+  _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ pageRules: newSpecialRules });
 
   return newSpecialRules;
 }
@@ -4235,9 +4231,9 @@ function downloadSpecialRules () {
 function uploadSpecialRules (e) {
   const reader = new FileReader();
   reader.addEventListener("load", () => {
-    const specialRules = reader.result.split(_common_consts__WEBPACK_IMPORTED_MODULE_5__.DELIMITER.V).map((str) => str.split(_common_consts__WEBPACK_IMPORTED_MODULE_5__.DELIMITER.H));
-    specialRules.pop();
-    _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ specialRules });
+    const pageRules = reader.result.split(_common_consts__WEBPACK_IMPORTED_MODULE_5__.DELIMITER.V).map((str) => str.split(_common_consts__WEBPACK_IMPORTED_MODULE_5__.DELIMITER.H));
+    pageRules.pop();
+    _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ pageRules });
   });
 
   if (e.target.files.length) {
@@ -4246,9 +4242,9 @@ function uploadSpecialRules (e) {
   }
 }
 
-_common_state__WEBPACK_IMPORTED_MODULE_0__["default"].onChange(["saveFolders", "specialRules"], () => {
-  const { saveFolders, specialRules } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
-  _common_messages__WEBPACK_IMPORTED_MODULE_1__["default"].updateState({ saveFolders, specialRules });
+_common_state__WEBPACK_IMPORTED_MODULE_0__["default"].onChange(["saveFolders", "pageRules"], () => {
+  const { saveFolders, pageRules } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
+  _common_messages__WEBPACK_IMPORTED_MODULE_1__["default"].updateState({ saveFolders, pageRules });
 
   setupFoldersList();
   setupSpecialRules();

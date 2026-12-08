@@ -40,10 +40,6 @@ export const DEFAULT_DOWNLOAD_SETTINGS = {
   urlsInclude: "",
   sizeMin: "",
   sizeMax: "",
-  thumbnailSelector: "",
-  originalSelector: "",
-  fileNaming: "Title",
-  saveFolder: "",
   filenameLength: MAX_FILE_NAME,
 };
 

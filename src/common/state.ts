@@ -4,6 +4,7 @@ import { EXTENSION_NAME } from "./consts";
 await Varstor.add({
   active: false,
   tabs: {},
+  galleryData: {},
 });
 
 await Varstor.addPersistent({
@@ -12,12 +13,12 @@ await Varstor.addPersistent({
   fileNaming: "Title",
   saveFolders: ["", EXTENSION_NAME + "/"],
   tryOriginal: false,
-  specialRules: [["", "", "", "", ""]],
+  pageRules: [["", "", "", "", ""]],
 });
 
-export function getPageRules(url: string): ISpecialRule {
-  const { specialRules, fileNaming } = Varstor.get();
-  for (const params of specialRules) {
+export function getPageRules(url: string): IPageRules {
+  const { pageRules, fileNaming } = Varstor.get();
+  for (const params of pageRules) {
     if (url.startsWith(params[0])) {
       return {
         url: params[0],
@@ -30,7 +31,7 @@ export function getPageRules(url: string): ISpecialRule {
     }
   }
 
-  return {} as ISpecialRule;
+  return {} as IPageRules;
 }
 
 export function isDownloadingInProgress(id: number, boolean?: boolean) {

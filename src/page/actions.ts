@@ -1,4 +1,5 @@
 import Messages from "@common/messages";
+import Varstor from 'varstor';
 
 const REDUNDANT_ELEMENTS = ["SCRIPT", "IFRAME"];
 
@@ -27,11 +28,12 @@ function sendImageUrl(e: Event) {
 
   const { thumbUrl, originalHref } = extractSrc(e.target as HTMLMediaElement);
   if (thumbUrl || originalHref) {
+    const { pageHref, pageTitle } = Varstor.get();
     Messages.saveContent({
       thumbnail: {
-        title: document.title,
+        title: pageTitle || document.title,
         url: thumbUrl,
-        href: document.location.href,
+        href: pageHref || document.location.href,
       },
       original: {
         href: originalHref,
@@ -71,6 +73,7 @@ function extractSrc(el: HTMLMediaElement) {
 export function gatherAllThumbnails({
   thumbnailSelector,
 }: IMessageGatherAllThumbnails) {
+  const { pageHref, pageTitle } = Varstor.get();
   const imageSelector = thumbnailSelector || "[src]";
 
   return Array.from(document.querySelectorAll(imageSelector))
@@ -83,8 +86,8 @@ export function gatherAllThumbnails({
       return {
         thumbnail: {
           url: (img as HTMLMediaElement).src,
-          href: document.location.href,
-          title: document.title,
+          href: pageHref || document.location.href,
+          title: pageTitle || document.title,
         },
         original: {
           href: a && a.href,

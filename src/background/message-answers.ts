@@ -13,8 +13,8 @@ import { normalizeDownloadOptions } from "@common/helpers";
 
 Messages.saveContent(saveContent);
 Messages.updateState(async (state: IMessageNewState) => {
-  if (state["specialRules"]) {
-    await State.set({ specialRules: [] });
+  if (state["pageRules"]) {
+    await State.set({ pageRules: [] });
   }
 
   State.set(state);

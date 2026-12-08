@@ -12,7 +12,7 @@ import { SCRIPTS, FETCH_FILE_ERRORS } from "@common/consts";
 import Errors, { FetchFileErrors } from "./errors";
 
 export async function executeScript(tab: ITab, file: string) {
-  if (!isHTTPUrl(tab.url)) {
+  if (!isHTTPUrl(tab.url || tab.pendingUrl)) {
     console.error(`Tried to execute script "${file}" on non HTTP tab ${tab.url}`);
     return;
   }

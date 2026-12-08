@@ -27,7 +27,7 @@ export function removeForbiddenCharacters(str: string) {
 }
 
 export function isHTTPUrl(url: string) {
-  return url.indexOf("http") === 0;
+  return isValidUrl(url) && url.indexOf("http") === 0;
 }
 
 export function extractExtension(url: string) {
@@ -146,5 +146,5 @@ export function padZero(num: number) {
 }
 
 export function isIncluded(str: string, strings: string[]) {
-  return strings.length && strings.some((s: string) => str.indexOf(s) > -1);
+  return strings.length && strings.some((s: string) => str && str.indexOf(s) > -1);
 }

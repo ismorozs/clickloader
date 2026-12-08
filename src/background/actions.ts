@@ -1,7 +1,7 @@
 const browser = require("webextension-polyfill");
 const JSZip = require("jszip");
 
-import State, { isDownloadingInProgress, isScriptUsed } from "@common/state";
+import State, { getPageRules, isDownloadingInProgress, isScriptUsed } from "@common/state";
 import { SCRIPTS, PAGES } from "@common/consts";
 import {
   executeScript,
@@ -35,7 +35,7 @@ export async function runUserScript(currentTab?: ITab) {
     return;
   }
 
-  await Messages.switchClickHandler({ active, saveMethod });
+  await Messages.switchClickHandler({ active, saveMethod }, tab.id);
   tabs[id] = { ...tabState, active, saveMethod };
   await State.set({ tabs });
 }
@@ -191,6 +191,7 @@ export function openSettings(message: IMessageOpenSettings) {
 export async function openGalleryPage(options: IDownloadOptions) {
   const imagesTab = await getCurrentTab();
   const imagesData = options.imagesData || await gatherAllThumbnails(options, imagesTab);
+  const pageRules = getPageRules(imagesTab.url);
 
   const filteredImagesData = [] as IImageFullData[];
   const originalHrefs = {
@@ -234,7 +235,7 @@ export async function openGalleryPage(options: IDownloadOptions) {
     return;
   }
 
-  await State.set({ galleryData: { imagesData: filteredImagesData, options } });
+  await State.set({ galleryData: { imagesData: filteredImagesData, options, ...pageRules } });
 
   await browser.tabs.create({
     active: true,

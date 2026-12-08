@@ -22,6 +22,7 @@ interface HTMLElement {
 interface ITab {
   id: number;
   url: string;
+  pendingUrl: string;
   active: boolean;
   status: string;
 }
@@ -48,7 +49,7 @@ type IMessagePopupUpdateProgress = {
 
 type IMessageNewState = {
   saveFolders: string[];
-  specialRules: string[][];
+  pageRules: string[][];
 };
 
 type IMessageDownloadAllImages = {
@@ -80,6 +81,7 @@ type IPopupState = {
   isPreparingGallery?: boolean;
   asArchive?: boolean;
   typesExclude?: string;
+  pageRules?: any;
 };
 
 type IMessageUpdatePopup = IPopupState;
@@ -113,7 +115,7 @@ type IImageFullData = {
   folderPath?: string;
 };
 
-type ISpecialRule = {
+type IPageRules = {
   url: string;
   thumbnailSelector: string;
   originalSelector: string;

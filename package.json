@@ -27,9 +27,9 @@
     "style-loader": "^4.0.0",
     "ts-loader": "9.6.2",
     "typescript": "6.0.3",
-    "varstor": "file:../varstor",
+    "varstor": "0.6.66",
     "webextension-contextmenu": "0.0.34",
-    "webextension-messages": "file:../webextension-messages",
+    "webextension-messages": "1.9.9",
     "webextension-polyfill": "0.12.0",
     "webpack": "5.108.4",
     "webpack-cli": "7.2.1"

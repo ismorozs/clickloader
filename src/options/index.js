@@ -38,10 +38,10 @@ async function setupOptions () {
 }
 
 async function setupSpecialRules () {
-  const { specialRules } = State.get();
+  const { pageRules } = State.get();
   emptyNode(SPECIAL_RULES_LIST);
 
-  specialRules.forEach((params, rowIdx) => {
+  pageRules.forEach((params, rowIdx) => {
     const row = createElement("tr", "");
     
     params.forEach((value, i) => {
@@ -63,7 +63,7 @@ async function setupSpecialRules () {
       row.appendChild(cell);
     });
 
-    if (rowIdx !== specialRules.length - 1) {
+    if (rowIdx !== pageRules.length - 1) {
       const removeButton = createElement("button", "Remove", [
         "remove",
         "attentionButton",
@@ -136,11 +136,11 @@ function handleSpecialRules (e) {
 }
 
 function removeRule (index) {
-  const { specialRules } = State.get();
+  const { pageRules } = State.get();
 
-  specialRules.splice(index, 1);
+  pageRules.splice(index, 1);
 
-  State.set({ specialRules });
+  State.set({ pageRules });
 }
 
 function editFolder (folder) {
@@ -184,7 +184,7 @@ function saveSpecialRules () {
     newSpecialRules.push(["", "", "", "", ""]);
   }
 
-  State.set({ specialRules: newSpecialRules });
+  State.set({ pageRules: newSpecialRules });
 
   return newSpecialRules;
 }
@@ -203,9 +203,9 @@ function downloadSpecialRules () {
 function uploadSpecialRules (e) {
   const reader = new FileReader();
   reader.addEventListener("load", () => {
-    const specialRules = reader.result.split(DELIMITER.V).map((str) => str.split(DELIMITER.H));
-    specialRules.pop();
-    State.set({ specialRules });
+    const pageRules = reader.result.split(DELIMITER.V).map((str) => str.split(DELIMITER.H));
+    pageRules.pop();
+    State.set({ pageRules });
   });
 
   if (e.target.files.length) {
@@ -214,9 +214,9 @@ function uploadSpecialRules (e) {
   }
 }
 
-State.onChange(["saveFolders", "specialRules"], () => {
-  const { saveFolders, specialRules } = State.get();
-  Messages.updateState({ saveFolders, specialRules });
+State.onChange(["saveFolders", "pageRules"], () => {
+  const { saveFolders, pageRules } = State.get();
+  Messages.updateState({ saveFolders, pageRules });
 
   setupFoldersList();
   setupSpecialRules();
