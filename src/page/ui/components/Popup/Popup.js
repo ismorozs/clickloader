@@ -177,9 +177,11 @@ export default create(
       Varstor.set({ thumbnailSelector: e.target.value }),
     saveFolder_keyup: (e) => Varstor.set({ saveFolder: e.target.value }),
     find_click: (e, { get }) => {
+      const { options, imagesData } = Varstor.get();
       MessagePopup.openGalleryPage({
         ...get(),
-        imagesData: Varstor.get().imagesData,
+        options,
+        imagesData,
       });
       closePopup();
     },

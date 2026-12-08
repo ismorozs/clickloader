@@ -148,3 +148,13 @@ export function padZero(num: number) {
 export function isIncluded(str: string, strings: string[]) {
   return strings.length && strings.some((s: string) => str && str.indexOf(s) > -1);
 }
+
+export function combine (newObj: Record<string, any>, prevObj: Record<string, any> = {}) {
+  for (const [key, value] of Object.entries(newObj)) {
+    if (Array.isArray(value)) {
+      newObj[key] = [...newObj[key], ...prevObj?.[key]];
+    }
+  }
+
+  return newObj;
+}

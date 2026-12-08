@@ -166,4 +166,5 @@ type IDownloadOptions = {
   saveFolder?: string;
   filenameLength?: number;
   imagesData?: IImageFullData;
+  options?: IDownloadOptions;
 };

@@ -3476,6 +3476,7 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DOWNLOAD_SETTINGS_NORMALIZE_FN: () => (/* binding */ DOWNLOAD_SETTINGS_NORMALIZE_FN),
+/* harmony export */   combine: () => (/* binding */ combine),
 /* harmony export */   createSafeFolderName: () => (/* binding */ createSafeFolderName),
 /* harmony export */   downloadOptionSplit: () => (/* binding */ downloadOptionSplit),
 /* harmony export */   downloadOptionToMaxNumber: () => (/* binding */ downloadOptionToMaxNumber),
@@ -3598,6 +3599,14 @@ function padZero(num) {
 }
 function isIncluded(str, strings) {
     return strings.length && strings.some((s) => str && str.indexOf(s) > -1);
+}
+function combine(newObj, prevObj = {}) {
+    for (const [key, value] of Object.entries(newObj)) {
+        if (Array.isArray(value)) {
+            newObj[key] = [...newObj[key], ...prevObj?.[key]];
+        }
+    }
+    return newObj;
 }
 
 __webpack_async_result__();
@@ -3778,9 +3787,11 @@ await varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().addPersistent(
 });
 function getPageRules(url) {
     const { pageRules, fileNaming } = varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().get();
+    let pagesRules;
     for (const params of pageRules) {
+        console.log(url, params);
         if (url.startsWith(params[0])) {
-            return {
+            pagesRules = {
                 url: params[0],
                 thumbnailSelector: params[1],
                 originalSelector: params[2],
@@ -3788,9 +3799,10 @@ function getPageRules(url) {
                 saveFolder: params[4],
                 isFocusOnTabRequired: params[5],
             };
+            break;
         }
     }
-    return {};
+    return pagesRules?.url?.length ? pagesRules : {};
 }
 function isDownloadingInProgress(id, boolean) {
     return tabState(id, "isDownloadingInProgress", boolean);
@@ -4581,9 +4593,11 @@ function closeSettings() {
       varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ thumbnailSelector: e.target.value }),
     saveFolder_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ saveFolder: e.target.value }),
     find_click: (e, { get }) => {
+      const { options, imagesData } = varstor__WEBPACK_IMPORTED_MODULE_0___default().get();
       _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.openGalleryPage({
         ...get(),
-        imagesData: varstor__WEBPACK_IMPORTED_MODULE_0___default().get().imagesData,
+        options,
+        imagesData,
       });
       closePopup();
     },

@@ -114,20 +114,13 @@ function changeSaveNaming(fileNaming: string) {
 
 async function openPagePictures() {
   const currentTab = await getCurrentTab();
-  let pageRules = getPageRules(currentTab.url);
-  if (!pageRules.url) {
-    pageRules = {} as IPageRules;
-  }
+  const pageRules = getPageRules(currentTab.url);
 
   updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparingGallery: true, log: [], ...pageRules }, currentTab);
 }
 
 async function downloadAll() {
   const currentTab = await getCurrentTab();
-  let pageRules = getPageRules(currentTab.url);
-  if (!pageRules.url) {
-    pageRules = {} as IPageRules;
-  }
-
+  const pageRules = getPageRules(currentTab.url);
   updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparingDownload: true, log: [], ...pageRules }, currentTab);
 }

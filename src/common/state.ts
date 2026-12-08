@@ -18,9 +18,11 @@ await Varstor.addPersistent({
 
 export function getPageRules(url: string): IPageRules {
   const { pageRules, fileNaming } = Varstor.get();
+  let pagesRules;
   for (const params of pageRules) {
+    console.log(url, params);
     if (url.startsWith(params[0])) {
-      return {
+      pagesRules = {
         url: params[0],
         thumbnailSelector: params[1],
         originalSelector: params[2],
@@ -28,10 +30,11 @@ export function getPageRules(url: string): IPageRules {
         saveFolder: params[4],
         isFocusOnTabRequired: params[5],
       };
+      break;
     }
   }
 
-  return {} as IPageRules;
+  return pagesRules?.url?.length ? pagesRules : {} as IPageRules;
 }
 
 export function isDownloadingInProgress(id: number, boolean?: boolean) {

@@ -1,7 +1,11 @@
 const browser = require("webextension-polyfill");
 const JSZip = require("jszip");
 
-import State, { getPageRules, isDownloadingInProgress, isScriptUsed } from "@common/state";
+import State, {
+  getPageRules,
+  isDownloadingInProgress,
+  isScriptUsed,
+} from "@common/state";
 import { SCRIPTS, PAGES } from "@common/consts";
 import {
   executeScript,
@@ -15,6 +19,7 @@ import {
 import Errors, { FetchFileErrors } from "./errors";
 import Messages from "@common/messages";
 import { updatePopup, updatePopupLog } from "./messages";
+import { combine } from "@common/helpers";
 
 export async function runUserScript(currentTab?: ITab) {
   const { active, saveMethod, tabs } = State.get();
@@ -31,7 +36,11 @@ export async function runUserScript(currentTab?: ITab) {
     isScriptUsed(id, SCRIPTS.PAGE, true);
   }
 
-  if (tabState && tabState.active === active && tabState.saveMethod === saveMethod) {
+  if (
+    tabState &&
+    tabState.active === active &&
+    tabState.saveMethod === saveMethod
+  ) {
     return;
   }
 
@@ -63,7 +72,8 @@ export async function saveContent(
 
 export async function downloadAllOriginalImages(options: IDownloadOptions) {
   const tab = await getCurrentTab();
-  const imagesData = options.imagesData || await gatherAllThumbnails(options, tab);
+  const imagesData =
+    options.imagesData || (await gatherAllThumbnails(options, tab));
 
   if (!imagesData.length) {
     updatePopupLog({ ...Errors.noThumbnails(tab, options) });
@@ -190,8 +200,11 @@ export function openSettings(message: IMessageOpenSettings) {
 
 export async function openGalleryPage(options: IDownloadOptions) {
   const imagesTab = await getCurrentTab();
-  const imagesData = options.imagesData || await gatherAllThumbnails(options, imagesTab);
-  const pageRules = getPageRules(imagesTab.url);
+  const imagesData =
+    options.imagesData || (await gatherAllThumbnails(options, imagesTab));
+  const pageRules = getPageRules(imagesData[0].thumbnail.href);
+  const previousOptions = options.options;
+  delete options.options;
 
   const filteredImagesData = [] as IImageFullData[];
   const originalHrefs = {
@@ -235,7 +248,15 @@ export async function openGalleryPage(options: IDownloadOptions) {
     return;
   }
 
-  await State.set({ galleryData: { imagesData: filteredImagesData, options, ...pageRules } });
+  // const combinedOptions = combine(options, previousOptions!);
+  await State.set({
+    galleryData: {
+      imagesData: filteredImagesData,
+      // options: combinedOptions,
+      options,
+      ...pageRules,
+    },
+  });
 
   await browser.tabs.create({
     active: true,

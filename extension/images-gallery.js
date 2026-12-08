@@ -3476,6 +3476,7 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DOWNLOAD_SETTINGS_NORMALIZE_FN: () => (/* binding */ DOWNLOAD_SETTINGS_NORMALIZE_FN),
+/* harmony export */   combine: () => (/* binding */ combine),
 /* harmony export */   createSafeFolderName: () => (/* binding */ createSafeFolderName),
 /* harmony export */   downloadOptionSplit: () => (/* binding */ downloadOptionSplit),
 /* harmony export */   downloadOptionToMaxNumber: () => (/* binding */ downloadOptionToMaxNumber),
@@ -3599,6 +3600,14 @@ function padZero(num) {
 function isIncluded(str, strings) {
     return strings.length && strings.some((s) => str && str.indexOf(s) > -1);
 }
+function combine(newObj, prevObj = {}) {
+    for (const [key, value] of Object.entries(newObj)) {
+        if (Array.isArray(value)) {
+            newObj[key] = [...newObj[key], ...prevObj?.[key]];
+        }
+    }
+    return newObj;
+}
 
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } });
@@ -3694,9 +3703,11 @@ await varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().addPersistent(
 });
 function getPageRules(url) {
     const { pageRules, fileNaming } = varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().get();
+    let pagesRules;
     for (const params of pageRules) {
+        console.log(url, params);
         if (url.startsWith(params[0])) {
-            return {
+            pagesRules = {
                 url: params[0],
                 thumbnailSelector: params[1],
                 originalSelector: params[2],
@@ -3704,9 +3715,10 @@ function getPageRules(url) {
                 saveFolder: params[4],
                 isFocusOnTabRequired: params[5],
             };
+            break;
         }
     }
-    return {};
+    return pagesRules?.url?.length ? pagesRules : {};
 }
 function isDownloadingInProgress(id, boolean) {
     return tabState(id, "isDownloadingInProgress", boolean);
@@ -4103,33 +4115,41 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
-/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "../varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
+/* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
 
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (simple_els__WEBPACK_IMPORTED_MODULE_0___default()(
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
   `
   <div .card>
-    <span @num></span>
     <div .container>
+      
       <a @link target="_blank">
         <img @image />
       </a>
-      <p .url-container>
-        <a @thumbnail-link target="_blank" >Thumbnail url</a>
-        <span @url .full-url></span>
-      </p>
-      <p .url-container>
-        <a @original-link target="_blank" >Link</a>
-        <span @href .full-url></span>
-      </p>
+      <button @download></button>
     </div>
+    <div .url-containers>
+      <span @num></span>
+        <p .url-container>
+          <a @thumbnail-link target="_blank" >Thumbnail image</a>
+          <span @url .full-url></span>
+        </p>/<p .url-container>
+          <a @original-link target="_blank" >link</a>
+          <span @href .full-url></span>
+        </p>
+      </div>
   </div>  
 `,
   {
     url_text: (url) => url,
     href_text: (href) => (href ? href : "None"),
-    num_text: (num) => `${num}.`,
+    num_text: (num) => `${num + 1}.`,
     link_attrs: (href) => ({ href }),
     image_attrs: (url) => ({
       src: url,
@@ -4137,15 +4157,21 @@ __webpack_require__.r(__webpack_exports__);
     }),
     originalLink_attrs: (href) => ({ href }),
     thumbnailLink_attrs: (url) => ({ href: url }),
+    download_click: (e, { get }) => {
+      const { imagesData } = varstor__WEBPACK_IMPORTED_MODULE_0___default()();
+      const { num } = get();
+      console.log(imagesData[num]);
+      _common_messages__WEBPACK_IMPORTED_MODULE_2__["default"].saveContent(imagesData[num]);
+    },
   },
   `
     .card {
       display: flex;
       align-items: top;
+      flex-direction: column;
       position: relative;
       margin-left: 20px;
       margin-bottom: 20px;
-      max-width: 220px;
       gap: 5px;
     }
 
@@ -4156,8 +4182,14 @@ __webpack_require__.r(__webpack_exports__);
 
     .container {
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      align-items: top;
+      gap: 4px;
+      position: relative;
+    }
+
+    .url-containers {
+      display: flex;
+      justify-content: center;
     }
 
     .url-container {
@@ -4183,6 +4215,25 @@ __webpack_require__.r(__webpack_exports__);
 
     .url-container:hover .full-url {
       display: block;
+    }
+
+    .download {
+      cursor: pointer;
+      text-align: center;
+      width: 32px;
+      height: 32px;
+      background: url(/icons/32.png) no-repeat;
+      border: none;
+      opacity: 0.7;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: opacity ease 200ms;
+      position: absolute;
+    }
+    
+    .download:hover {
+      opacity: 0.9;
     }
   `,
 ));
@@ -4515,9 +4566,11 @@ function closeSettings() {
       varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ thumbnailSelector: e.target.value }),
     saveFolder_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ saveFolder: e.target.value }),
     find_click: (e, { get }) => {
+      const { options, imagesData } = varstor__WEBPACK_IMPORTED_MODULE_0___default().get();
       _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.openGalleryPage({
         ...get(),
-        imagesData: varstor__WEBPACK_IMPORTED_MODULE_0___default().get().imagesData,
+        options,
+        imagesData,
       });
       closePopup();
     },

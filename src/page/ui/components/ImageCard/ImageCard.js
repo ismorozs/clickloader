@@ -1,28 +1,33 @@
+import Varstor from 'varstor';
 import create from 'simple-els';
+import Messages from '@common/messages';
 
 export default create(
   `
   <div .card>
-    <span @num></span>
     <div .container>
+      
       <a @link target="_blank">
         <img @image />
       </a>
-      <p .url-container>
-        <a @thumbnail-link target="_blank" >Thumbnail url</a>
-        <span @url .full-url></span>
-      </p>
-      <p .url-container>
-        <a @original-link target="_blank" >Link</a>
-        <span @href .full-url></span>
-      </p>
+      <button @download></button>
     </div>
+    <div .url-containers>
+      <span @num></span>
+        <p .url-container>
+          <a @thumbnail-link target="_blank" >Thumbnail image</a>
+          <span @url .full-url></span>
+        </p>/<p .url-container>
+          <a @original-link target="_blank" >link</a>
+          <span @href .full-url></span>
+        </p>
+      </div>
   </div>  
 `,
   {
     url_text: (url) => url,
     href_text: (href) => (href ? href : "None"),
-    num_text: (num) => `${num}.`,
+    num_text: (num) => `${num + 1}.`,
     link_attrs: (href) => ({ href }),
     image_attrs: (url) => ({
       src: url,
@@ -30,15 +35,21 @@ export default create(
     }),
     originalLink_attrs: (href) => ({ href }),
     thumbnailLink_attrs: (url) => ({ href: url }),
+    download_click: (e, { get }) => {
+      const { imagesData } = Varstor();
+      const { num } = get();
+      console.log(imagesData[num]);
+      Messages.saveContent(imagesData[num]);
+    },
   },
   `
     .card {
       display: flex;
       align-items: top;
+      flex-direction: column;
       position: relative;
       margin-left: 20px;
       margin-bottom: 20px;
-      max-width: 220px;
       gap: 5px;
     }
 
@@ -49,8 +60,14 @@ export default create(
 
     .container {
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      align-items: top;
+      gap: 4px;
+      position: relative;
+    }
+
+    .url-containers {
+      display: flex;
+      justify-content: center;
     }
 
     .url-container {
@@ -76,6 +93,25 @@ export default create(
 
     .url-container:hover .full-url {
       display: block;
+    }
+
+    .download {
+      cursor: pointer;
+      text-align: center;
+      width: 32px;
+      height: 32px;
+      background: url(/icons/32.png) no-repeat;
+      border: none;
+      opacity: 0.7;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: opacity ease 200ms;
+      position: absolute;
+    }
+    
+    .download:hover {
+      opacity: 0.9;
     }
   `,
 );

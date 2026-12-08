@@ -144,7 +144,11 @@ export async function updateAllOriginalUrls(
 ) {
   isDownloadingInProgress(tab.id, true);
 
-  for (let i = 0; i < imagesData.length; i++) {
+  for (
+    let i = options.positionFrom! - 1;
+    i < imagesData.length && i !== options.positionTo;
+    i++
+  ) {
     const { original } = imagesData[i];
     if (!original.url && isDownloadingInProgress(tab.id)) {
       await updatePopup(
