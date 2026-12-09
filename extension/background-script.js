@@ -617,10 +617,7 @@ normalizeFolders();
 (0,_background_context_menu__WEBPACK_IMPORTED_MODULE_2__.setupContextMenu)();
 async function onTabActivated() {
     const tab = await (0,_background_helpers__WEBPACK_IMPORTED_MODULE_4__.getCurrentTab)();
-    const pageRule = (0,_common_state__WEBPACK_IMPORTED_MODULE_0__.getPageSettings)(tab.url);
-    if (pageRule.fileNaming || pageRule.saveFolder) {
-        await (0,_background_context_menu__WEBPACK_IMPORTED_MODULE_2__.setupContextMenu)(tab);
-    }
+    await (0,_background_context_menu__WEBPACK_IMPORTED_MODULE_2__.setupContextMenu)(tab);
     await (0,_background_actions__WEBPACK_IMPORTED_MODULE_1__.runUserScript)(tab);
 }
 async function onTabUpdated(tabId, changeInfo, tab) {
@@ -880,7 +877,7 @@ const TITLE = {
     NAMING_SUBMENU: (currentNaming) => `Save naming: ${currentNaming}`,
     DOWNLOAD_ALL_SUBMENU: "Download all from the page",
     TRY_DOWNLOAD_ORIGINAL: (isTryOriginal) => `Try download original ${isTryOriginal ? "(+)" : ""}`,
-    SHOW_PICTURES_GALERY: "Show pictures in a separate page",
+    SHOW_PICTURES_GALERY: "View images on a separate tab",
     SETTINGS: "Settings",
 };
 function separator(str) {
@@ -981,25 +978,27 @@ function noOriginalText(imageData) {
     ];
 }
 function notMediaTip(imageData) {
-    return [
-        `The thumbnail link most likely points to a full HTML page. Try setting a CSS selector for an original image for that page`,
-    ];
+    return `The thumbnail link most likely points to a full HTML page. Try setting a CSS selector for an original image for that page`;
 }
 function wrongSelectorTip(imageData) {
-    return [
-        `Could not find a media element matching the provided CSS selector "${imageData.original.selector}" on the page`,
-    ];
+    return `Could not find a media element matching the provided CSS selector "${imageData.original.selector}" on the page`;
 }
 function noOriginalNotMedia(imageData) {
     return {
         text: noOriginalText(imageData),
-        subtext: notMediaTip(imageData),
+        subtext: { text: notMediaTip(imageData), link: _common_consts__WEBPACK_IMPORTED_MODULE_0__.PAGES.SETTINGS },
     };
 }
 function noOriginalWrongSelector(imageData) {
     return {
         text: noOriginalText(imageData),
-        subtext: wrongSelectorTip(imageData),
+        subtext: { text: wrongSelectorTip(imageData), link: _common_consts__WEBPACK_IMPORTED_MODULE_0__.PAGES.SETTINGS },
+    };
+}
+function notUsualThumbnail(url) {
+    return {
+        text: [`Seems like the thumbnail "${url}" cannot be downloaded because it has an unusual type`],
+        subtext: { text: `To overcome this issue, try opening all pictures of the page in a separate tab`, link: _common_consts__WEBPACK_IMPORTED_MODULE_0__.PAGES.IMAGES_GALLERY }
     };
 }
 function noThumbnails(tab, { thumbnailSelector }) {
@@ -1010,7 +1009,7 @@ function noThumbnails(tab, { thumbnailSelector }) {
             tab.url,
             `Could not find thumbnails matching the provided CSS selector "${thumbnailSelectorText}" on the page`,
         ],
-        subtext: [`Try setting a CSS selector for a thumbnail for this page`],
+        subtext: { text: `Try setting a CSS selector for a thumbnail for this page`, link: _common_consts__WEBPACK_IMPORTED_MODULE_0__.PAGES.SETTINGS },
     };
 }
 function galleryFromExtension() {
@@ -1073,6 +1072,7 @@ function generalFetchError({ url }, options, orderedNumber) {
     generalFetchError,
     notValidUrl,
     galleryFromExtension,
+    notUsualThumbnail
 });
 const FetchFileErrors = {
     [_common_consts__WEBPACK_IMPORTED_MODULE_0__.FETCH_FILE_ERRORS.SIZE]: notValidSize,
@@ -1158,6 +1158,10 @@ async function fetchContent(data, tab, options, orderedNumber) {
         catch (e) {
             (0,_messages__WEBPACK_IMPORTED_MODULE_2__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_5__["default"].noOriginalNotMedia(data) }, tab);
             data.downloadUrl = data.thumbnail.url;
+            if (!data.thumbnail.url) {
+                (0,_messages__WEBPACK_IMPORTED_MODULE_2__.updatePopupLog)({ ..._errors__WEBPACK_IMPORTED_MODULE_5__["default"].notUsualThumbnail(data.thumbnail.url) }, tab);
+                throw Error;
+            }
             response = await fetch(data.downloadUrl);
             file = await response.clone().blob();
         }
@@ -1309,6 +1313,7 @@ _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.stopDownloading
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.showDownload(_actions__WEBPACK_IMPORTED_MODULE_3__.showDownload);
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openDownload(_actions__WEBPACK_IMPORTED_MODULE_3__.openDownload);
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openSettings(_actions__WEBPACK_IMPORTED_MODULE_3__.openSettings);
+_common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openGalleryPage(_actions__WEBPACK_IMPORTED_MODULE_3__.openGalleryPage);
 _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.downloadAllOriginalImages((message) => {
     (0,_actions__WEBPACK_IMPORTED_MODULE_3__.downloadAllOriginalImages)((0,_common_helpers__WEBPACK_IMPORTED_MODULE_4__.normalizeDownloadOptions)(message));
 });

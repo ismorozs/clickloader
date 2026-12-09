@@ -14,8 +14,8 @@ export default create(
     <div .href>URL: <span @href></span></div>
 
     <div .option .url-filters>
-      ${input("thumbnail-urls-exclude", { placeholder: "comma separated parts of thumbnail image URL", label: "Thumbnail URL exclude: " })}
-      ${input("thumbnail-Urls-include", { placeholder: "comma separated parts of thumbnail image URL", label: "include: " })}
+      ${input("thumbnail-urls-exclude", { placeholder: "comma separated parts of thumbnail URL", label: "Thumbnail URL exclude: " })}
+      ${input("thumbnail-Urls-include", { placeholder: "comma separated parts of thumbnail URL", label: "include: " })}
     </div>
     <div .option .link-filters>
       ${input("original-href-exclude", { placeholder: "comma separated parts of thumbnail link", label: "link exclude: " })}
@@ -170,7 +170,7 @@ export default create(
       margin: 0;
       font: inherit;
       color: inherit;
-      width: 390px;
+      width: 370px;
     }
 
     .option-input input:focus {

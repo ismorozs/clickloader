@@ -10,14 +10,10 @@ export async function updatePopupLog(
     text,
     subtext,
     downloadId,
-  }: {
-    text: string[];
-    subtext?: string[];
-    downloadId?: number;
-  },
+  }: IPopupLogItem,
   downloadTab?: ITab,
 ) {
-  text[0] = `${formatTime(Date.now())} - ${text[0]}`;
+  text![0] = `${formatTime(Date.now())} - ${text![0]}`;
   await updatePopup(
     {
       log: [{ text, subtext, downloadId, timestamp: Date.now() }],

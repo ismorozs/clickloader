@@ -1,4 +1,4 @@
-import { FETCH_FILE_ERRORS } from "@common/consts";
+import { FETCH_FILE_ERRORS, PAGES } from "@common/consts";
 
 function noOriginalText(imageData: IImageFullData) {
   return [
@@ -10,28 +10,31 @@ function noOriginalText(imageData: IImageFullData) {
 }
 
 function notMediaTip(imageData: IImageFullData) {
-  return [
-    `The thumbnail link most likely points to a full HTML page. Try setting a CSS selector for an original image for that page`,
-  ];
+  return`The thumbnail link most likely points to a full HTML page. Try setting a CSS selector for an original image for that page`;
 }
 
 function wrongSelectorTip(imageData: IImageFullData) {
-  return [
-    `Could not find a media element matching the provided CSS selector "${imageData.original.selector}" on the page`,
-  ];
+  return `Could not find a media element matching the provided CSS selector "${imageData.original.selector}" on the page`;
 }
 
 function noOriginalNotMedia(imageData: IImageFullData) {
   return {
     text: noOriginalText(imageData),
-    subtext: notMediaTip(imageData),
+    subtext: { text: notMediaTip(imageData), link: PAGES.SETTINGS },
   };
 }
 
 function noOriginalWrongSelector(imageData: IImageFullData) {
   return {
     text: noOriginalText(imageData),
-    subtext: wrongSelectorTip(imageData),
+    subtext: { text: wrongSelectorTip(imageData), link: PAGES.SETTINGS },
+  };
+}
+
+function notUsualThumbnail(url: string) {
+  return {
+    text: [`Seems like the thumbnail "${url}" cannot be downloaded because it has an unusual type`],
+    subtext: { text: `To overcome this issue, try opening all pictures of the page in a separate tab`, link: PAGES.IMAGES_GALLERY }
   };
 }
 
@@ -43,7 +46,7 @@ function noThumbnails(tab: ITab, { thumbnailSelector }: IDownloadOptions) {
       tab.url,
       `Could not find thumbnails matching the provided CSS selector "${thumbnailSelectorText}" on the page`,
     ],
-    subtext: [`Try setting a CSS selector for a thumbnail for this page`],
+    subtext: { text: `Try setting a CSS selector for a thumbnail for this page`, link: PAGES.SETTINGS },
   };
 }
 
@@ -130,6 +133,7 @@ export default {
   generalFetchError,
   notValidUrl,
   galleryFromExtension,
+  notUsualThumbnail
 };
 
 export const FetchFileErrors = {

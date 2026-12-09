@@ -66,7 +66,7 @@ type IMessageShowDownload = {
 type IPopupLogItem = {
   downloadId?: number;
   text?: string[];
-  subtext?: string[];
+  subtext?: { text: string, link: string };
   timestamp?: number;
 };
 

@@ -1,6 +1,7 @@
 import create from "simple-els";
 import { MessagePopup } from "@common/messages/popup";
 import { isHTTPUrl } from "@common/helpers";
+import { PAGES } from "@common/consts";
 
 export default create(
   `
@@ -31,12 +32,12 @@ export default create(
       }
     },
     bullet_class: (downloadId) => (downloadId ? ["checkmark"] : ["circle"]),
-    subtext_html: (subtext) =>
-      subtext
-        ? subtext.map((text) => `<span>${text}</span>`).join("</br>")
-        : "",
+    subtext_html: (subtext) => subtext ? `<span>${subtext.text}</span>` : "",
     subtext_style: (subtext) => ({ display: subtext ? "block" : "none" }),
-    subtext_click: () => MessagePopup.openSettings(),
+    subtext_click: (subtext) =>
+      subtext.link === PAGES.SETTINGS
+        ? MessagePopup.openSettings()
+        : MessagePopup.openGalleryPage(),
   },
   `.item {
       padding: 5px;

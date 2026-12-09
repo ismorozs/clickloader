@@ -78,6 +78,7 @@ export default create(
     .url-container {
       position: relative;
       margin: 0px 5px;
+      padding-bottom: 4px;
     }
 
     .full-url {

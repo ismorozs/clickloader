@@ -61,6 +61,10 @@ export async function fetchContent(
     } catch (e) {
       updatePopupLog({ ...Errors.noOriginalNotMedia(data) }, tab);
       data.downloadUrl = data.thumbnail.url;
+      if (!data.thumbnail.url) {
+        updatePopupLog({ ...Errors.notUsualThumbnail(data.thumbnail.url) }, tab);
+        throw Error;
+      }
       response = await fetch(data.downloadUrl);
       file = await response.clone().blob();
     }

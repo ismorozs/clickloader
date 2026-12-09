@@ -29,7 +29,7 @@ const TITLE = {
   DOWNLOAD_ALL_SUBMENU: "Download all from the page",
   TRY_DOWNLOAD_ORIGINAL: (isTryOriginal: boolean) =>
     `Try download original ${isTryOriginal ? "(+)" : ""}`,
-  SHOW_PICTURES_GALERY: "Show pictures in a separate page",
+  SHOW_PICTURES_GALERY: "View images on a separate tab",
   SETTINGS: "Settings",
 };
 

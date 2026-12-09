@@ -3178,8 +3178,8 @@ __webpack_require__.r(__webpack_exports__);
     <div .href>URL: <span @href></span></div>
 
     <div .option .url-filters>
-      ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("thumbnail-urls-exclude", { placeholder: "comma separated parts of thumbnail image URL", label: "Thumbnail URL exclude: " })}
-      ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("thumbnail-Urls-include", { placeholder: "comma separated parts of thumbnail image URL", label: "include: " })}
+      ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("thumbnail-urls-exclude", { placeholder: "comma separated parts of thumbnail URL", label: "Thumbnail URL exclude: " })}
+      ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("thumbnail-Urls-include", { placeholder: "comma separated parts of thumbnail URL", label: "include: " })}
     </div>
     <div .option .link-filters>
       ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("original-href-exclude", { placeholder: "comma separated parts of thumbnail link", label: "link exclude: " })}
@@ -3334,7 +3334,7 @@ __webpack_require__.r(__webpack_exports__);
       margin: 0;
       font: inherit;
       color: inherit;
-      width: 390px;
+      width: 370px;
     }
 
     .option-input input:focus {
@@ -3447,6 +3447,7 @@ __webpack_require__.r(__webpack_exports__);
     .url-container {
       position: relative;
       margin: 0px 5px;
+      padding-bottom: 4px;
     }
 
     .full-url {
@@ -3504,6 +3505,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
+/* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
+
 
 
 
@@ -3537,12 +3540,12 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     bullet_class: (downloadId) => (downloadId ? ["checkmark"] : ["circle"]),
-    subtext_html: (subtext) =>
-      subtext
-        ? subtext.map((text) => `<span>${text}</span>`).join("</br>")
-        : "",
+    subtext_html: (subtext) => subtext ? `<span>${subtext.text}</span>` : "",
     subtext_style: (subtext) => ({ display: subtext ? "block" : "none" }),
-    subtext_click: () => _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openSettings(),
+    subtext_click: (subtext) =>
+      subtext.link === _common_consts__WEBPACK_IMPORTED_MODULE_3__.PAGES.SETTINGS
+        ? _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openSettings()
+        : _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.openGalleryPage(),
   },
   `.item {
       padding: 5px;
