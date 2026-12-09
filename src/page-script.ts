@@ -1,6 +1,6 @@
 import Varstor from "varstor";
 import { MessagePopup } from "@common/messages/popup";
-import Popup from "@page/ui/components/Popup/Popup";
+import Popup from "@page/components/Popup/Popup";
 import {
   DEFAULT_DOWNLOAD_SETTINGS,
   DEFAULT_PAGE_SETTINGS,

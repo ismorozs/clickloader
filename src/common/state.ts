@@ -8,10 +8,10 @@ await Varstor.add({
 });
 
 await Varstor.addPersistent({
-  saveFolder: EXTENSION_NAME + "/",
+  saveFolder: EXTENSION_NAME,
   saveMethod: "contextmenu",
   fileNaming: "Title",
-  saveFolders: ["", EXTENSION_NAME + "/"],
+  saveFolders: ["", EXTENSION_NAME],
   tryOriginal: false,
   pageRules: [["", "", "", "", ""]],
 });

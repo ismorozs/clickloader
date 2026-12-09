@@ -17,7 +17,7 @@ import {
 } from "./helpers";
 import Errors, { FetchFileErrors } from "./errors";
 import Messages from "@common/messages";
-import { checkFileForErrors } from "@common/helpers";
+import { checkFileForErrors, isBackgroundTab } from "@common/helpers";
 import { updatePopup, updatePopupLog } from "./messages";
 
 export async function runUserScript(currentTab?: ITab) {
@@ -200,6 +200,11 @@ export async function openGalleryPage() {
   const imagesTab = await getCurrentTab();
   const pageSettings = getPageSettings(imagesTab.url);
   const imagesData = await gatherAllThumbnails(pageSettings, imagesTab);
+
+  if (isBackgroundTab(imagesTab)) {
+    updatePopupLog({ ...Errors.galleryFromExtension() });
+    return;
+  }
 
   if (!imagesData.length) {
     updatePopupLog({ ...Errors.noThumbnails(imagesTab, pageSettings) });

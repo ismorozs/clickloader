@@ -1,6 +1,6 @@
 .container {
   font-family:
-    Open sans,
+    "Open sans",
     sans-serif;
   color: black;
   z-index: 9999;
@@ -161,10 +161,6 @@
   font: inherit;
   color: inherit;
   width: 100px;
-}
-
-.option-input select {
-  border-bottom: none;
 }
 
 .starting-number .prefix {

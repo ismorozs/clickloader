@@ -146,6 +146,7 @@ export function isBackgroundTab(tab: ITab) {
     tab?.url?.startsWith("chrome-extension:") ||
     tab?.pendingUrl?.startsWith("chrome-extension:") ||
     tab?.url?.startsWith("moz-extension:") ||
-    tab?.pendingUrl?.startsWith("moz-extension:")
+    tab?.pendingUrl?.startsWith("moz-extension:") ||
+    tab?.url.startsWith("about:blank")
   );
 }

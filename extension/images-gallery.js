@@ -954,14 +954,13 @@ function updateDependencies(key, state, realChanges, changes) {
 function updateComponentAfterChange(state, realChanges) {
     (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.forEach)(realChanges, (name, change) => {
         const binding = state.bindings[name];
-        const { el, isParent } = binding;
-        if (isParent) {
+        if (binding?.isParent) {
             const { newValue, prevValue } = change[_consts__WEBPACK_IMPORTED_MODULE_2__.UTIL_KEYS.VALUE];
             updateChildrenList(binding, newValue, prevValue);
             binding.isRendered = true;
             return;
         }
-        (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.forEach)(change, (type, value) => !value.isSame && (0,_html__WEBPACK_IMPORTED_MODULE_0__.applyToMarkup)(el, type, value.newValue));
+        (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.forEach)(change, (type, value) => !value.isSame && (0,_html__WEBPACK_IMPORTED_MODULE_0__.applyToMarkup)(binding?.el, type, value.newValue));
     });
     updateAnonymousChildren(state);
     const changedKeys = (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.getFilteredKeys)(realChanges, (k, v) => !!v[_consts__WEBPACK_IMPORTED_MODULE_2__.UTIL_KEYS.VALUE] &&
@@ -1134,10 +1133,10 @@ function updateAnonymousChildren(state) {
 /*!***********************!*\
   !*** ./src/styles.ts ***!
   \***********************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_48010__) {
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_47986__) {
 
-__nested_webpack_require_48010__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_48010__.d(__nested_webpack_exports__, {
+__nested_webpack_require_47986__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_47986__.d(__nested_webpack_exports__, {
 /* harmony export */   addClassPrefix: () => (/* binding */ addClassPrefix),
 /* harmony export */   prepareStyles: () => (/* binding */ prepareStyles)
 /* harmony export */ });
@@ -1166,7 +1165,7 @@ function addClassPrefix(str, prefix) {
 /******/ 	const __webpack_module_cache__ = {};
 /******/ 	
 /******/ 	// The require function
-/******/ 	function __nested_webpack_require_49025__(moduleId) {
+/******/ 	function __nested_webpack_require_49001__(moduleId) {
 /******/ 		// Check if module is in cache
 /******/ 		const cachedModule = __webpack_module_cache__[moduleId];
 /******/ 		if (cachedModule !== undefined) {
@@ -1186,7 +1185,7 @@ function addClassPrefix(str, prefix) {
 /******/ 			e.code = 'MODULE_NOT_FOUND';
 /******/ 			throw e;
 /******/ 		}
-/******/ 		__webpack_modules__[moduleId](module, module.exports, __nested_webpack_require_49025__);
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __nested_webpack_require_49001__);
 /******/ 	
 /******/ 		// Return the exports of the module
 /******/ 		return module.exports;
@@ -1196,13 +1195,13 @@ function addClassPrefix(str, prefix) {
 /******/ 	/* webpack/runtime/define property getters */
 /******/ 	(() => {
 /******/ 		// define getter/value functions for harmony exports
-/******/ 		__nested_webpack_require_49025__.d = (exports, definition) => {
+/******/ 		__nested_webpack_require_49001__.d = (exports, definition) => {
 /******/ 			if(Array.isArray(definition)) {
 /******/ 				var i = 0;
 /******/ 				while(i < definition.length) {
 /******/ 					var key = definition[i++];
 /******/ 					var binding = definition[i++];
-/******/ 					if(!__nested_webpack_require_49025__.o(exports, key)) {
+/******/ 					if(!__nested_webpack_require_49001__.o(exports, key)) {
 /******/ 						if(binding === 0) {
 /******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
 /******/ 						} else {
@@ -1212,7 +1211,7 @@ function addClassPrefix(str, prefix) {
 /******/ 				}
 /******/ 			} else {
 /******/ 				for(var key in definition) {
-/******/ 					if(__nested_webpack_require_49025__.o(definition, key) && !__nested_webpack_require_49025__.o(exports, key)) {
+/******/ 					if(__nested_webpack_require_49001__.o(definition, key) && !__nested_webpack_require_49001__.o(exports, key)) {
 /******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 					}
 /******/ 				}
@@ -1222,13 +1221,13 @@ function addClassPrefix(str, prefix) {
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
 /******/ 	(() => {
-/******/ 		__nested_webpack_require_49025__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 		__nested_webpack_require_49001__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
 /******/ 	(() => {
 /******/ 		// define __esModule on exports
-/******/ 		__nested_webpack_require_49025__.r = (exports) => {
+/******/ 		__nested_webpack_require_49001__.r = (exports) => {
 /******/ 			if(Symbol.toStringTag) {
 /******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 /******/ 			}
@@ -1241,666 +1240,7 @@ function addClassPrefix(str, prefix) {
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module is referenced by other modules so it can't be inlined
-/******/ 	let __nested_webpack_exports__ = __nested_webpack_require_49025__("./src/index.ts");
-/******/ 	__nested_webpack_exports__ = __nested_webpack_exports__["default"];
-/******/ 	
-/******/ 	return __nested_webpack_exports__;
-/******/ })()
-;
-});
-
-/***/ },
-
-/***/ "../varstor/dist/varstor.js"
-/*!**********************************!*\
-  !*** ../varstor/dist/varstor.js ***!
-  \**********************************/
-(module) {
-
-(function webpackUniversalModuleDefinition(root, factory) {
-	if(true)
-		module.exports = factory();
-	else // removed by dead control flow
-{}
-})(this, () => {
-return /******/ (() => { // webpackBootstrap
-/******/ 	var __webpack_modules__ = ({
-
-/***/ "./src/types.d.ts"
-/*!************************!*\
-  !*** ./src/types.d.ts ***!
-  \************************/
-() {
-
-
-
-/***/ },
-
-/***/ "./src/actions.ts"
-/*!************************!*\
-  !*** ./src/actions.ts ***!
-  \************************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_733__) {
-
-"use strict";
-__nested_webpack_require_733__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_733__.d(__nested_webpack_exports__, {
-/* harmony export */   addStateActions: () => (/* binding */ addStateActions)
-/* harmony export */ });
-/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_733__(/*! ./types */ "./src/types.d.ts");
-/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nested_webpack_require_733__.n(_types__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var ___WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_733__(/*! . */ "./src/index.ts");
-
-
-function addStateActions(namespace, actions) {
-    for (const [actionName, actionFn] of Object.entries(actions)) {
-        ___WEBPACK_IMPORTED_MODULE_1__.STATE[namespace(actionName)] = {
-            key: actionName,
-            namespace,
-            value: actionFn.bind(null, (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace())),
-            isAction: true,
-            listeners: [],
-        };
-    }
-    return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
-}
-
-
-/***/ },
-
-/***/ "./src/constants.ts"
-/*!**************************!*\
-  !*** ./src/constants.ts ***!
-  \**************************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_2022__) {
-
-"use strict";
-__nested_webpack_require_2022__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_2022__.d(__nested_webpack_exports__, {
-/* harmony export */   NAMESPACE_DELIMITER: () => (/* binding */ NAMESPACE_DELIMITER)
-/* harmony export */ });
-const NAMESPACE_DELIMITER = "::";
-
-
-/***/ },
-
-/***/ "./src/helpers.ts"
-/*!************************!*\
-  !*** ./src/helpers.ts ***!
-  \************************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_2488__) {
-
-"use strict";
-__nested_webpack_require_2488__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_2488__.d(__nested_webpack_exports__, {
-/* harmony export */   filter: () => (/* binding */ filter),
-/* harmony export */   forEach: () => (/* binding */ forEach),
-/* harmony export */   getParamNames: () => (/* binding */ getParamNames),
-/* harmony export */   isArray: () => (/* binding */ isArray),
-/* harmony export */   isAsyncFunction: () => (/* binding */ isAsyncFunction),
-/* harmony export */   isFunction: () => (/* binding */ isFunction),
-/* harmony export */   isObject: () => (/* binding */ isObject),
-/* harmony export */   isString: () => (/* binding */ isString),
-/* harmony export */   map: () => (/* binding */ map),
-/* harmony export */   recreateStructure: () => (/* binding */ recreateStructure),
-/* harmony export */   uid: () => (/* binding */ uid)
-/* harmony export */ });
-const STRIP_COMMENTS = /((\/\/.*$)|(\/\*[\s\S]*?\*\/))/gm;
-const ARGUMENT_NAMES = /([^\s,]+)/g;
-function isArray(obj) {
-    return getObjectType(obj) === "[object Array]";
-}
-function isString(obj) {
-    return getObjectType(obj) === "[object String]";
-}
-function isFunction(obj) {
-    return getObjectType(obj) === "[object Function]";
-}
-function isAsyncFunction(obj) {
-    return getObjectType(obj) === "[object AsyncFunction]";
-}
-function isObject(obj) {
-    return getObjectType(obj) === "[object Object]";
-}
-function getObjectType(obj) {
-    return Object.prototype.toString.call(obj);
-}
-function getParamNames(fn) {
-    const fnStr = fn.toString().replace(STRIP_COMMENTS, "").split("=>")[0];
-    const names = fnStr
-        .slice(fnStr.indexOf("(") + 1, fnStr.indexOf(")"))
-        .match(ARGUMENT_NAMES);
-    if (names === null) {
-        return [];
-    }
-    return names;
-}
-function map(obj, cb) {
-    const res = Object.entries(obj).map(([k, v]) => cb(k, v));
-    if (res[0]?.length === 2) {
-        return Object.fromEntries(res);
-    }
-    return res;
-}
-function forEach(obj, cb) {
-    Object.entries(obj || {}).forEach(([k, v]) => cb(k, v));
-}
-function filter(obj, cb) {
-    return Object.fromEntries(Object.entries(obj || {}).filter(([k, v]) => cb(k, v) === true));
-}
-function recreateStructure(value) {
-    let newValue = value;
-    if (isArray(value)) {
-        newValue = [];
-        value.forEach((v) => newValue.push(recreateStructure(v)));
-        return newValue;
-    }
-    if (isObject(value)) {
-        newValue = {};
-        for (let key in value) {
-            newValue[key] = recreateStructure(value[key]);
-        }
-        return newValue;
-    }
-    return newValue;
-}
-function uid() {
-    return Date.now().toString(36) + Math.random().toString(36).substr(2);
-}
-
-
-/***/ },
-
-/***/ "./src/index.ts"
-/*!**********************!*\
-  !*** ./src/index.ts ***!
-  \**********************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_5349__) {
-
-"use strict";
-__nested_webpack_require_5349__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_5349__.d(__nested_webpack_exports__, {
-/* harmony export */   STATE: () => (/* binding */ STATE),
-/* harmony export */   createPendingChanges: () => (/* binding */ createPendingChanges),
-/* harmony export */   createStore: () => (/* binding */ createStore),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   getState: () => (/* binding */ getState),
-/* harmony export */   getValues: () => (/* binding */ getValues),
-/* harmony export */   joinStateChanges: () => (/* binding */ joinStateChanges),
-/* harmony export */   resetState: () => (/* binding */ resetState),
-/* harmony export */   setState: () => (/* binding */ setState),
-/* harmony export */   setupValue: () => (/* binding */ setupValue)
-/* harmony export */ });
-/* harmony import */ var _types_d__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_5349__(/*! ./types.d */ "./src/types.d.ts");
-/* harmony import */ var _types_d__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nested_webpack_require_5349__.n(_types_d__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _storage__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_5349__(/*! ./storage */ "./src/storage.ts");
-/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_2__ = __nested_webpack_require_5349__(/*! ./helpers */ "./src/helpers.ts");
-/* harmony import */ var _actions__WEBPACK_IMPORTED_MODULE_3__ = __nested_webpack_require_5349__(/*! ./actions */ "./src/actions.ts");
-/* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_4__ = __nested_webpack_require_5349__(/*! ./constants */ "./src/constants.ts");
-/* harmony import */ var _listeners__WEBPACK_IMPORTED_MODULE_5__ = __nested_webpack_require_5349__(/*! ./listeners */ "./src/listeners.ts");
-
-
-
-
-
-
-const STATE = {};
-const STATE_CHANGED_PIECES = {};
-const STATE_PENDING_CHANGES = {};
-const STORAGE = {};
-setStorageUtils(_storage__WEBPACK_IMPORTED_MODULE_1__["default"]);
-async function addState(namespace, initialState, isPersistent) {
-    const storageType = STORAGE.GET_TYPE(isPersistent);
-    const defaultValues = Object.assign({}, initialState);
-    const values = (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.map)(initialState, (k, v) => [namespace(k), v]);
-    if (STORAGE.IS_AVAILABE(storageType)) {
-        await STORAGE.UPDATE_STATE(values, storageType);
-    }
-    for (const key in initialState) {
-        const fullKey = namespace(key);
-        STATE[fullKey] = setupValue(key, namespace, values[fullKey], defaultValues[key], storageType);
-    }
-    return createStore(namespace());
-}
-function setupValue(key, namespace, value, defaultValue, storageType) {
-    const fullKey = namespace(key);
-    const isComputedValue = (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isFunction)(value);
-    const dependencies = isComputedValue
-        ? (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.getParamNames)(value)
-        : [];
-    dependencies.forEach((dependency) => {
-        const fullDependencyKey = namespace(dependency);
-        if (!STATE[fullDependencyKey]) {
-            STATE[fullDependencyKey] = {
-                dependants: [],
-                dependencies: [],
-                namespace,
-                storageType,
-            };
-        }
-        STATE[fullDependencyKey].dependants?.push(fullKey);
-    });
-    return {
-        key,
-        fullKey,
-        value: isComputedValue
-            ? value.apply(null, getArguments(dependencies, namespace))
-            : value,
-        computeFn: isComputedValue && value,
-        dependencies,
-        dependants: [],
-        listeners: [],
-        defaultValue,
-        storageType,
-        namespace,
-    };
-}
-function getNamespaceState(namespace) {
-    return (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.filter)(STATE, (k, { key }) => k === namespace(key));
-}
-function getValues(namespace) {
-    return (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.map)(getNamespaceState(namespace), (k, { key, value }) => [
-        key,
-        value,
-    ]);
-}
-function getArguments(dependencies, namespace) {
-    const values = getValues(namespace);
-    return dependencies.map((name) => values[name]);
-}
-async function joinStateChanges(changesPiece) {
-    for (const [updateId, { storageTypes, readyStorageTypes, changes },] of Object.entries(STATE_CHANGED_PIECES)) {
-        if (changesPiece[updateId]) {
-            const storageType = changesPiece[updateId].newValue;
-            readyStorageTypes[storageType] = true;
-            delete changesPiece[updateId];
-            Object.assign(changes, changesPiece);
-            if (STORAGE.IS_AVAILABE(storageType)) {
-                STORAGE.REMOVE_KEY(storageType, updateId);
-            }
-            for (const key in storageTypes) {
-                if (!readyStorageTypes[key]) {
-                    return;
-                }
-            }
-            delete STATE_CHANGED_PIECES[updateId];
-            await onStateChange(changes);
-        }
-    }
-}
-async function onStateChange(changes) {
-    const realChanges = {};
-    for (const key in changes) {
-        const prevValue = STATE[key].value;
-        const newValue = changes[key].newValue;
-        if (prevValue !== newValue) {
-            realChanges[key] = { newValue, prevValue };
-            STATE[key].value = newValue;
-        }
-        else {
-            realChanges[key] = { isSame: true };
-        }
-        updateDependencies(key, changes, realChanges);
-    }
-    await (0,_listeners__WEBPACK_IMPORTED_MODULE_5__.runStateChangeListeners)((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.filter)(realChanges, (k, v) => !v.isSame));
-}
-function updateDependencies(key, changes, realChanges) {
-    STATE[key].dependants?.forEach((name) => {
-        const { dependencies, namespace } = STATE[name];
-        if (!isEveryDependencyReady(dependencies, namespace, Object.keys(changes), Object.keys(realChanges)) ||
-            realChanges[name]) {
-            return;
-        }
-        const prevValue = STATE[name].value;
-        const newValue = STATE[name].computeFn?.apply(null, getArguments(dependencies, namespace));
-        if (prevValue !== newValue) {
-            realChanges[name] = { newValue, prevValue };
-            STATE[name].value = newValue;
-            updateDependencies(name, changes, realChanges);
-        }
-    });
-}
-function isEveryDependencyReady(dependencies, namespace, changesKeys, realChangesKeys) {
-    return dependencies.every((name) => {
-        const fullKey = namespace(name);
-        return ((changesKeys.includes(fullKey) && realChangesKeys.includes(fullKey)) ||
-            !changesKeys.includes(fullKey));
-    });
-}
-function getState(namespace, arg) {
-    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isString)(arg)) {
-        return createStore(arg);
-    }
-    return (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.recreateStructure)(getValues(namespace));
-}
-async function setState(namespace, changes) {
-    const storageChanges = {};
-    const updateId = (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.uid)();
-    const storageTypes = {};
-    (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.forEach)(changes, (k, v) => {
-        const fullKey = namespace(k);
-        const { storageType, computeFn, isAction } = STATE[fullKey];
-        if (computeFn || isAction) {
-            return;
-        }
-        if (!storageChanges[storageType]) {
-            storageChanges[storageType] = {};
-        }
-        storageTypes[storageType] = true;
-        storageChanges[storageType][fullKey] = v;
-    });
-    STATE_CHANGED_PIECES[updateId] = {
-        storageTypes,
-        readyStorageTypes: {},
-        changes: {},
-    };
-    for (let [storageType, changes] of Object.entries(storageChanges)) {
-        await setValues(storageType, { ...changes, [updateId]: storageType });
-    }
-    return createStore(namespace());
-}
-async function setValues(storageType, changes) {
-    if (STORAGE.IS_AVAILABE(storageType)) {
-        const isAutoUpdate = await STORAGE.SET_VALUES(storageType, changes);
-        if (isAutoUpdate) {
-            return;
-        }
-    }
-    joinStateChanges((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.map)(changes, (k, newValue) => [k, { newValue }]));
-}
-async function resetState(namespace, keys) {
-    return setState(namespace, getDefaultValues(namespace, keys));
-}
-function getDefaultValues(namespace, keys) {
-    const namespaceState = getNamespaceState(namespace);
-    return (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.map)(keys
-        ? (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.filter)(namespaceState, (k, { key }) => keys.includes(key))
-        : namespaceState, (k, { key, defaultValue }) => [key, defaultValue]);
-}
-function createPendingChanges(namespace) {
-    const flush = () => {
-        const changes = STATE_PENDING_CHANGES[namespace()];
-        STATE_PENDING_CHANGES[namespace()] = {};
-        return changes;
-    };
-    return {
-        add: (changes) => Object.assign(STATE_PENDING_CHANGES[namespace()], changes),
-        reset: (keys) => Object.assign(STATE_PENDING_CHANGES[namespace()], getDefaultValues(namespace, keys)),
-        get: () => STATE_PENDING_CHANGES[namespace()],
-        flush,
-        commit: () => setState(namespace, flush()),
-    };
-}
-function main(namespace) {
-    if (!arguments[1] || (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isString)(arguments[1])) {
-        return getState.apply(null, arguments);
-    }
-    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isArray)(arguments[1]) ||
-        (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isFunction)(arguments[1]) ||
-        (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isAsyncFunction)(arguments[1])) {
-        return _listeners__WEBPACK_IMPORTED_MODULE_5__.addStateListener.apply(null, arguments);
-    }
-    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isObject)(arguments[1])) {
-        return setState.apply(null, arguments);
-    }
-}
-function setStorageUtils(storageUtils) {
-    Object.assign(STORAGE, storageUtils);
-}
-function addNamespace(namespace, str) {
-    return `${namespace}${((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isString)(str) && _constants__WEBPACK_IMPORTED_MODULE_4__.NAMESPACE_DELIMITER) || ""}${str || ""}`;
-}
-function createStore(_namespace) {
-    const namespace = ((key) => addNamespace(_namespace, key));
-    if (!STATE_PENDING_CHANGES[namespace()]) {
-        STATE_PENDING_CHANGES[namespace()] = {};
-    }
-    if (!_listeners__WEBPACK_IMPORTED_MODULE_5__.LISTENERS[namespace()]) {
-        _listeners__WEBPACK_IMPORTED_MODULE_5__.LISTENERS[namespace()] = [];
-    }
-    return Object.assign(main.bind(null, namespace), {
-        add: (state) => addState(namespace, state, false),
-        addPersistent: (state) => addState(namespace, state, true),
-        get: (newNamespace) => getState(namespace, newNamespace),
-        set: (changes) => setState(namespace, changes),
-        reset: (keys) => resetState(namespace, keys),
-        changes: createPendingChanges(namespace),
-        onChange: (keys, cb) => (0,_listeners__WEBPACK_IMPORTED_MODULE_5__.addStateListener)(namespace, keys, cb),
-        removeListener: (keys, cb) => (0,_listeners__WEBPACK_IMPORTED_MODULE_5__.removeStateListener)(namespace, keys, cb),
-        actions: (actions) => (0,_actions__WEBPACK_IMPORTED_MODULE_3__.addStateActions)(namespace, actions),
-        setStorageUtils,
-        joinStateChanges,
-        namespace,
-    });
-}
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (createStore(""));
-
-
-/***/ },
-
-/***/ "./src/listeners.ts"
-/*!**************************!*\
-  !*** ./src/listeners.ts ***!
-  \**************************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_16870__) {
-
-"use strict";
-__nested_webpack_require_16870__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_16870__.d(__nested_webpack_exports__, {
-/* harmony export */   LISTENERS: () => (/* binding */ LISTENERS),
-/* harmony export */   addStateListener: () => (/* binding */ addStateListener),
-/* harmony export */   removeStateListener: () => (/* binding */ removeStateListener),
-/* harmony export */   runStateChangeListeners: () => (/* binding */ runStateChangeListeners)
-/* harmony export */ });
-/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_16870__(/*! ./types */ "./src/types.d.ts");
-/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nested_webpack_require_16870__.n(_types__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var ___WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_16870__(/*! . */ "./src/index.ts");
-/* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_2__ = __nested_webpack_require_16870__(/*! ./constants */ "./src/constants.ts");
-/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_3__ = __nested_webpack_require_16870__(/*! ./helpers */ "./src/helpers.ts");
-
-
-
-
-const LISTENERS = {};
-async function runStateChangeListeners(realChanges) {
-    if (Object.keys(realChanges).length) {
-        const { namespace } = ___WEBPACK_IMPORTED_MODULE_1__.STATE[Object.keys(realChanges)[0]];
-        for (const [changeKey] of Object.entries(realChanges)) {
-            const { listeners, key } = ___WEBPACK_IMPORTED_MODULE_1__.STATE[changeKey];
-            for (const cb of listeners) {
-                const fn = cb.bind(null, [key], (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace()));
-                if ((0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isAsyncFunction)(cb)) {
-                    await fn();
-                }
-                else {
-                    fn();
-                }
-            }
-        }
-        const namespaceLength = `${namespace()}${_constants__WEBPACK_IMPORTED_MODULE_2__.NAMESPACE_DELIMITER}`.length;
-        const readableKeys = (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.map)(realChanges, (k) => k.slice(namespaceLength));
-        for (const cb of LISTENERS[namespace()]) {
-            const fn = cb.bind(null, readableKeys, (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace()));
-            if ((0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isAsyncFunction)(cb)) {
-                await fn();
-            }
-            else {
-                fn();
-            }
-        }
-    }
-}
-function addStateListener(namespace, observables, cb) {
-    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isFunction)(observables) || (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isAsyncFunction)(observables)) {
-        LISTENERS[namespace()].push(observables);
-        return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
-    }
-    observables.forEach((key) => ___WEBPACK_IMPORTED_MODULE_1__.STATE[namespace(key)].listeners?.push(cb));
-    return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
-}
-function removeStateListener(namespace, observables, removeCb) {
-    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isFunction)(observables) || (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isAsyncFunction)(observables)) {
-        const removeIdx = LISTENERS[namespace()].findIndex((cb) => cb === observables);
-        LISTENERS[namespace()].splice(removeIdx, 1);
-        return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
-    }
-    observables.forEach((key) => {
-        const listeners = ___WEBPACK_IMPORTED_MODULE_1__.STATE[namespace(key)].listeners;
-        const removeIdx = listeners?.findIndex((cb) => cb === removeCb);
-        listeners?.splice(removeIdx, 1);
-    });
-    return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
-}
-
-
-/***/ },
-
-/***/ "./src/storage.ts"
-/*!************************!*\
-  !*** ./src/storage.ts ***!
-  \************************/
-(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_20799__) {
-
-"use strict";
-__nested_webpack_require_20799__.r(__nested_webpack_exports__);
-/* harmony export */ __nested_webpack_require_20799__.d(__nested_webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_20799__(/*! ./types */ "./src/types.d.ts");
-/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nested_webpack_require_20799__.n(_types__WEBPACK_IMPORTED_MODULE_0__);
-
-async function updateFromLocalStorage(state) {
-    const stored = {};
-    for (const key in state) {
-        const value = localStorage.getItem(key);
-        if (value !== null) {
-            stored[key] = value;
-        }
-    }
-    return Object.assign(state, stored);
-}
-function getStorageType(isPersistent) {
-    return isPersistent ? "localStorage" : "";
-}
-function isStorageAvailable(storageType) {
-    return !!storageType;
-}
-async function setStorageValue(storageType, changes) {
-    for (let [k, v] of Object.entries(changes)) {
-        localStorage.setItem(k, v);
-    }
-    return false;
-}
-function removeStorageKey(type, key) {
-    if (type) {
-        localStorage.removeItem(key);
-    }
-}
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-    GET_TYPE: getStorageType,
-    IS_AVAILABE: isStorageAvailable,
-    UPDATE_STATE: updateFromLocalStorage,
-    SET_VALUES: setStorageValue,
-    REMOVE_KEY: removeStorageKey,
-});
-
-
-/***/ }
-
-/******/ 	});
-/************************************************************************/
-/******/ 	// The module cache
-/******/ 	const __webpack_module_cache__ = {};
-/******/ 	
-/******/ 	// The require function
-/******/ 	function __nested_webpack_require_22484__(moduleId) {
-/******/ 		// Check if module is in cache
-/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
-/******/ 		if (cachedModule !== undefined) {
-/******/ 			return cachedModule.exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		const module = __webpack_module_cache__[moduleId] = {
-/******/ 			// no module.id needed
-/******/ 			// no module.loaded needed
-/******/ 			exports: {}
-/******/ 		};
-/******/ 	
-/******/ 		// Execute the module function
-/******/ 		if (!(moduleId in __webpack_modules__)) {
-/******/ 			delete __webpack_module_cache__[moduleId];
-/******/ 			const e = new Error("Cannot find module '" + moduleId + "'");
-/******/ 			e.code = 'MODULE_NOT_FOUND';
-/******/ 			throw e;
-/******/ 		}
-/******/ 		__webpack_modules__[moduleId](module, module.exports, __nested_webpack_require_22484__);
-/******/ 	
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
-/******/ 	
-/************************************************************************/
-/******/ 	/* webpack/runtime/compat get default export */
-/******/ 	(() => {
-/******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__nested_webpack_require_22484__.n = (module) => {
-/******/ 			const getter = module && module.__esModule ?
-/******/ 				() => (module['default']) :
-/******/ 				() => (module);
-/******/ 			__nested_webpack_require_22484__.d(getter, { a: getter });
-/******/ 			return getter;
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter/value functions for harmony exports
-/******/ 		__nested_webpack_require_22484__.d = (exports, definition) => {
-/******/ 			if(Array.isArray(definition)) {
-/******/ 				var i = 0;
-/******/ 				while(i < definition.length) {
-/******/ 					var key = definition[i++];
-/******/ 					var binding = definition[i++];
-/******/ 					if(!__nested_webpack_require_22484__.o(exports, key)) {
-/******/ 						if(binding === 0) {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
-/******/ 						} else {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
-/******/ 						}
-/******/ 					} else if(binding === 0) { i++; }
-/******/ 				}
-/******/ 			} else {
-/******/ 				for(var key in definition) {
-/******/ 					if(__nested_webpack_require_22484__.o(definition, key) && !__nested_webpack_require_22484__.o(exports, key)) {
-/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 					}
-/******/ 				}
-/******/ 			}
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__nested_webpack_require_22484__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__nested_webpack_require_22484__.r = (exports) => {
-/******/ 			if(Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/************************************************************************/
-/******/ 	
-/******/ 	// startup
-/******/ 	// Load entry module and return exports
-/******/ 	// This entry module is referenced by other modules so it can't be inlined
-/******/ 	let __nested_webpack_exports__ = __nested_webpack_require_22484__("./src/index.ts");
+/******/ 	let __nested_webpack_exports__ = __nested_webpack_require_49001__("./src/index.ts");
 /******/ 	__nested_webpack_exports__ = __nested_webpack_exports__["default"];
 /******/ 	
 /******/ 	return __nested_webpack_exports__;
@@ -2193,10 +1533,10 @@ __nested_webpack_exports__ = __nested_webpack_exports__["default"];
 
 /***/ },
 
-/***/ "./src/page/ui/components/Popup/styles.css"
-/*!*************************************************!*\
-  !*** ./src/page/ui/components/Popup/styles.css ***!
-  \*************************************************/
+/***/ "./src/page/components/Popup/styles.css"
+/*!**********************************************!*\
+  !*** ./src/page/components/Popup/styles.css ***!
+  \**********************************************/
 (module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -2204,9 +1544,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../../node_modules/css-loader/dist/runtime/noSourceMaps.js */ "./node_modules/css-loader/dist/runtime/noSourceMaps.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/noSourceMaps.js */ "./node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
 /* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);
 // Imports
 
@@ -2215,7 +1555,7 @@ var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBP
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, `.container {
   font-family:
-    Open sans,
+    "Open sans",
     sans-serif;
   color: black;
   z-index: 9999;
@@ -2376,10 +1716,6 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
   font: inherit;
   color: inherit;
   width: 100px;
-}
-
-.option-input select {
-  border-bottom: none;
 }
 
 .starting-number .prefix {
@@ -2830,7 +2166,8 @@ function isBackgroundTab(tab) {
     return (tab?.url?.startsWith("chrome-extension:") ||
         tab?.pendingUrl?.startsWith("chrome-extension:") ||
         tab?.url?.startsWith("moz-extension:") ||
-        tab?.pendingUrl?.startsWith("moz-extension:"));
+        tab?.pendingUrl?.startsWith("moz-extension:") ||
+        tab?.url.startsWith("about:blank"));
 }
 
 
@@ -2899,9 +2236,9 @@ const MessagePopup = webextension_messages__WEBPACK_IMPORTED_MODULE_0___default(
 __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _page_script__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../page-script */ "./src/page-script.ts");
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! varstor */ "../varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _page_ui_components_Gallery_Gallery__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/ui/components/Gallery/Gallery */ "./src/page/ui/components/Gallery/Gallery.js");
+/* harmony import */ var _page_components_Gallery_Gallery__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/components/Gallery/Gallery */ "./src/page/components/Gallery/Gallery.js");
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_page_script__WEBPACK_IMPORTED_MODULE_0__]);
 var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 _page_script__WEBPACK_IMPORTED_MODULE_0__ = __webpack_async_dependencies_result__[0];
@@ -2917,7 +2254,7 @@ await varstor__WEBPACK_IMPORTED_MODULE_1___default().add({
     originalHrefExclude: "",
     originalHrefInclude: "",
 });
-(0,_page_ui_components_Gallery_Gallery__WEBPACK_IMPORTED_MODULE_2__["default"])({}, document.body, { isNoShadow: true });
+(0,_page_components_Gallery_Gallery__WEBPACK_IMPORTED_MODULE_2__["default"])({}, document.body, { isNoShadow: true });
 
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } }, 1);
@@ -2933,10 +2270,10 @@ __webpack_async_result__();
 "use strict";
 __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "../varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
-/* harmony import */ var _page_ui_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/ui/components/Popup/Popup */ "./src/page/ui/components/Popup/Popup.js");
+/* harmony import */ var _page_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @page/components/Popup/Popup */ "./src/page/components/Popup/Popup.js");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
 /* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
 /* harmony import */ var _page_actions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @page/actions */ "./src/page/actions.ts");
@@ -2964,7 +2301,7 @@ if (!window.hasRun) {
         }
         varstor__WEBPACK_IMPORTED_MODULE_0___default().set(newState);
     });
-    _page_ui_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__["default"].asPopup();
+    _page_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__["default"].asPopup();
     _common_messages__WEBPACK_IMPORTED_MODULE_4__["default"].switchClickHandler(_page_actions__WEBPACK_IMPORTED_MODULE_5__.switchClickHandler);
     _common_messages__WEBPACK_IMPORTED_MODULE_4__["default"].gatherAllThumbnails(_page_actions__WEBPACK_IMPORTED_MODULE_5__.gatherAllThumbnails);
     window.hasRun = true;
@@ -2988,7 +2325,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   switchClickHandler: () => (/* binding */ switchClickHandler)
 /* harmony export */ });
 /* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! varstor */ "../varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_1__);
 
 
@@ -3069,10 +2406,10 @@ function gatherAllThumbnails({ thumbnailSelector, }) {
 
 /***/ },
 
-/***/ "./src/page/ui/helpers.ts"
-/*!********************************!*\
-  !*** ./src/page/ui/helpers.ts ***!
-  \********************************/
+/***/ "./src/page/helpers.ts"
+/*!*****************************!*\
+  !*** ./src/page/helpers.ts ***!
+  \*****************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -3117,10 +2454,698 @@ function select(binding, options, attrs) {
 
 /***/ },
 
-/***/ "./src/page/ui/components/Gallery/Gallery.js"
-/*!***************************************************!*\
-  !*** ./src/page/ui/components/Gallery/Gallery.js ***!
-  \***************************************************/
+/***/ "./node_modules/varstor/dist/varstor.js"
+/*!**********************************************!*\
+  !*** ./node_modules/varstor/dist/varstor.js ***!
+  \**********************************************/
+(module) {
+
+(function webpackUniversalModuleDefinition(root, factory) {
+	if(true)
+		module.exports = factory();
+	else // removed by dead control flow
+{}
+})(this, () => {
+return /******/ (() => { // webpackBootstrap
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./src/types.d.ts"
+/*!************************!*\
+  !*** ./src/types.d.ts ***!
+  \************************/
+() {
+
+
+
+/***/ },
+
+/***/ "./src/actions.ts"
+/*!************************!*\
+  !*** ./src/actions.ts ***!
+  \************************/
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_733__) {
+
+"use strict";
+__nested_webpack_require_733__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_733__.d(__nested_webpack_exports__, {
+/* harmony export */   addStateActions: () => (/* binding */ addStateActions)
+/* harmony export */ });
+/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_733__(/*! ./types */ "./src/types.d.ts");
+/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nested_webpack_require_733__.n(_types__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var ___WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_733__(/*! . */ "./src/index.ts");
+
+
+function addStateActions(namespace, actions) {
+    for (const [actionName, actionFn] of Object.entries(actions)) {
+        ___WEBPACK_IMPORTED_MODULE_1__.STATE[namespace(actionName)] = {
+            key: actionName,
+            namespace,
+            value: actionFn.bind(null, (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace())),
+            isAction: true,
+            listeners: [],
+        };
+    }
+    return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
+}
+
+
+/***/ },
+
+/***/ "./src/constants.ts"
+/*!**************************!*\
+  !*** ./src/constants.ts ***!
+  \**************************/
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_2022__) {
+
+"use strict";
+__nested_webpack_require_2022__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_2022__.d(__nested_webpack_exports__, {
+/* harmony export */   NAMESPACE_DELIMITER: () => (/* binding */ NAMESPACE_DELIMITER)
+/* harmony export */ });
+const NAMESPACE_DELIMITER = "::";
+
+
+/***/ },
+
+/***/ "./src/errors.ts"
+/*!***********************!*\
+  !*** ./src/errors.ts ***!
+  \***********************/
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_2484__) {
+
+"use strict";
+__nested_webpack_require_2484__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_2484__.d(__nested_webpack_exports__, {
+/* harmony export */   throwUndefinedKeyError: () => (/* binding */ throwUndefinedKeyError)
+/* harmony export */ });
+function throwUndefinedKeyError(key, namespace) {
+    throwError(`
+    Trying to set a state key: "${key}" in the namespace: "${namespace()}", but it was not added to the store.
+  `);
+}
+function throwError(text) {
+    throw new Error(text);
+}
+
+
+/***/ },
+
+/***/ "./src/helpers.ts"
+/*!************************!*\
+  !*** ./src/helpers.ts ***!
+  \************************/
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_3167__) {
+
+"use strict";
+__nested_webpack_require_3167__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_3167__.d(__nested_webpack_exports__, {
+/* harmony export */   filter: () => (/* binding */ filter),
+/* harmony export */   forEach: () => (/* binding */ forEach),
+/* harmony export */   getParamNames: () => (/* binding */ getParamNames),
+/* harmony export */   isArray: () => (/* binding */ isArray),
+/* harmony export */   isAsyncFunction: () => (/* binding */ isAsyncFunction),
+/* harmony export */   isFunction: () => (/* binding */ isFunction),
+/* harmony export */   isObject: () => (/* binding */ isObject),
+/* harmony export */   isString: () => (/* binding */ isString),
+/* harmony export */   map: () => (/* binding */ map),
+/* harmony export */   recreateStructure: () => (/* binding */ recreateStructure),
+/* harmony export */   uid: () => (/* binding */ uid)
+/* harmony export */ });
+const STRIP_COMMENTS = /((\/\/.*$)|(\/\*[\s\S]*?\*\/))/gm;
+const ARGUMENT_NAMES = /([^\s,]+)/g;
+function isArray(obj) {
+    return getObjectType(obj) === "[object Array]";
+}
+function isString(obj) {
+    return getObjectType(obj) === "[object String]";
+}
+function isFunction(obj) {
+    return getObjectType(obj) === "[object Function]";
+}
+function isAsyncFunction(obj) {
+    return getObjectType(obj) === "[object AsyncFunction]";
+}
+function isObject(obj) {
+    return getObjectType(obj) === "[object Object]";
+}
+function getObjectType(obj) {
+    return Object.prototype.toString.call(obj);
+}
+function getParamNames(fn) {
+    const fnStr = fn.toString().replace(STRIP_COMMENTS, "").split("=>")[0];
+    const names = fnStr
+        .slice(fnStr.indexOf("(") + 1, fnStr.indexOf(")"))
+        .match(ARGUMENT_NAMES);
+    if (names === null) {
+        return [];
+    }
+    return names;
+}
+function map(obj, cb) {
+    const res = Object.entries(obj).map(([k, v]) => cb(k, v));
+    if (res[0]?.length === 2) {
+        return Object.fromEntries(res);
+    }
+    return res;
+}
+function forEach(obj, cb) {
+    Object.entries(obj || {}).forEach(([k, v]) => cb(k, v));
+}
+function filter(obj, cb) {
+    return Object.fromEntries(Object.entries(obj || {}).filter(([k, v]) => cb(k, v) === true));
+}
+function recreateStructure(value) {
+    let newValue = value;
+    if (isArray(value)) {
+        newValue = [];
+        value.forEach((v) => newValue.push(recreateStructure(v)));
+        return newValue;
+    }
+    if (isObject(value)) {
+        newValue = {};
+        for (let key in value) {
+            newValue[key] = recreateStructure(value[key]);
+        }
+        return newValue;
+    }
+    return newValue;
+}
+function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2);
+}
+
+
+/***/ },
+
+/***/ "./src/index.ts"
+/*!**********************!*\
+  !*** ./src/index.ts ***!
+  \**********************/
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_6028__) {
+
+"use strict";
+__nested_webpack_require_6028__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_6028__.d(__nested_webpack_exports__, {
+/* harmony export */   STATE: () => (/* binding */ STATE),
+/* harmony export */   createPendingChanges: () => (/* binding */ createPendingChanges),
+/* harmony export */   createStore: () => (/* binding */ createStore),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   getState: () => (/* binding */ getState),
+/* harmony export */   getValues: () => (/* binding */ getValues),
+/* harmony export */   joinStateChanges: () => (/* binding */ joinStateChanges),
+/* harmony export */   resetState: () => (/* binding */ resetState),
+/* harmony export */   setState: () => (/* binding */ setState),
+/* harmony export */   setupValue: () => (/* binding */ setupValue)
+/* harmony export */ });
+/* harmony import */ var _types_d__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_6028__(/*! ./types.d */ "./src/types.d.ts");
+/* harmony import */ var _types_d__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nested_webpack_require_6028__.n(_types_d__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _storage__WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_6028__(/*! ./storage */ "./src/storage.ts");
+/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_2__ = __nested_webpack_require_6028__(/*! ./helpers */ "./src/helpers.ts");
+/* harmony import */ var _actions__WEBPACK_IMPORTED_MODULE_3__ = __nested_webpack_require_6028__(/*! ./actions */ "./src/actions.ts");
+/* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_4__ = __nested_webpack_require_6028__(/*! ./constants */ "./src/constants.ts");
+/* harmony import */ var _listeners__WEBPACK_IMPORTED_MODULE_5__ = __nested_webpack_require_6028__(/*! ./listeners */ "./src/listeners.ts");
+/* harmony import */ var _errors__WEBPACK_IMPORTED_MODULE_6__ = __nested_webpack_require_6028__(/*! ./errors */ "./src/errors.ts");
+
+
+
+
+
+
+
+const STATE = {};
+const STATE_CHANGED_PIECES = {};
+const STATE_PENDING_CHANGES = {};
+const STORAGE = {};
+setStorageUtils(_storage__WEBPACK_IMPORTED_MODULE_1__["default"]);
+async function addState(namespace, initialState, isPersistent) {
+    const storageType = STORAGE.GET_TYPE(isPersistent);
+    const defaultValues = Object.assign({}, initialState);
+    const values = (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.map)(initialState, (k, v) => [namespace(k), v]);
+    if (STORAGE.IS_AVAILABE(storageType)) {
+        await STORAGE.UPDATE_STATE(values, storageType);
+    }
+    for (const key in initialState) {
+        const fullKey = namespace(key);
+        STATE[fullKey] = setupValue(key, namespace, values[fullKey], defaultValues[key], storageType);
+    }
+    return createStore(namespace());
+}
+function setupValue(key, namespace, value, defaultValue, storageType) {
+    const fullKey = namespace(key);
+    const isComputedValue = (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isFunction)(value);
+    const dependencies = isComputedValue
+        ? (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.getParamNames)(value)
+        : [];
+    dependencies.forEach((dependency) => {
+        const fullDependencyKey = namespace(dependency);
+        if (!STATE[fullDependencyKey]) {
+            STATE[fullDependencyKey] = {
+                dependants: [],
+                dependencies: [],
+                namespace,
+                storageType,
+            };
+        }
+        STATE[fullDependencyKey].dependants?.push(fullKey);
+    });
+    return {
+        key,
+        fullKey,
+        value: isComputedValue
+            ? value.apply(null, getArguments(dependencies, namespace))
+            : value,
+        computeFn: isComputedValue && value,
+        dependencies,
+        dependants: [],
+        listeners: [],
+        defaultValue,
+        storageType,
+        namespace,
+    };
+}
+function getNamespaceState(namespace) {
+    return (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.filter)(STATE, (k, { key }) => k === namespace(key));
+}
+function getValues(namespace) {
+    return (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.map)(getNamespaceState(namespace), (k, { key, value }) => [
+        key,
+        value,
+    ]);
+}
+function getArguments(dependencies, namespace) {
+    const values = getValues(namespace);
+    return dependencies.map((name) => values[name]);
+}
+async function joinStateChanges(changesPiece) {
+    for (const [updateId, { storageTypes, readyStorageTypes, changes },] of Object.entries(STATE_CHANGED_PIECES)) {
+        if (changesPiece[updateId]) {
+            const storageType = changesPiece[updateId].newValue;
+            readyStorageTypes[storageType] = true;
+            delete changesPiece[updateId];
+            Object.assign(changes, changesPiece);
+            if (STORAGE.IS_AVAILABE(storageType)) {
+                STORAGE.REMOVE_KEY(storageType, updateId);
+            }
+            for (const key in storageTypes) {
+                if (!readyStorageTypes[key]) {
+                    return;
+                }
+            }
+            delete STATE_CHANGED_PIECES[updateId];
+            await onStateChange(changes);
+        }
+    }
+}
+async function onStateChange(changes) {
+    const realChanges = {};
+    for (const key in changes) {
+        const prevValue = STATE[key].value;
+        const newValue = changes[key].newValue;
+        if (prevValue !== newValue) {
+            realChanges[key] = { newValue, prevValue };
+            STATE[key].value = newValue;
+        }
+        else {
+            realChanges[key] = { isSame: true };
+        }
+        updateDependencies(key, changes, realChanges);
+    }
+    await (0,_listeners__WEBPACK_IMPORTED_MODULE_5__.runStateChangeListeners)((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.filter)(realChanges, (k, v) => !v.isSame));
+}
+function updateDependencies(key, changes, realChanges) {
+    STATE[key].dependants?.forEach((name) => {
+        const { dependencies, namespace } = STATE[name];
+        if (!isEveryDependencyReady(dependencies, namespace, Object.keys(changes), Object.keys(realChanges)) ||
+            realChanges[name]) {
+            return;
+        }
+        const prevValue = STATE[name].value;
+        const newValue = STATE[name].computeFn?.apply(null, getArguments(dependencies, namespace));
+        if (prevValue !== newValue) {
+            realChanges[name] = { newValue, prevValue };
+            STATE[name].value = newValue;
+            updateDependencies(name, changes, realChanges);
+        }
+    });
+}
+function isEveryDependencyReady(dependencies, namespace, changesKeys, realChangesKeys) {
+    return dependencies.every((name) => {
+        const fullKey = namespace(name);
+        return ((changesKeys.includes(fullKey) && realChangesKeys.includes(fullKey)) ||
+            !changesKeys.includes(fullKey));
+    });
+}
+function getState(namespace, arg) {
+    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isString)(arg)) {
+        return createStore(arg);
+    }
+    return (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.recreateStructure)(getValues(namespace));
+}
+async function setState(namespace, changes) {
+    const storageChanges = {};
+    const updateId = (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.uid)();
+    const storageTypes = {};
+    (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.forEach)(changes, (k, v) => {
+        const fullKey = namespace(k);
+        const state = STATE[fullKey];
+        if (!state) {
+            (0,_errors__WEBPACK_IMPORTED_MODULE_6__.throwUndefinedKeyError)(k, namespace);
+        }
+        const { storageType, computeFn, isAction } = state;
+        if (computeFn || isAction) {
+            return;
+        }
+        if (!storageChanges[storageType]) {
+            storageChanges[storageType] = {};
+        }
+        storageTypes[storageType] = true;
+        storageChanges[storageType][fullKey] = v;
+    });
+    STATE_CHANGED_PIECES[updateId] = {
+        storageTypes,
+        readyStorageTypes: {},
+        changes: {},
+    };
+    for (let [storageType, changes] of Object.entries(storageChanges)) {
+        await setValues(storageType, { ...changes, [updateId]: storageType });
+    }
+    return createStore(namespace());
+}
+async function setValues(storageType, changes) {
+    if (STORAGE.IS_AVAILABE(storageType)) {
+        const isAutoUpdate = await STORAGE.SET_VALUES(storageType, changes);
+        if (isAutoUpdate) {
+            return;
+        }
+    }
+    joinStateChanges((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.map)(changes, (k, newValue) => [k, { newValue }]));
+}
+async function resetState(namespace, keys) {
+    return setState(namespace, getDefaultValues(namespace, keys));
+}
+function getDefaultValues(namespace, keys) {
+    const namespaceState = getNamespaceState(namespace);
+    return (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.map)(keys
+        ? (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.filter)(namespaceState, (k, { key }) => keys.includes(key))
+        : namespaceState, (k, { key, defaultValue }) => [key, defaultValue]);
+}
+function createPendingChanges(namespace) {
+    const flush = () => {
+        const changes = STATE_PENDING_CHANGES[namespace()];
+        STATE_PENDING_CHANGES[namespace()] = {};
+        return changes;
+    };
+    return {
+        add: (changes) => Object.assign(STATE_PENDING_CHANGES[namespace()], changes),
+        reset: (keys) => Object.assign(STATE_PENDING_CHANGES[namespace()], getDefaultValues(namespace, keys)),
+        get: () => STATE_PENDING_CHANGES[namespace()],
+        flush,
+        commit: () => setState(namespace, flush()),
+    };
+}
+function main(namespace) {
+    if (!arguments[1] || (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isString)(arguments[1])) {
+        return getState.apply(null, arguments);
+    }
+    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isArray)(arguments[1]) ||
+        (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isFunction)(arguments[1]) ||
+        (0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isAsyncFunction)(arguments[1])) {
+        return _listeners__WEBPACK_IMPORTED_MODULE_5__.addStateListener.apply(null, arguments);
+    }
+    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isObject)(arguments[1])) {
+        return setState.apply(null, arguments);
+    }
+}
+function setStorageUtils(storageUtils) {
+    Object.assign(STORAGE, storageUtils);
+}
+function addNamespace(namespace, str) {
+    return `${namespace}${((0,_helpers__WEBPACK_IMPORTED_MODULE_2__.isString)(str) && _constants__WEBPACK_IMPORTED_MODULE_4__.NAMESPACE_DELIMITER) || ""}${str || ""}`;
+}
+function createStore(_namespace) {
+    const namespace = ((key) => addNamespace(_namespace, key));
+    if (!STATE_PENDING_CHANGES[namespace()]) {
+        STATE_PENDING_CHANGES[namespace()] = {};
+    }
+    if (!_listeners__WEBPACK_IMPORTED_MODULE_5__.LISTENERS[namespace()]) {
+        _listeners__WEBPACK_IMPORTED_MODULE_5__.LISTENERS[namespace()] = [];
+    }
+    return Object.assign(main.bind(null, namespace), {
+        add: (state) => addState(namespace, state, false),
+        addPersistent: (state) => addState(namespace, state, true),
+        get: (newNamespace) => getState(namespace, newNamespace),
+        set: (changes) => setState(namespace, changes),
+        reset: (keys) => resetState(namespace, keys),
+        changes: createPendingChanges(namespace),
+        onChange: (keys, cb) => (0,_listeners__WEBPACK_IMPORTED_MODULE_5__.addStateListener)(namespace, keys, cb),
+        removeListener: (keys, cb) => (0,_listeners__WEBPACK_IMPORTED_MODULE_5__.removeStateListener)(namespace, keys, cb),
+        actions: (actions) => (0,_actions__WEBPACK_IMPORTED_MODULE_3__.addStateActions)(namespace, actions),
+        setStorageUtils,
+        joinStateChanges,
+        namespace,
+    });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (createStore(""));
+
+
+/***/ },
+
+/***/ "./src/listeners.ts"
+/*!**************************!*\
+  !*** ./src/listeners.ts ***!
+  \**************************/
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_17822__) {
+
+"use strict";
+__nested_webpack_require_17822__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_17822__.d(__nested_webpack_exports__, {
+/* harmony export */   LISTENERS: () => (/* binding */ LISTENERS),
+/* harmony export */   addStateListener: () => (/* binding */ addStateListener),
+/* harmony export */   removeStateListener: () => (/* binding */ removeStateListener),
+/* harmony export */   runStateChangeListeners: () => (/* binding */ runStateChangeListeners)
+/* harmony export */ });
+/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_17822__(/*! ./types */ "./src/types.d.ts");
+/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nested_webpack_require_17822__.n(_types__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var ___WEBPACK_IMPORTED_MODULE_1__ = __nested_webpack_require_17822__(/*! . */ "./src/index.ts");
+/* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_2__ = __nested_webpack_require_17822__(/*! ./constants */ "./src/constants.ts");
+/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_3__ = __nested_webpack_require_17822__(/*! ./helpers */ "./src/helpers.ts");
+
+
+
+
+const LISTENERS = {};
+async function runStateChangeListeners(realChanges) {
+    if (Object.keys(realChanges).length) {
+        const { namespace } = ___WEBPACK_IMPORTED_MODULE_1__.STATE[Object.keys(realChanges)[0]];
+        for (const [changeKey] of Object.entries(realChanges)) {
+            const { listeners, key } = ___WEBPACK_IMPORTED_MODULE_1__.STATE[changeKey];
+            for (const cb of listeners) {
+                const fn = cb.bind(null, [key], (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace()));
+                if ((0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isAsyncFunction)(cb)) {
+                    await fn();
+                }
+                else {
+                    fn();
+                }
+            }
+        }
+        const namespaceLength = `${namespace()}${_constants__WEBPACK_IMPORTED_MODULE_2__.NAMESPACE_DELIMITER}`.length;
+        const readableKeys = (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.map)(realChanges, (k) => k.slice(namespaceLength));
+        for (const cb of LISTENERS[namespace()]) {
+            const fn = cb.bind(null, readableKeys, (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace()));
+            if ((0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isAsyncFunction)(cb)) {
+                await fn();
+            }
+            else {
+                fn();
+            }
+        }
+    }
+}
+function addStateListener(namespace, observables, cb) {
+    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isFunction)(observables) || (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isAsyncFunction)(observables)) {
+        LISTENERS[namespace()].push(observables);
+        return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
+    }
+    observables.forEach((key) => ___WEBPACK_IMPORTED_MODULE_1__.STATE[namespace(key)].listeners?.push(cb));
+    return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
+}
+function removeStateListener(namespace, observables, removeCb) {
+    if ((0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isFunction)(observables) || (0,_helpers__WEBPACK_IMPORTED_MODULE_3__.isAsyncFunction)(observables)) {
+        const removeIdx = LISTENERS[namespace()].findIndex((cb) => cb === observables);
+        LISTENERS[namespace()].splice(removeIdx, 1);
+        return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
+    }
+    observables.forEach((key) => {
+        const listeners = ___WEBPACK_IMPORTED_MODULE_1__.STATE[namespace(key)].listeners;
+        const removeIdx = listeners?.findIndex((cb) => cb === removeCb);
+        listeners?.splice(removeIdx, 1);
+    });
+    return (0,___WEBPACK_IMPORTED_MODULE_1__.createStore)(namespace());
+}
+
+
+/***/ },
+
+/***/ "./src/storage.ts"
+/*!************************!*\
+  !*** ./src/storage.ts ***!
+  \************************/
+(__unused_webpack_module, __nested_webpack_exports__, __nested_webpack_require_21751__) {
+
+"use strict";
+__nested_webpack_require_21751__.r(__nested_webpack_exports__);
+/* harmony export */ __nested_webpack_require_21751__.d(__nested_webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0__ = __nested_webpack_require_21751__(/*! ./types */ "./src/types.d.ts");
+/* harmony import */ var _types__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__nested_webpack_require_21751__.n(_types__WEBPACK_IMPORTED_MODULE_0__);
+
+async function updateFromLocalStorage(state) {
+    const stored = {};
+    for (const key in state) {
+        const value = localStorage.getItem(key);
+        if (value !== null) {
+            stored[key] = value;
+        }
+    }
+    return Object.assign(state, stored);
+}
+function getStorageType(isPersistent) {
+    return isPersistent ? "localStorage" : "";
+}
+function isStorageAvailable(storageType) {
+    return !!storageType;
+}
+async function setStorageValue(storageType, changes) {
+    for (let [k, v] of Object.entries(changes)) {
+        localStorage.setItem(k, v);
+    }
+    return false;
+}
+function removeStorageKey(type, key) {
+    if (type) {
+        localStorage.removeItem(key);
+    }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+    GET_TYPE: getStorageType,
+    IS_AVAILABE: isStorageAvailable,
+    UPDATE_STATE: updateFromLocalStorage,
+    SET_VALUES: setStorageValue,
+    REMOVE_KEY: removeStorageKey,
+});
+
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	const __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __nested_webpack_require_23436__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			const e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __nested_webpack_require_23436__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	(() => {
+/******/ 		// getDefaultExport function for compatibility with non-harmony modules
+/******/ 		__nested_webpack_require_23436__.n = (module) => {
+/******/ 			const getter = module && module.__esModule ?
+/******/ 				() => (module['default']) :
+/******/ 				() => (module);
+/******/ 			__nested_webpack_require_23436__.d(getter, { a: getter });
+/******/ 			return getter;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter/value functions for harmony exports
+/******/ 		__nested_webpack_require_23436__.d = (exports, definition) => {
+/******/ 			if(Array.isArray(definition)) {
+/******/ 				var i = 0;
+/******/ 				while(i < definition.length) {
+/******/ 					var key = definition[i++];
+/******/ 					var binding = definition[i++];
+/******/ 					if(!__nested_webpack_require_23436__.o(exports, key)) {
+/******/ 						if(binding === 0) {
+/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
+/******/ 						} else {
+/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
+/******/ 						}
+/******/ 					} else if(binding === 0) { i++; }
+/******/ 				}
+/******/ 			} else {
+/******/ 				for(var key in definition) {
+/******/ 					if(__nested_webpack_require_23436__.o(definition, key) && !__nested_webpack_require_23436__.o(exports, key)) {
+/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 					}
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__nested_webpack_require_23436__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__nested_webpack_require_23436__.r = (exports) => {
+/******/ 			if(Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module is referenced by other modules so it can't be inlined
+/******/ 	let __nested_webpack_exports__ = __nested_webpack_require_23436__("./src/index.ts");
+/******/ 	__nested_webpack_exports__ = __nested_webpack_exports__["default"];
+/******/ 	
+/******/ 	return __nested_webpack_exports__;
+/******/ })()
+;
+});
+
+/***/ },
+
+/***/ "./src/page/components/Gallery/Gallery.js"
+/*!************************************************!*\
+  !*** ./src/page/components/Gallery/Gallery.js ***!
+  \************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -3128,15 +3153,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "../varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
-/* harmony import */ var _ImageCard_ImageCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../ImageCard/ImageCard */ "./src/page/ui/components/ImageCard/ImageCard.js");
+/* harmony import */ var _ImageCard_ImageCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../ImageCard/ImageCard */ "./src/page/components/ImageCard/ImageCard.js");
 /* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
-/* harmony import */ var _page_ui_helpers__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @page/ui/helpers */ "./src/page/ui/helpers.ts");
+/* harmony import */ var _page_helpers__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @page/helpers */ "./src/page/helpers.ts");
 
 
 
@@ -3153,12 +3178,12 @@ __webpack_require__.r(__webpack_exports__);
     <div .href>URL: <span @href></span></div>
 
     <div .option .url-filters>
-      ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("thumbnail-urls-exclude", { placeholder: "comma separated parts of thumbnail image URL", label: "Thumbnail URL exclude: " })}
-      ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("thumbnail-Urls-include", { placeholder: "comma separated parts of thumbnail image URL", label: "include: " })}
+      ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("thumbnail-urls-exclude", { placeholder: "comma separated parts of thumbnail image URL", label: "Thumbnail URL exclude: " })}
+      ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("thumbnail-Urls-include", { placeholder: "comma separated parts of thumbnail image URL", label: "include: " })}
     </div>
     <div .option .link-filters>
-      ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("original-href-exclude", { placeholder: "comma separated parts of thumbnail link", label: "link exclude: " })}
-      ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("original-href-include", { placeholder: "comma separated parts of thumbnail link", label: "include: " })}
+      ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("original-href-exclude", { placeholder: "comma separated parts of thumbnail link", label: "link exclude: " })}
+      ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_6__.input)("original-href-include", { placeholder: "comma separated parts of thumbnail link", label: "include: " })}
     </div>
 
     <div .total>Found total: <span @total></span>, displayed: <span @count></span></div>
@@ -3236,6 +3261,10 @@ __webpack_require__.r(__webpack_exports__);
     },
   },
   `
+    .main {
+      font-family: "Open Sans", sans-serif;
+    }
+
     .title {
       font-size: 30px;
       margin-top: 10px;
@@ -3322,10 +3351,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ "./src/page/ui/components/ImageCard/ImageCard.js"
-/*!*******************************************************!*\
-  !*** ./src/page/ui/components/ImageCard/ImageCard.js ***!
-  \*******************************************************/
+/***/ "./src/page/components/ImageCard/ImageCard.js"
+/*!****************************************************!*\
+  !*** ./src/page/components/ImageCard/ImageCard.js ***!
+  \****************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -3333,7 +3362,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "../varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_1__);
@@ -3460,10 +3489,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ "./src/page/ui/components/LogItem/LogItem.js"
-/*!***************************************************!*\
-  !*** ./src/page/ui/components/LogItem/LogItem.js ***!
-  \***************************************************/
+/***/ "./src/page/components/LogItem/LogItem.js"
+/*!************************************************!*\
+  !*** ./src/page/components/LogItem/LogItem.js ***!
+  \************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -3577,10 +3606,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ "./src/page/ui/components/Popup/Popup.js"
-/*!***********************************************!*\
-  !*** ./src/page/ui/components/Popup/Popup.js ***!
-  \***********************************************/
+/***/ "./src/page/components/Popup/Popup.js"
+/*!********************************************!*\
+  !*** ./src/page/components/Popup/Popup.js ***!
+  \********************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -3588,15 +3617,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "../varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
 /* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! simple-els */ "../simple-els/dist/simple-els.js");
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
-/* harmony import */ var _LogItem_LogItem__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../LogItem/LogItem */ "./src/page/ui/components/LogItem/LogItem.js");
-/* harmony import */ var _page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @page/ui/helpers */ "./src/page/ui/helpers.ts");
-/* harmony import */ var _styles_css__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./styles.css */ "./src/page/ui/components/Popup/styles.css");
+/* harmony import */ var _LogItem_LogItem__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../LogItem/LogItem */ "./src/page/components/LogItem/LogItem.js");
+/* harmony import */ var _page_helpers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @page/helpers */ "./src/page/helpers.ts");
+/* harmony import */ var _styles_css__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./styles.css */ "./src/page/components/Popup/styles.css");
 
 
 
@@ -3635,41 +3664,41 @@ function closeSettings() {
       <div>
         <div .option .starting-number title='if naming options is not "Original"'>
           <p>Add numeric <select @prefix ><option value="false">suffixes</option><option value="true">prefixes</option></select> starting from:</p>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("starting-number", { placeholder: 1, type: "number" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("starting-number", { placeholder: 1, type: "number" })}
         </div>
         <div .option .fileposition>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("position-from", { placeholder: "first", type: "number", label: "Download found files from:" })}
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("position-to", { placeholder: "last", type: "number", label: "to: " })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("position-from", { placeholder: "first", type: "number", label: "Download found files from:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("position-to", { placeholder: "last", type: "number", label: "to: " })}
         </div>
         <div .option .filetypes title="comma or space separated file extensions, like: svg, gif...">
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("types-exclude", { placeholder: "comma separated", label: "File types ignore:" })}
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("types-include", { placeholder: "file extensions", label: "include:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("types-exclude", { placeholder: "comma separated", label: "File types ignore:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("types-include", { placeholder: "file extensions", label: "include:" })}
         </div>
         <div .option .filesize>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("size-min", { placeholder: "0 bytes", type: "number", label: "File size from:" })}
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("size-max", { placeholder: "indefinite", type: "number", label: "to:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("size-min", { placeholder: "0 bytes", type: "number", label: "File size from:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("size-max", { placeholder: "indefinite", type: "number", label: "to:" })}
         </div>
         <div .option .url-parts>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("urls-exclude", { placeholder: "comma separated parts of original image URL", label: "Image URL exclude:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("urls-exclude", { placeholder: "comma separated parts of original image URL", label: "Image URL exclude:" })}
         </div>
         <div .option .url-parts .include>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("urls-include", { placeholder: "comma separated parts of original image URL", label: "include:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("urls-include", { placeholder: "comma separated parts of original image URL", label: "include:" })}
         </div>
 
         <div .option .thumbnail-selector>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("thumbnail-selector", { placeholder: "CSS for a thumbnail if it can't be found automatically", label: "Thumbnail selector:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("thumbnail-selector", { placeholder: "CSS for a thumbnail if it can't be found automatically", label: "Thumbnail selector:" })}
         </div>
         <div .option .original-selector>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("original-selector", { placeholder: "CSS for an original image if a thumbnail links to a HTML page", title: "Required for cases when the thumbnail refers to a full HTML page instead of a media resource", label: "Original image selector:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("original-selector", { placeholder: "CSS for an original image if a thumbnail links to a HTML page", title: "Required for cases when the thumbnail refers to a full HTML page instead of a media resource", label: "Original image selector:" })}
         </div>
         <div .option .file-naming>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.select)("file-naming", ["Title", "URL", "Original"], { label: "File naming:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.select)("file-naming", ["Title", "URL", "Original"], { label: "File naming:" })}
         </div>
         <div .option .save-folder>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("save-folder", { placeholder: "in addition to already defined", label: "Save folder:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("save-folder", { placeholder: "in addition to already defined", label: "Save folder:" })}
         </div>
         <div .option .filename-length>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("filename-length", { placeholder: "100", type: "number", label: "Max filename length:" })}
+          ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("filename-length", { placeholder: "100", type: "number", label: "Max filename length:" })}
         </div>
       </div>
       <div .options-buttons>

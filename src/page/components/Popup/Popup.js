@@ -3,7 +3,7 @@ import create from "simple-els";
 import { MessagePopup } from "@common/messages/popup";
 import { DEFAULT_DOWNLOAD_SETTINGS, EXTENSION_NAME } from "@common/consts";
 import LogItem from "../LogItem/LogItem";
-import { input, select } from "@page/ui/helpers";
+import { input, select } from "@page/helpers";
 import styles from "./styles.css";
 
 function closePopup() {

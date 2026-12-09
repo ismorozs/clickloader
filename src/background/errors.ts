@@ -47,8 +47,16 @@ function noThumbnails(tab: ITab, { thumbnailSelector }: IDownloadOptions) {
   };
 }
 
+function galleryFromExtension () {
+  return {
+    text: [
+      `Trying to open a gallery from an extension tab. It doesn't make sense.`,
+    ],
+  };
+}
+
 function notValidSize(
-  { file, url }: { url: string, file?: Blob },
+  { file, url }: { url: string; file?: Blob },
   { sizeMin, sizeMax }: IDownloadOptions,
   orderedNumber?: number,
 ) {
@@ -62,7 +70,7 @@ function notValidSize(
 }
 
 function notValidType(
-  { file, url }: { url: string, file?: Blob },
+  { file, url }: { url: string; file?: Blob },
   { typesExclude, typesInclude }: IDownloadOptions,
   orderedNumber?: number,
 ) {
@@ -83,7 +91,7 @@ function notValidType(
 }
 
 function notValidUrl(
-  { url } : { url: string },
+  { url }: { url: string },
   { urlsInclude, urlsExclude }: IDownloadOptions,
   orderedNumber?: number,
 ) {
@@ -103,12 +111,13 @@ function notValidUrl(
   };
 }
 
-function generalFetchError({ url }: { url: string }, options: IDownloadOptions, orderedNumber?: number) {
+function generalFetchError(
+  { url }: { url: string },
+  options: IDownloadOptions,
+  orderedNumber?: number,
+) {
   return {
-    text: [
-      `Unable to download ${orderedNumber} file. Network error`,
-      url,
-    ],
+    text: [`Unable to download ${orderedNumber} file. Network error`, url],
   };
 }
 
@@ -119,7 +128,8 @@ export default {
   notValidSize,
   notValidType,
   generalFetchError,
-  notValidUrl
+  notValidUrl,
+  galleryFromExtension,
 };
 
 export const FetchFileErrors = {

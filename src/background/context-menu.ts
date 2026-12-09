@@ -6,7 +6,7 @@ import { openSettings, openGalleryPage } from "./actions";
 import { getCurrentTab } from "./helpers";
 import { updatePopup } from "./messages";
 import { DEFAULT_DOWNLOAD_SETTINGS } from "@common/consts";
-import { isBackgroundTab, normalizeFolderName } from "@common/helpers";
+import { normalizeFolderName } from "@common/helpers";
 
 const EVENT_MEANINGS = {
   contextmenu: "Right-click",
@@ -80,12 +80,6 @@ export async function setupContextMenu(currentTab?: ITab) {
         ]),
       );
 
-  const galleryOption = isBackgroundTab(tab)
-    ? {}
-    : {
-        [TITLE.SHOW_PICTURES_GALERY]: openGalleryPage,
-      };
-
   await createContextMenu({
     [TITLE.MAIN(active)]: {
       [TITLE.SWITCH(active)]: onSwitchClicked.bind(null, !active),
@@ -95,7 +89,7 @@ export async function setupContextMenu(currentTab?: ITab) {
       [TITLE.METHOD_SUBMENU(saveMethod)]: saveMehodSubmenu,
       [separator(1)]: null,
       [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAll,
-      ...galleryOption,
+      [TITLE.SHOW_PICTURES_GALERY]: openGalleryPage,
       [separator(2)]: null,
       [TITLE.SETTINGS]: openSettings,
     },

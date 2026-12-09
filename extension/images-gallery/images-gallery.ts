@@ -1,6 +1,6 @@
 import '../page-script';
 import Varstor from 'varstor';
-import Gallery from '@page/ui/components/Gallery/Gallery';
+import Gallery from '@page/components/Gallery/Gallery';
 
 await Varstor.add({
   imagesData: [],

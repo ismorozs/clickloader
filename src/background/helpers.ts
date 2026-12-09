@@ -9,21 +9,16 @@ import Messages from "@common/messages";
 import State from "@common/state";
 import { updatePopup, updatePopupLog } from "./messages";
 import {
-  isHTTPUrl,
   extractExtension,
   removeForbiddenCharacters,
   extractOriginalFileName,
   checkFileForErrors,
+  normalizeFolderName,
 } from "@common/helpers";
 import { SCRIPTS, FETCH_FILE_ERRORS, MAX_FILE_NAME } from "@common/consts";
 import Errors, { FetchFileErrors } from "./errors";
 
 export async function executeScript(tab: ITab, file: string) {
-  if (!isHTTPUrl(tab.url || tab.pendingUrl)) {
-    console.log(`!!! Can't execute script "${file}" on a non-HTTP tab ${tab.url}`);
-    return;
-  }
-
   try {
     try {
       return await browser.scripting.executeScript({
@@ -36,7 +31,7 @@ export async function executeScript(tab: ITab, file: string) {
       return await browser.tabs.executeScript(tab.id, { file });
     }
   } catch (e) {
-    console.error(e);
+    console.log(`!!! Error executing "${file}" on ${tab.url}`, e);
   }
 }
 
@@ -196,7 +191,7 @@ export async function browserDownload(
   const downloadId = await browser.downloads.download({
     url: URL.createObjectURL(file),
     saveAs: false,
-    filename: `${fileFolder}${filename}`,
+    filename: `${fileFolder ? `${fileFolder}/` : ""}${filename}`,
   });
 
   updatePopupLog({ downloadId, text: [filename] }, tab);
@@ -234,10 +229,7 @@ export function getFileName(
     0,
     filenameLength || MAX_FILE_NAME,
   );
-  const folderPath = `${defaultRules.saveFolder}/${saveFolder}/`.replace(
-    /\/+/g,
-    "/",
-  );
+  const folderPath = normalizeFolderName(`${defaultRules.saveFolder}/${saveFolder}/`);
   const fileExtension = extractExtension(downloadUrl);
   const filename = `${namePrefix}${name}${nameSuffix}.${fileExtension}`;
 

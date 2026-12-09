@@ -4,7 +4,7 @@ import Messages from "@common/messages";
 import ImageCard from "../ImageCard/ImageCard";
 import { downloadOptionSplit, isIncluded } from "@common/helpers";
 import { EXTENSION_NAME } from "@common/consts";
-import { input } from "@page/ui/helpers";
+import { input } from "@page/helpers";
 
 export default create(
   (_) =>
@@ -97,6 +97,10 @@ export default create(
     },
   },
   `
+    .main {
+      font-family: "Open Sans", sans-serif;
+    }
+
     .title {
       font-size: 30px;
       margin-top: 10px;
