@@ -7,19 +7,22 @@ import {
   saveContent,
   showDownload,
   openDownload,
-  openGalleryPage,
 } from "./actions";
 import { normalizeDownloadOptions } from "@common/helpers";
 
 Messages.saveContent(saveContent);
 Messages.updateState(async (state: IMessageNewState) => {
-  if (state["pageRules"]) {
+  if (state.pageRules) {
     await State.set({ pageRules: [] });
+  }
+
+  if (state.saveFolders) {
+    await State.set({ saveFolders: [] });
   }
 
   State.set(state);
 });
-Messages.setupGallery(() => State.get().galleryData);
+Messages.getGalleryData(() => State.get().galleryData);
 
 MessagePopup.stopDownloading(({ id }: IMessageStopDownloading) =>
   isDownloadingInProgress(id, false),
@@ -27,9 +30,6 @@ MessagePopup.stopDownloading(({ id }: IMessageStopDownloading) =>
 MessagePopup.showDownload(showDownload);
 MessagePopup.openDownload(openDownload);
 MessagePopup.openSettings(openSettings);
-MessagePopup.openGalleryPage((message: IDownloadOptions) => {
-  openGalleryPage(normalizeDownloadOptions(message));
-});
 MessagePopup.downloadAllOriginalImages((message: IDownloadOptions) => {
   downloadAllOriginalImages(normalizeDownloadOptions(message));
 });

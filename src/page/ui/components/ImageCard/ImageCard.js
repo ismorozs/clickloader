@@ -1,6 +1,6 @@
-import Varstor from 'varstor';
-import create from 'simple-els';
-import Messages from '@common/messages';
+import Varstor from "varstor";
+import create from "simple-els";
+import Messages from "@common/messages";
 
 export default create(
   `
@@ -15,14 +15,14 @@ export default create(
     <div .url-containers>
       <span @num></span>
         <p .url-container>
-          <a @thumbnail-link target="_blank" >Thumbnail image</a>
+          <a @thumbnail-link target="_blank" >Thumbnail URL</a>
           <span @url .full-url></span>
         </p>/<p .url-container>
           <a @original-link target="_blank" >link</a>
           <span @href .full-url></span>
         </p>
       </div>
-  </div>  
+  </div>
 `,
   {
     url_text: (url) => url,
@@ -37,9 +37,14 @@ export default create(
     thumbnailLink_attrs: (url) => ({ href: url }),
     download_click: (e, { get }) => {
       const { imagesData } = Varstor();
-      const { num } = get();
-      console.log(imagesData[num]);
-      Messages.saveContent(imagesData[num]);
+      const { url, href } = get();
+      const index = imagesData.findIndex(
+        ({ thumbnail, original }) =>
+          thumbnail.url === url && original.href === href,
+      );
+      const imageData = imagesData[index];
+      imageData.orderedNumber = index + 1;
+      Messages.saveContent(imageData);
     },
   },
   `
@@ -85,10 +90,6 @@ export default create(
       background-color: white;
       padding: 4px;
       border: 1px solid black;
-    }
-
-    .url-container:hover {
-
     }
 
     .url-container:hover .full-url {

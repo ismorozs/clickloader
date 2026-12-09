@@ -4,9 +4,12 @@ import Gallery from '@page/ui/components/Gallery/Gallery';
 
 await Varstor.add({
   imagesData: [],
-  options: {},
   pageHref: "",
   pageTitle: "",
+  thumbnailUrlsExclude: "",
+  thumbnailUrlsInclude: "",
+  originalHrefExclude: "",
+  originalHrefInclude: "",
 });
 
 Gallery({}, document.body, { isNoShadow: true });

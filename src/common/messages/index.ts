@@ -5,6 +5,6 @@ export default createMessages([
   "getOriginalImageUrl",
   "saveContent",
   "updateState",
-  "setupGallery",
+  "getGalleryData",
   "gatherAllThumbnails",
 ]);

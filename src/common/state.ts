@@ -16,13 +16,12 @@ await Varstor.addPersistent({
   pageRules: [["", "", "", "", ""]],
 });
 
-export function getPageRules(url: string): IPageRules {
+export function getPageSettings(url: string): IPageSettings {
   const { pageRules, fileNaming } = Varstor.get();
-  let pagesRules;
+  let pageSettings;
   for (const params of pageRules) {
-    console.log(url, params);
     if (url.startsWith(params[0])) {
-      pagesRules = {
+      pageSettings = {
         url: params[0],
         thumbnailSelector: params[1],
         originalSelector: params[2],
@@ -34,7 +33,7 @@ export function getPageRules(url: string): IPageRules {
     }
   }
 
-  return pagesRules?.url?.length ? pagesRules : {} as IPageRules;
+  return pageSettings?.url?.length ? pageSettings : {} as IPageSettings;
 }
 
 export function isDownloadingInProgress(id: number, boolean?: boolean) {
@@ -60,7 +59,7 @@ export const isScriptUsed = tabState;
 export default {
   ...Varstor,
   isDownloadingInProgress,
-  getPageRules,
+  getPageSettings,
   isScriptUsed: tabState,
   rootFolder: () => EXTENSION_NAME + "/",
 };

@@ -4,14 +4,6 @@ import { SCRIPTS } from "@common/consts";
 import { isScriptUsed } from "@common/state";
 import { formatTime } from "@common/helpers";
 
-// export async function updatePopupLog(downloadId: number, downloadUrl: IDownloadData, downloadTab: ITab) {
-//   await updatePopup(
-//     {
-//       log: [[{ text: dow }]],
-//     },
-//     downloadTab,
-//   );
-// }
 
 export async function updatePopupLog(
   {

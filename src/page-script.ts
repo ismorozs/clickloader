@@ -3,7 +3,7 @@ import { MessagePopup } from "@common/messages/popup";
 import Popup from "@page/ui/components/Popup/Popup";
 import {
   DEFAULT_DOWNLOAD_SETTINGS,
-  DEFAULT_SPECIAL_RULES,
+  DEFAULT_PAGE_SETTINGS,
 } from "@common/consts";
 import Messages from "@common/messages";
 import { switchClickHandler, gatherAllThumbnails } from "@page/actions";
@@ -16,7 +16,7 @@ if (!window.hasRun) {
     currentCount: 0,
     id: 0,
     total: 0,
-    ...DEFAULT_SPECIAL_RULES,
+    ...DEFAULT_PAGE_SETTINGS,
     ...DEFAULT_DOWNLOAD_SETTINGS,
   });
 

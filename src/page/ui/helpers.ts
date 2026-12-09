@@ -1,5 +1,5 @@
 export function input(binding: string, attrs: Record<string, string>) {
-  const label = attrs.label ? `<p>${attrs.label}</p>` : "";
+  const label = attrs.label ? `<p .option-label>${attrs.label}</p>` : "";
   const type = attrs.type ? "" : "type='text'";
   delete attrs.label;
   const attrsStr = Object.entries(attrs)

@@ -32,10 +32,6 @@ export const DEFAULT_DOWNLOAD_SETTINGS = {
   positionTo: "",
   typesExclude: "",
   typesInclude: "",
-  originalHrefInclude: "",
-  originalHrefExclude: "",
-  thumbnailUrlsInclude: "",
-  thumbnailUrlsExclude: "",
   urlsExclude: "",
   urlsInclude: "",
   sizeMin: "",
@@ -43,7 +39,7 @@ export const DEFAULT_DOWNLOAD_SETTINGS = {
   filenameLength: MAX_FILE_NAME,
 };
 
-export const DEFAULT_SPECIAL_RULES = {
+export const DEFAULT_PAGE_SETTINGS = {
   originalSelector: "",
   fileNaming: "Title",
   saveFolder: "",

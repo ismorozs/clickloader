@@ -3399,7 +3399,7 @@ module.exports = function (i) {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DEFAULT_DOWNLOAD_SETTINGS: () => (/* binding */ DEFAULT_DOWNLOAD_SETTINGS),
-/* harmony export */   DEFAULT_SPECIAL_RULES: () => (/* binding */ DEFAULT_SPECIAL_RULES),
+/* harmony export */   DEFAULT_PAGE_SETTINGS: () => (/* binding */ DEFAULT_PAGE_SETTINGS),
 /* harmony export */   DELIMITER: () => (/* binding */ DELIMITER),
 /* harmony export */   EXTENSION_NAME: () => (/* binding */ EXTENSION_NAME),
 /* harmony export */   EXTENSION_TECH_NAME: () => (/* binding */ EXTENSION_TECH_NAME),
@@ -3437,17 +3437,13 @@ const DEFAULT_DOWNLOAD_SETTINGS = {
     positionTo: "",
     typesExclude: "",
     typesInclude: "",
-    originalHrefInclude: "",
-    originalHrefExclude: "",
-    thumbnailUrlsInclude: "",
-    thumbnailUrlsExclude: "",
     urlsExclude: "",
     urlsInclude: "",
     sizeMin: "",
     sizeMax: "",
     filenameLength: MAX_FILE_NAME,
 };
-const DEFAULT_SPECIAL_RULES = {
+const DEFAULT_PAGE_SETTINGS = {
     originalSelector: "",
     fileNaming: "Title",
     saveFolder: "",
@@ -3469,37 +3465,31 @@ const FETCH_FILE_ERRORS = {
 /*!*******************************!*\
   !*** ./src/common/helpers.ts ***!
   \*******************************/
-(module, __webpack_exports__, __webpack_require__) {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DOWNLOAD_SETTINGS_NORMALIZE_FN: () => (/* binding */ DOWNLOAD_SETTINGS_NORMALIZE_FN),
-/* harmony export */   combine: () => (/* binding */ combine),
-/* harmony export */   createSafeFolderName: () => (/* binding */ createSafeFolderName),
+/* harmony export */   checkFileForErrors: () => (/* binding */ checkFileForErrors),
 /* harmony export */   downloadOptionSplit: () => (/* binding */ downloadOptionSplit),
 /* harmony export */   downloadOptionToMaxNumber: () => (/* binding */ downloadOptionToMaxNumber),
 /* harmony export */   downloadOptionToNumber: () => (/* binding */ downloadOptionToNumber),
 /* harmony export */   extractExtension: () => (/* binding */ extractExtension),
+/* harmony export */   extractOriginalFileName: () => (/* binding */ extractOriginalFileName),
 /* harmony export */   formatTime: () => (/* binding */ formatTime),
-/* harmony export */   getFileName: () => (/* binding */ getFileName),
+/* harmony export */   isBackgroundTab: () => (/* binding */ isBackgroundTab),
 /* harmony export */   isHTTPUrl: () => (/* binding */ isHTTPUrl),
 /* harmony export */   isIncluded: () => (/* binding */ isIncluded),
 /* harmony export */   isMediaResource: () => (/* binding */ isMediaResource),
 /* harmony export */   isValidUrl: () => (/* binding */ isValidUrl),
 /* harmony export */   isVideo: () => (/* binding */ isVideo),
 /* harmony export */   normalizeDownloadOptions: () => (/* binding */ normalizeDownloadOptions),
+/* harmony export */   normalizeFolderName: () => (/* binding */ normalizeFolderName),
 /* harmony export */   padZero: () => (/* binding */ padZero),
 /* harmony export */   removeForbiddenCharacters: () => (/* binding */ removeForbiddenCharacters)
 /* harmony export */ });
-/* harmony import */ var _state__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./state */ "./src/common/state.ts");
-/* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_state__WEBPACK_IMPORTED_MODULE_0__]);
-var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
-_state__WEBPACK_IMPORTED_MODULE_0__ = __webpack_async_dependencies_result__[0];
-
-
+/* harmony import */ var _consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./consts */ "./src/common/consts.ts");
 
 const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
     startingNumber: downloadOptionToNumber,
@@ -3511,10 +3501,6 @@ const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
     typesExclude: downloadOptionSplit,
     urlsInclude: downloadOptionSplit,
     urlsExclude: downloadOptionSplit,
-    thumbnailUrlsExclude: downloadOptionSplit,
-    thumbnailUrlsInclude: downloadOptionSplit,
-    originalHrefExclude: downloadOptionSplit,
-    originalHrefInclude: downloadOptionSplit,
     filenameLength: downloadOptionToNumber,
 };
 function removeForbiddenCharacters(str) {
@@ -3535,11 +3521,8 @@ function isVideo(url) {
 function isValidUrl(url) {
     return url && url !== null && url.length && url !== "null";
 }
-function createSafeFolderName(string) {
-    let folderName = removeForbiddenCharacters(string)
-        .replace(/\/+/g, "/")
-        .replace(/^\/|\/$/g, "");
-    return folderName;
+function normalizeFolderName(string) {
+    return string.replace(/\/+/g, "/").replace(/^\/|\/$/g, "");
 }
 function isMediaResource(url, domainName) {
     return ((domainName.length && url.slice(domainName.length).split(".")[1]) ||
@@ -3547,25 +3530,6 @@ function isMediaResource(url, domainName) {
 }
 function extractOriginalFileName(url) {
     return url.split("/").slice(-1)[0].split(".")[0];
-}
-function getFileName(pictureData, options) {
-    const defaultRules = _state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
-    const { thumbnail, original, orderedNumber, downloadUrl } = pictureData;
-    const pageRules = (0,_state__WEBPACK_IMPORTED_MODULE_0__.getPageRules)(thumbnail.href);
-    const { suffix, prefix, filenameLength } = options || {};
-    const fileNaming = options?.fileNaming || pageRules.fileNaming || defaultRules.fileNaming;
-    const longName = fileNaming === "URL"
-        ? thumbnail.href
-        : fileNaming === "Original"
-            ? extractOriginalFileName(original.url || original.href)
-            : thumbnail.title;
-    const prefixText = fileNaming !== "Original" ? (prefix ? `${orderedNumber}. ` : "") : "";
-    const nameEnding = fileNaming !== "Original" ? (suffix ? ` (${orderedNumber})` : "") : "";
-    const name = removeForbiddenCharacters(longName).substring(0, filenameLength || _consts__WEBPACK_IMPORTED_MODULE_1__.MAX_FILE_NAME);
-    const folderPath = `${defaultRules.saveFolder ? defaultRules.saveFolder + "/" : ""}${options?.saveFolder || pageRules.saveFolder}/`.replace(/\/+/g, "/");
-    const fileExtension = extractExtension(downloadUrl);
-    const filename = `${prefixText}${name}${nameEnding}.${fileExtension}`;
-    return { name, filename, folderPath };
 }
 function downloadOptionToNumber(str) {
     return +str ? +str : 1;
@@ -3598,19 +3562,34 @@ function padZero(num) {
     return num < 10 ? `0${num}` : num;
 }
 function isIncluded(str, strings) {
-    return strings.length && strings.some((s) => str && str.indexOf(s) > -1);
+    return (strings.length && strings.some((s) => str && str.indexOf(s) > -1));
 }
-function combine(newObj, prevObj = {}) {
-    for (const [key, value] of Object.entries(newObj)) {
-        if (Array.isArray(value)) {
-            newObj[key] = [...newObj[key], ...prevObj?.[key]];
+function checkFileForErrors({ url, file }, options) {
+    if (!options) {
+        return;
+    }
+    const { urlsExclude, urlsInclude, sizeMax, sizeMin, typesExclude, typesInclude, } = options;
+    if (isIncluded(url, urlsExclude) ||
+        (urlsInclude.length && !isIncluded(url, urlsInclude))) {
+        return _consts__WEBPACK_IMPORTED_MODULE_0__.FETCH_FILE_ERRORS.URL;
+    }
+    if (file) {
+        if (file.size > sizeMax || file.size < sizeMin) {
+            return _consts__WEBPACK_IMPORTED_MODULE_0__.FETCH_FILE_ERRORS.SIZE;
+        }
+        if (isIncluded(file.type, typesExclude) ||
+            (typesInclude.length && !isIncluded(file.type, typesInclude))) {
+            return _consts__WEBPACK_IMPORTED_MODULE_0__.FETCH_FILE_ERRORS.TYPE;
         }
     }
-    return newObj;
+}
+function isBackgroundTab(tab) {
+    return (tab?.url?.startsWith("chrome-extension:") ||
+        tab?.pendingUrl?.startsWith("chrome-extension:") ||
+        tab?.url?.startsWith("moz-extension:") ||
+        tab?.pendingUrl?.startsWith("moz-extension:"));
 }
 
-__webpack_async_result__();
-} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -3717,7 +3696,7 @@ __webpack_require__.r(__webpack_exports__);
     "getOriginalImageUrl",
     "saveContent",
     "updateState",
-    "setupGallery",
+    "getGalleryData",
     "gatherAllThumbnails",
 ]));
 
@@ -3762,7 +3741,7 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   getPageRules: () => (/* binding */ getPageRules),
+/* harmony export */   getPageSettings: () => (/* binding */ getPageSettings),
 /* harmony export */   isDownloadingInProgress: () => (/* binding */ isDownloadingInProgress),
 /* harmony export */   isScriptUsed: () => (/* binding */ isScriptUsed),
 /* harmony export */   tabState: () => (/* binding */ tabState)
@@ -3785,13 +3764,12 @@ await varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().addPersistent(
     tryOriginal: false,
     pageRules: [["", "", "", "", ""]],
 });
-function getPageRules(url) {
+function getPageSettings(url) {
     const { pageRules, fileNaming } = varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default().get();
-    let pagesRules;
+    let pageSettings;
     for (const params of pageRules) {
-        console.log(url, params);
         if (url.startsWith(params[0])) {
-            pagesRules = {
+            pageSettings = {
                 url: params[0],
                 thumbnailSelector: params[1],
                 originalSelector: params[2],
@@ -3802,7 +3780,7 @@ function getPageRules(url) {
             break;
         }
     }
-    return pagesRules?.url?.length ? pagesRules : {};
+    return pageSettings?.url?.length ? pageSettings : {};
 }
 function isDownloadingInProgress(id, boolean) {
     return tabState(id, "isDownloadingInProgress", boolean);
@@ -3822,7 +3800,7 @@ const isScriptUsed = tabState;
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
     ...(varstor_webextension__WEBPACK_IMPORTED_MODULE_0___default()),
     isDownloadingInProgress,
-    getPageRules,
+    getPageSettings,
     isScriptUsed: tabState,
     rootFolder: () => _consts__WEBPACK_IMPORTED_MODULE_1__.EXTENSION_NAME + "/",
 });
@@ -3848,9 +3826,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
 /* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
 /* harmony import */ var _page_actions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @page/actions */ "./src/page/actions.ts");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_page_ui_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__]);
-var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
-_page_ui_components_Popup_Popup__WEBPACK_IMPORTED_MODULE_2__ = __webpack_async_dependencies_result__[0];
 
 
 
@@ -3865,7 +3840,7 @@ if (!window.hasRun) {
         currentCount: 0,
         id: 0,
         total: 0,
-        ..._common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_SPECIAL_RULES,
+        ..._common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_PAGE_SETTINGS,
         ..._common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_DOWNLOAD_SETTINGS,
     });
     _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__.MessagePopup.update((newState) => {
@@ -3993,7 +3968,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   select: () => (/* binding */ select)
 /* harmony export */ });
 function input(binding, attrs) {
-    const label = attrs.label ? `<p>${attrs.label}</p>` : "";
+    const label = attrs.label ? `<p .option-label>${attrs.label}</p>` : "";
     const type = attrs.type ? "" : "type='text'";
     delete attrs.label;
     const attrsStr = Object.entries(attrs)
@@ -4043,8 +4018,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
 /* harmony import */ var _common_markup__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @common/markup */ "./src/common/markup.ts");
 /* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__, _common_helpers__WEBPACK_IMPORTED_MODULE_3__]);
-([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__, _common_helpers__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__]);
+([_common_state__WEBPACK_IMPORTED_MODULE_0__, _page_script__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
 
 
@@ -4052,13 +4027,13 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_com
 
 
 
-const NEW_FOLDER_INPUT = document.querySelector('.newFolder');
-const FOLDERS_LIST = document.querySelector('.saveFoldersList');
-const SPECIAL_RULES_LIST = document.querySelector('.specialRulesList');
+const NEW_FOLDER_INPUT = document.querySelector(".newFolder");
+const FOLDERS_LIST = document.querySelector(".saveFoldersList");
+const SPECIAL_RULES_LIST = document.querySelector(".specialRulesList");
 const UPLOAD_RULES_INPUT = document.querySelector(".uploadRulesInput");
 
-const RULES_KEYS = ['url', 'thumbImg', 'image', 'naming', 'folder'];
-const NAMING_OPTIONS = ['Title', 'URL', 'Original'];
+const RULES_KEYS = ["url", "thumbImg", "image", "naming", "folder"];
+const NAMING_OPTIONS = ["Title", "URL", "Original"];
 
 (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.setupEventHandler)(FOLDERS_LIST, "click", handleFolder);
 (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.setupEventHandler)(SPECIAL_RULES_LIST, "click", handleSpecialRules);
@@ -4072,18 +4047,18 @@ const NAMING_OPTIONS = ['Title', 'URL', 'Original'];
 
 setupOptions();
 
-async function setupOptions () {
+async function setupOptions() {
   await setupFoldersList();
   await setupSpecialRules();
 }
 
-async function setupSpecialRules () {
+async function setupSpecialRules() {
   const { pageRules } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
   (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.emptyNode)(SPECIAL_RULES_LIST);
 
   pageRules.forEach((params, rowIdx) => {
     const row = (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.createElement)("tr", "");
-    
+
     params.forEach((value, i) => {
       const name = RULES_KEYS[i];
       let input;
@@ -4125,11 +4100,14 @@ async function setupFoldersList() {
       return;
     }
 
-    const item = document.createElement('li');
-    const folderPath = (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.createElement)('span', '/' + folder, ['folderPath']);
-    const editButton = (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.createElement)('button', 'Edit', ['edit']);
+    const item = document.createElement("li");
+    const folderPath = (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.createElement)("span", "/" + folder, ["folderPath"]);
+    const editButton = (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.createElement)("button", "Edit", ["edit"]);
     editButton.dataset.folder = folder;
-    const removeButton = (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.createElement)('button', 'Forget', ['remove', 'attentionButton']);
+    const removeButton = (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.createElement)("button", "Forget", [
+      "remove",
+      "attentionButton",
+    ]);
     removeButton.dataset.folder = folder;
     item.appendChild(folderPath);
     item.appendChild(editButton);
@@ -4139,8 +4117,10 @@ async function setupFoldersList() {
   });
 }
 
-function saveNewFolder () {
-  const newFolder = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.createSafeFolderName)(NEW_FOLDER_INPUT.value);
+function saveNewFolder() {
+  const newFolder = (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.normalizeFolderName)(
+    (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.removeForbiddenCharacters)(NEW_FOLDER_INPUT.value),
+  );
 
   const { saveFolders } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
 
@@ -4149,25 +4129,25 @@ function saveNewFolder () {
     saveFolders.sort();
   }
 
-  _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ saveFolders, saveFolder: newFolder });
+  _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ saveFolders });
 
-  NEW_FOLDER_INPUT.value = '';
+  NEW_FOLDER_INPUT.value = "";
 }
 
-function handleFolder (e) {
+function handleFolder(e) {
   const el = e.target;
 
-  if (el.classList.contains('edit')) {
-    editFolder( el.dataset.folder );
+  if (el.classList.contains("edit")) {
+    editFolder(el.dataset.folder);
     return;
   }
 
-  if (el.classList.contains('remove')) {
-    removeFolder( el.dataset.folder );
+  if (el.classList.contains("remove")) {
+    removeFolder(el.dataset.folder);
   }
 }
 
-function handleSpecialRules (e) {
+function handleSpecialRules(e) {
   const el = e.target;
 
   if (el.classList.contains("remove")) {
@@ -4175,7 +4155,7 @@ function handleSpecialRules (e) {
   }
 }
 
-function removeRule (index) {
+function removeRule(index) {
   const { pageRules } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
 
   pageRules.splice(index, 1);
@@ -4183,20 +4163,23 @@ function removeRule (index) {
   _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ pageRules });
 }
 
-function editFolder (folder) {
+function editFolder(folder) {
   NEW_FOLDER_INPUT.value = folder;
   setTimeout(() => NEW_FOLDER_INPUT.focus());
 }
 
-function removeFolder (folder) {
+function removeFolder(folder) {
   const { saveFolders, saveFolder } = _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].get();
 
-  saveFolders.splice( saveFolders.indexOf(folder), 1 );
-  
-  _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ saveFolders, saveFolder: folder === saveFolder ? _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].rootFolder() : saveFolder });
+  saveFolders.splice(saveFolders.indexOf(folder), 1);
+
+  _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({
+    saveFolders,
+    saveFolder: folder === saveFolder ? _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].rootFolder() : saveFolder,
+  });
 }
 
-function saveSpecialRules () {
+function saveSpecialRules() {
   const newSpecialRules = [];
 
   Array.from(SPECIAL_RULES_LIST.children).forEach((rulesRow) => {
@@ -4210,7 +4193,9 @@ function saveSpecialRules () {
       }
 
       if ((0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.hasClass)(input, "folder")) {
-        newRules.push((0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.createSafeFolderName)(input.value));
+        newRules.push(
+          (0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.normalizeFolderName)((0,_common_helpers__WEBPACK_IMPORTED_MODULE_3__.removeForbiddenCharacters)(input.value)),
+        );
         return;
       }
 
@@ -4229,7 +4214,7 @@ function saveSpecialRules () {
   return newSpecialRules;
 }
 
-function downloadSpecialRules () {
+function downloadSpecialRules() {
   const newSpecialRules = saveSpecialRules();
 
   const text = newSpecialRules.reduce(
@@ -4240,10 +4225,12 @@ function downloadSpecialRules () {
   (0,_common_markup__WEBPACK_IMPORTED_MODULE_4__.downloadFile)(text, "text/plain", "Save on Click Rules.txt");
 }
 
-function uploadSpecialRules (e) {
+function uploadSpecialRules(e) {
   const reader = new FileReader();
   reader.addEventListener("load", () => {
-    const pageRules = reader.result.split(_common_consts__WEBPACK_IMPORTED_MODULE_5__.DELIMITER.V).map((str) => str.split(_common_consts__WEBPACK_IMPORTED_MODULE_5__.DELIMITER.H));
+    const pageRules = reader.result
+      .split(_common_consts__WEBPACK_IMPORTED_MODULE_5__.DELIMITER.V)
+      .map((str) => str.split(_common_consts__WEBPACK_IMPORTED_MODULE_5__.DELIMITER.H));
     pageRules.pop();
     _common_state__WEBPACK_IMPORTED_MODULE_0__["default"].set({ pageRules });
   });
@@ -4271,10 +4258,9 @@ __webpack_async_result__();
 /*!***************************************************!*\
   !*** ./src/page/ui/components/LogItem/LogItem.js ***!
   \***************************************************/
-(module, __webpack_exports__, __webpack_require__) {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
@@ -4283,9 +4269,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var simple_els__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(simple_els__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _common_messages_popup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages/popup */ "./src/common/messages/popup.ts");
 /* harmony import */ var _common_helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @common/helpers */ "./src/common/helpers.ts");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_common_helpers__WEBPACK_IMPORTED_MODULE_2__]);
-var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
-_common_helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_async_dependencies_result__[0];
 
 
 
@@ -4385,8 +4368,6 @@ _common_helpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_async_dependencies_resu
   `,
 ));
 
-__webpack_async_result__();
-} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -4394,10 +4375,9 @@ __webpack_async_result__();
 /*!***********************************************!*\
   !*** ./src/page/ui/components/Popup/Popup.js ***!
   \***********************************************/
-(module, __webpack_exports__, __webpack_require__) {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
@@ -4411,9 +4391,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _LogItem_LogItem__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../LogItem/LogItem */ "./src/page/ui/components/LogItem/LogItem.js");
 /* harmony import */ var _page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @page/ui/helpers */ "./src/page/ui/helpers.ts");
 /* harmony import */ var _styles_css__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./styles.css */ "./src/page/ui/components/Popup/styles.css");
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_LogItem_LogItem__WEBPACK_IMPORTED_MODULE_4__]);
-var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
-_LogItem_LogItem__WEBPACK_IMPORTED_MODULE_4__ = __webpack_async_dependencies_result__[0];
 
 
 
@@ -4473,19 +4450,6 @@ function closeSettings() {
           ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("urls-include", { placeholder: "comma separated parts of original image URL", label: "include:" })}
         </div>
 
-        <div .option .thumbnail-url-parts>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("thumbnail-urls-exclude", { placeholder: "comma separated parts of thumbnail image URL", label: "Thumbnail image URL exclude:" })}
-        </div>
-        <div .option .thumbnail-url-parts .include>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("thumbnail-urls-include", { placeholder: "comma separated parts of thumbnail image URL", label: "include:" })}
-        </div>
-        <div .option .original-href>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("original-href-exclude", { placeholder: "comma separated parts of thumbnail link", label: "Thumbnail link exclude:" })}
-        </div>
-        <div .option .original-href .include>
-          ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("original-href-include", { placeholder: "comma separated parts of thumbnail link", label: "include:" })}
-        </div>
-
         <div .option .thumbnail-selector>
           ${(0,_page_ui_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("thumbnail-selector", { placeholder: "CSS for a thumbnail if it can't be found automatically", label: "Thumbnail selector:" })}
         </div>
@@ -4541,10 +4505,6 @@ function closeSettings() {
     typesInclude: "",
     urlsExclude: "",
     urlsInclude: "",
-    thumbnailUrlsExclude: "",
-    thumbnailUrlsInclude: "",
-    originalHrefExclude: "",
-    originalHrefInclude: "",
     sizeMin: "",
     sizeMax: "",
     thumbnailSelector: "",
@@ -4575,14 +4535,6 @@ function closeSettings() {
     typesInclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ typesInclude: e.target.value }),
     urlsExclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ urlsExclude: e.target.value }),
     urlsInclude_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ urlsInclude: e.target.value }),
-    thumbnailUrlsExclude_keyup: (e) =>
-      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ thumbnailUrlsExclude: e.target.value }),
-    thumbnailUrlsInclude_keyup: (e) =>
-      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ thumbnailUrlsInclude: e.target.value }),
-    originalHrefExclude_keyup: (e) =>
-      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ originalHrefExclude: e.target.value }),
-    originalHrefInclude_keyup: (e) =>
-      varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ originalHrefInclude: e.target.value }),
     sizeMin_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ sizeMin: e.target.value }),
     sizeMax_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ sizeMax: e.target.value }),
     filenameLength_keyup: (e) =>
@@ -4630,8 +4582,6 @@ function closeSettings() {
   _styles_css__WEBPACK_IMPORTED_MODULE_6__["default"].toString(),
 ));
 
-__webpack_async_result__();
-} catch(e) { __webpack_async_result__(e); } });
 
 /***/ }
 

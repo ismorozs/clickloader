@@ -1,14 +1,12 @@
 const browser = require("webextension-polyfill");
 import createContextMenu from "webextension-contextmenu";
 
-import State, { getPageRules } from "@common/state";
-import {
-  openSettings,
-  openGalleryPage,
-} from "./actions";
+import State, { getPageSettings } from "@common/state";
+import { openSettings, openGalleryPage } from "./actions";
 import { getCurrentTab } from "./helpers";
 import { updatePopup } from "./messages";
 import { DEFAULT_DOWNLOAD_SETTINGS } from "@common/consts";
+import { isBackgroundTab, normalizeFolderName } from "@common/helpers";
 
 const EVENT_MEANINGS = {
   contextmenu: "Right-click",
@@ -31,7 +29,7 @@ const TITLE = {
   DOWNLOAD_ALL_SUBMENU: "Download all from the page",
   TRY_DOWNLOAD_ORIGINAL: (isTryOriginal: boolean) =>
     `Try download original ${isTryOriginal ? "(+)" : ""}`,
-  SHOW_PICTURES_GALERY: "Find and show pictures from the page",
+  SHOW_PICTURES_GALERY: "Show pictures in a separate page",
   SETTINGS: "Settings",
 };
 
@@ -39,14 +37,16 @@ function separator(str: number) {
   return `${Date.now()}${str}`;
 }
 
-export async function setupContextMenu(tab?: ITab) {
+export async function setupContextMenu(currentTab?: ITab) {
   const { active, saveFolders, saveFolder, saveMethod, fileNaming } =
     State.get();
-  const { url } = tab || (await getCurrentTab());
-  const pageRules = getPageRules(url);
+  const tab = currentTab || (await getCurrentTab());
+  const pageRules = getPageSettings(tab.url);
 
   const currentSaveNaming = pageRules.fileNaming || fileNaming;
-  const currentSaveFolder = `${saveFolder}${pageRules.saveFolder ? pageRules.saveFolder : ""}`;
+  const currentSaveFolder = normalizeFolderName(
+    `${saveFolder}/${pageRules.saveFolder ? pageRules.saveFolder : ""}`,
+  );
 
   const saveFoldersSubmenu = Object.fromEntries(
     saveFolders.map((folder: string) => [
@@ -80,6 +80,12 @@ export async function setupContextMenu(tab?: ITab) {
         ]),
       );
 
+  const galleryOption = isBackgroundTab(tab)
+    ? {}
+    : {
+        [TITLE.SHOW_PICTURES_GALERY]: openGalleryPage,
+      };
+
   await createContextMenu({
     [TITLE.MAIN(active)]: {
       [TITLE.SWITCH(active)]: onSwitchClicked.bind(null, !active),
@@ -89,7 +95,7 @@ export async function setupContextMenu(tab?: ITab) {
       [TITLE.METHOD_SUBMENU(saveMethod)]: saveMehodSubmenu,
       [separator(1)]: null,
       [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAll,
-      [TITLE.SHOW_PICTURES_GALERY]: openPagePictures,
+      ...galleryOption,
       [separator(2)]: null,
       [TITLE.SETTINGS]: openSettings,
     },
@@ -112,15 +118,16 @@ function changeSaveNaming(fileNaming: string) {
   State.set({ fileNaming });
 }
 
-async function openPagePictures() {
-  const currentTab = await getCurrentTab();
-  const pageRules = getPageRules(currentTab.url);
-
-  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparingGallery: true, log: [], ...pageRules }, currentTab);
-}
-
 async function downloadAll() {
   const currentTab = await getCurrentTab();
-  const pageRules = getPageRules(currentTab.url);
-  updatePopup({ ...DEFAULT_DOWNLOAD_SETTINGS, isPreparingDownload: true, log: [], ...pageRules }, currentTab);
+  const pageRules = getPageSettings(currentTab.url);
+  updatePopup(
+    {
+      ...DEFAULT_DOWNLOAD_SETTINGS,
+      isPreparingDownload: true,
+      log: [],
+      ...pageRules,
+    },
+    currentTab,
+  );
 }

@@ -94,10 +94,6 @@ type IMessageOpenSettings = {
   url: string;
 };
 
-type IMessageSetupGallery = {
-  id: number;
-};
-
 type IImageData = {
   title: string;
   href: string;
@@ -115,31 +111,13 @@ type IImageFullData = {
   folderPath?: string;
 };
 
-type IPageRules = {
-  url: string;
-  thumbnailSelector: string;
-  originalSelector: string;
-  fileNaming: string;
-  saveFolder: string;
-  isFocusOnTabRequired: boolean;
-};
-
-type IDownloadData = {
-  downloadUrl: string;
-  thumbnailUrl: string;
-  fileName: string;
-  thumbnailFileName: string;
-  folderPath: string;
-};
-
-type IDownloadOptionsRaw = {
-  startingNumber: string;
-  positionFrom: string;
-  positionTo: string;
-  typesExclude: string;
-  typesInclude: string;
-  sizeMin: string;
-  sizeMax: string;
+type IPageSettings = {
+  url?: string;
+  thumbnailSelector?: string;
+  originalSelector?: string;
+  fileNaming?: string;
+  saveFolder?: string;
+  isFocusOnTabRequired?: boolean;
 };
 
 type IDownloadOptions = {
@@ -152,19 +130,8 @@ type IDownloadOptions = {
   typesInclude?: any;
   urlsExclude?: any;
   urlsInclude?: any;
-  thumbnailUrlsExclude?: any;
-  thumbnailUrlsInclude?: any;
-  originalHrefExclude?: any;
-  originalHrefInclude?: any;
   sizeMin?: number;
   sizeMax?: number;
-  prefix?: string;
   asArchive?: boolean;
-  originalSelector?: string;
-  thumbnailSelector?: string;
-  fileNaming?: string;
-  saveFolder?: string;
   filenameLength?: number;
-  imagesData?: IImageFullData;
-  options?: IDownloadOptions;
-};
+} & IPageSettings;

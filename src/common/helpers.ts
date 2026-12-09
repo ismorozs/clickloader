@@ -1,6 +1,4 @@
-import State from "./state";
-import { MAX_FILE_NAME } from "./consts";
-import { getPageRules } from "./state";
+import { FETCH_FILE_ERRORS } from "./consts";
 
 export const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
   startingNumber: downloadOptionToNumber,
@@ -12,10 +10,6 @@ export const DOWNLOAD_SETTINGS_NORMALIZE_FN = {
   typesExclude: downloadOptionSplit,
   urlsInclude: downloadOptionSplit,
   urlsExclude: downloadOptionSplit,
-  thumbnailUrlsExclude: downloadOptionSplit,
-  thumbnailUrlsInclude: downloadOptionSplit,
-  originalHrefExclude: downloadOptionSplit,
-  originalHrefInclude: downloadOptionSplit,
   filenameLength: downloadOptionToNumber,
 };
 
@@ -44,12 +38,8 @@ export function isValidUrl(url: string) {
   return url && url !== null && url.length && url !== "null";
 }
 
-export function createSafeFolderName(string: string) {
-  let folderName = removeForbiddenCharacters(string)
-    .replace(/\/+/g, "/")
-    .replace(/^\/|\/$/g, "");
-
-  return folderName;
+export function normalizeFolderName(string: string) {
+  return string.replace(/\/+/g, "/").replace(/^\/|\/$/g, "");
 }
 
 export function isMediaResource(url: string, domainName: string) {
@@ -59,46 +49,8 @@ export function isMediaResource(url: string, domainName: string) {
   );
 }
 
-function extractOriginalFileName(url: string) {
+export function extractOriginalFileName(url: string) {
   return url.split("/").slice(-1)[0].split(".")[0];
-}
-
-export function getFileName(
-  pictureData: IImageFullData,
-  options: IDownloadOptions,
-) {
-  const defaultRules = State.get();
-  const { thumbnail, original, orderedNumber, downloadUrl } = pictureData;
-  const pageRules = getPageRules(thumbnail.href);
-  const { suffix, prefix, filenameLength } = options || {};
-
-  const fileNaming =
-    options?.fileNaming || pageRules.fileNaming || defaultRules.fileNaming;
-
-  const longName =
-    fileNaming === "URL"
-      ? thumbnail.href
-      : fileNaming === "Original"
-        ? extractOriginalFileName(original.url || original.href)
-        : thumbnail.title;
-
-  const prefixText =
-    fileNaming !== "Original" ? (prefix ? `${orderedNumber}. ` : "") : "";
-  const nameEnding =
-    fileNaming !== "Original" ? (suffix ? ` (${orderedNumber})` : "") : "";
-  const name = removeForbiddenCharacters(longName).substring(
-    0,
-    filenameLength || MAX_FILE_NAME,
-  );
-  const folderPath =
-    `${defaultRules.saveFolder ? defaultRules.saveFolder + "/" : ""}${options?.saveFolder || pageRules.saveFolder}/`.replace(
-      /\/+/g,
-      "/",
-    );
-  const fileExtension = extractExtension(downloadUrl);
-  const filename = `${prefixText}${name}${nameEnding}.${fileExtension}`;
-
-  return { name, filename, folderPath };
 }
 
 export function downloadOptionToNumber(str: string) {
@@ -146,15 +98,54 @@ export function padZero(num: number) {
 }
 
 export function isIncluded(str: string, strings: string[]) {
-  return strings.length && strings.some((s: string) => str && str.indexOf(s) > -1);
+  return (
+    strings.length && strings.some((s: string) => str && str.indexOf(s) > -1)
+  );
 }
 
-export function combine (newObj: Record<string, any>, prevObj: Record<string, any> = {}) {
-  for (const [key, value] of Object.entries(newObj)) {
-    if (Array.isArray(value)) {
-      newObj[key] = [...newObj[key], ...prevObj?.[key]];
-    }
+export function checkFileForErrors(
+  { url, file }: { url: string; file?: Blob },
+  options: IDownloadOptions,
+) {
+  if (!options) {
+    return;
   }
 
-  return newObj;
+  const {
+    urlsExclude,
+    urlsInclude,
+    sizeMax,
+    sizeMin,
+    typesExclude,
+    typesInclude,
+  } = options;
+
+  if (
+    isIncluded(url, urlsExclude) ||
+    (urlsInclude.length && !isIncluded(url, urlsInclude))
+  ) {
+    return FETCH_FILE_ERRORS.URL;
+  }
+
+  if (file) {
+    if (file.size > sizeMax! || file.size < sizeMin!) {
+      return FETCH_FILE_ERRORS.SIZE;
+    }
+
+    if (
+      isIncluded(file.type, typesExclude) ||
+      (typesInclude.length && !isIncluded(file.type, typesInclude))
+    ) {
+      return FETCH_FILE_ERRORS.TYPE;
+    }
+  }
+}
+
+export function isBackgroundTab(tab: ITab) {
+  return (
+    tab?.url?.startsWith("chrome-extension:") ||
+    tab?.pendingUrl?.startsWith("chrome-extension:") ||
+    tab?.url?.startsWith("moz-extension:") ||
+    tab?.pendingUrl?.startsWith("moz-extension:")
+  );
 }

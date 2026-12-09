@@ -303,7 +303,7 @@ __webpack_require__.r(__webpack_exports__);
     "getOriginalImageUrl",
     "saveContent",
     "updateState",
-    "setupGallery",
+    "getGalleryData",
     "gatherAllThumbnails",
 ]));
 

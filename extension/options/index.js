@@ -1,7 +1,10 @@
-import State from '@common/state';
+import State from "@common/state";
 import Messages from "@common/messages";
 import "../page-script";
-import { createSafeFolderName } from '@common/helpers';
+import {
+  normalizeFolderName,
+  removeForbiddenCharacters,
+} from "@common/helpers";
 import {
   createElement,
   createSelect,
@@ -10,15 +13,15 @@ import {
   setupEventHandler,
   downloadFile,
 } from "@common/markup";
-import { DELIMITER } from '@common/consts';
+import { DELIMITER } from "@common/consts";
 
-const NEW_FOLDER_INPUT = document.querySelector('.newFolder');
-const FOLDERS_LIST = document.querySelector('.saveFoldersList');
-const SPECIAL_RULES_LIST = document.querySelector('.specialRulesList');
+const NEW_FOLDER_INPUT = document.querySelector(".newFolder");
+const FOLDERS_LIST = document.querySelector(".saveFoldersList");
+const SPECIAL_RULES_LIST = document.querySelector(".specialRulesList");
 const UPLOAD_RULES_INPUT = document.querySelector(".uploadRulesInput");
 
-const RULES_KEYS = ['url', 'thumbImg', 'image', 'naming', 'folder'];
-const NAMING_OPTIONS = ['Title', 'URL', 'Original'];
+const RULES_KEYS = ["url", "thumbImg", "image", "naming", "folder"];
+const NAMING_OPTIONS = ["Title", "URL", "Original"];
 
 setupEventHandler(FOLDERS_LIST, "click", handleFolder);
 setupEventHandler(SPECIAL_RULES_LIST, "click", handleSpecialRules);
@@ -32,18 +35,18 @@ setupEventHandler(UPLOAD_RULES_INPUT, "change", uploadSpecialRules);
 
 setupOptions();
 
-async function setupOptions () {
+async function setupOptions() {
   await setupFoldersList();
   await setupSpecialRules();
 }
 
-async function setupSpecialRules () {
+async function setupSpecialRules() {
   const { pageRules } = State.get();
   emptyNode(SPECIAL_RULES_LIST);
 
   pageRules.forEach((params, rowIdx) => {
     const row = createElement("tr", "");
-    
+
     params.forEach((value, i) => {
       const name = RULES_KEYS[i];
       let input;
@@ -85,11 +88,14 @@ async function setupFoldersList() {
       return;
     }
 
-    const item = document.createElement('li');
-    const folderPath = createElement('span', '/' + folder, ['folderPath']);
-    const editButton = createElement('button', 'Edit', ['edit']);
+    const item = document.createElement("li");
+    const folderPath = createElement("span", "/" + folder, ["folderPath"]);
+    const editButton = createElement("button", "Edit", ["edit"]);
     editButton.dataset.folder = folder;
-    const removeButton = createElement('button', 'Forget', ['remove', 'attentionButton']);
+    const removeButton = createElement("button", "Forget", [
+      "remove",
+      "attentionButton",
+    ]);
     removeButton.dataset.folder = folder;
     item.appendChild(folderPath);
     item.appendChild(editButton);
@@ -99,8 +105,10 @@ async function setupFoldersList() {
   });
 }
 
-function saveNewFolder () {
-  const newFolder = createSafeFolderName(NEW_FOLDER_INPUT.value);
+function saveNewFolder() {
+  const newFolder = normalizeFolderName(
+    removeForbiddenCharacters(NEW_FOLDER_INPUT.value),
+  );
 
   const { saveFolders } = State.get();
 
@@ -109,25 +117,25 @@ function saveNewFolder () {
     saveFolders.sort();
   }
 
-  State.set({ saveFolders, saveFolder: newFolder });
+  State.set({ saveFolders });
 
-  NEW_FOLDER_INPUT.value = '';
+  NEW_FOLDER_INPUT.value = "";
 }
 
-function handleFolder (e) {
+function handleFolder(e) {
   const el = e.target;
 
-  if (el.classList.contains('edit')) {
-    editFolder( el.dataset.folder );
+  if (el.classList.contains("edit")) {
+    editFolder(el.dataset.folder);
     return;
   }
 
-  if (el.classList.contains('remove')) {
-    removeFolder( el.dataset.folder );
+  if (el.classList.contains("remove")) {
+    removeFolder(el.dataset.folder);
   }
 }
 
-function handleSpecialRules (e) {
+function handleSpecialRules(e) {
   const el = e.target;
 
   if (el.classList.contains("remove")) {
@@ -135,7 +143,7 @@ function handleSpecialRules (e) {
   }
 }
 
-function removeRule (index) {
+function removeRule(index) {
   const { pageRules } = State.get();
 
   pageRules.splice(index, 1);
@@ -143,20 +151,23 @@ function removeRule (index) {
   State.set({ pageRules });
 }
 
-function editFolder (folder) {
+function editFolder(folder) {
   NEW_FOLDER_INPUT.value = folder;
   setTimeout(() => NEW_FOLDER_INPUT.focus());
 }
 
-function removeFolder (folder) {
+function removeFolder(folder) {
   const { saveFolders, saveFolder } = State.get();
 
-  saveFolders.splice( saveFolders.indexOf(folder), 1 );
-  
-  State.set({ saveFolders, saveFolder: folder === saveFolder ? State.rootFolder() : saveFolder });
+  saveFolders.splice(saveFolders.indexOf(folder), 1);
+
+  State.set({
+    saveFolders,
+    saveFolder: folder === saveFolder ? State.rootFolder() : saveFolder,
+  });
 }
 
-function saveSpecialRules () {
+function saveSpecialRules() {
   const newSpecialRules = [];
 
   Array.from(SPECIAL_RULES_LIST.children).forEach((rulesRow) => {
@@ -170,7 +181,9 @@ function saveSpecialRules () {
       }
 
       if (hasClass(input, "folder")) {
-        newRules.push(createSafeFolderName(input.value));
+        newRules.push(
+          normalizeFolderName(removeForbiddenCharacters(input.value)),
+        );
         return;
       }
 
@@ -189,7 +202,7 @@ function saveSpecialRules () {
   return newSpecialRules;
 }
 
-function downloadSpecialRules () {
+function downloadSpecialRules() {
   const newSpecialRules = saveSpecialRules();
 
   const text = newSpecialRules.reduce(
@@ -200,10 +213,12 @@ function downloadSpecialRules () {
   downloadFile(text, "text/plain", "Save on Click Rules.txt");
 }
 
-function uploadSpecialRules (e) {
+function uploadSpecialRules(e) {
   const reader = new FileReader();
   reader.addEventListener("load", () => {
-    const pageRules = reader.result.split(DELIMITER.V).map((str) => str.split(DELIMITER.H));
+    const pageRules = reader.result
+      .split(DELIMITER.V)
+      .map((str) => str.split(DELIMITER.H));
     pageRules.pop();
     State.set({ pageRules });
   });

@@ -57,19 +57,6 @@ export default create(
           ${input("urls-include", { placeholder: "comma separated parts of original image URL", label: "include:" })}
         </div>
 
-        <div .option .thumbnail-url-parts>
-          ${input("thumbnail-urls-exclude", { placeholder: "comma separated parts of thumbnail image URL", label: "Thumbnail image URL exclude:" })}
-        </div>
-        <div .option .thumbnail-url-parts .include>
-          ${input("thumbnail-urls-include", { placeholder: "comma separated parts of thumbnail image URL", label: "include:" })}
-        </div>
-        <div .option .original-href>
-          ${input("original-href-exclude", { placeholder: "comma separated parts of thumbnail link", label: "Thumbnail link exclude:" })}
-        </div>
-        <div .option .original-href .include>
-          ${input("original-href-include", { placeholder: "comma separated parts of thumbnail link", label: "include:" })}
-        </div>
-
         <div .option .thumbnail-selector>
           ${input("thumbnail-selector", { placeholder: "CSS for a thumbnail if it can't be found automatically", label: "Thumbnail selector:" })}
         </div>
@@ -125,10 +112,6 @@ export default create(
     typesInclude: "",
     urlsExclude: "",
     urlsInclude: "",
-    thumbnailUrlsExclude: "",
-    thumbnailUrlsInclude: "",
-    originalHrefExclude: "",
-    originalHrefInclude: "",
     sizeMin: "",
     sizeMax: "",
     thumbnailSelector: "",
@@ -159,14 +142,6 @@ export default create(
     typesInclude_keyup: (e) => Varstor.set({ typesInclude: e.target.value }),
     urlsExclude_keyup: (e) => Varstor.set({ urlsExclude: e.target.value }),
     urlsInclude_keyup: (e) => Varstor.set({ urlsInclude: e.target.value }),
-    thumbnailUrlsExclude_keyup: (e) =>
-      Varstor.set({ thumbnailUrlsExclude: e.target.value }),
-    thumbnailUrlsInclude_keyup: (e) =>
-      Varstor.set({ thumbnailUrlsInclude: e.target.value }),
-    originalHrefExclude_keyup: (e) =>
-      Varstor.set({ originalHrefExclude: e.target.value }),
-    originalHrefInclude_keyup: (e) =>
-      Varstor.set({ originalHrefInclude: e.target.value }),
     sizeMin_keyup: (e) => Varstor.set({ sizeMin: e.target.value }),
     sizeMax_keyup: (e) => Varstor.set({ sizeMax: e.target.value }),
     filenameLength_keyup: (e) =>

@@ -2,7 +2,7 @@ const browser = require("webextension-polyfill");
 const JSZip = require("jszip");
 
 import State, {
-  getPageRules,
+  getPageSettings,
   isDownloadingInProgress,
   isScriptUsed,
 } from "@common/state";
@@ -14,12 +14,11 @@ import {
   updateAllOriginalUrls,
   gatherAllThumbnails,
   browserDownload,
-  checkFileForErrors,
 } from "./helpers";
 import Errors, { FetchFileErrors } from "./errors";
 import Messages from "@common/messages";
+import { checkFileForErrors } from "@common/helpers";
 import { updatePopup, updatePopupLog } from "./messages";
-import { combine } from "@common/helpers";
 
 export async function runUserScript(currentTab?: ITab) {
   const { active, saveMethod, tabs } = State.get();
@@ -72,8 +71,7 @@ export async function saveContent(
 
 export async function downloadAllOriginalImages(options: IDownloadOptions) {
   const tab = await getCurrentTab();
-  const imagesData =
-    options.imagesData || (await gatherAllThumbnails(options, tab));
+  const imagesData = await gatherAllThumbnails(options, tab)
 
   if (!imagesData.length) {
     updatePopupLog({ ...Errors.noThumbnails(tab, options) });
@@ -198,63 +196,20 @@ export function openSettings(message: IMessageOpenSettings) {
   }
 }
 
-export async function openGalleryPage(options: IDownloadOptions) {
+export async function openGalleryPage() {
   const imagesTab = await getCurrentTab();
-  const imagesData =
-    options.imagesData || (await gatherAllThumbnails(options, imagesTab));
-  const pageRules = getPageRules(imagesData[0].thumbnail.href);
-  const previousOptions = options.options;
-  delete options.options;
+  const pageSettings = getPageSettings(imagesTab.url);
+  const imagesData = await gatherAllThumbnails(pageSettings, imagesTab);
 
-  const filteredImagesData = [] as IImageFullData[];
-  const originalHrefs = {
-    urlsExclude: options.originalHrefExclude,
-    urlsInclude: options.originalHrefInclude,
-  };
-  const thumbnailUrls = {
-    urlsExclude: options.thumbnailUrlsExclude,
-    urlsInclude: options.thumbnailUrlsInclude,
-  };
-
-  imagesData.forEach((imageData: IImageFullData, i: number) => {
-    const urls = [
-      {
-        url: imageData.original.href,
-        options: originalHrefs,
-      },
-      {
-        url: imageData.thumbnail.url,
-        options: thumbnailUrls,
-      },
-    ];
-
-    for (const { url, options } of urls) {
-      if (checkFileForErrors({ url }, options)) {
-        updatePopupLog(
-          {
-            ...FetchFileErrors.Url({ url }, options, i),
-          },
-          imagesTab,
-        );
-        return;
-      }
-    }
-
-    filteredImagesData.push(imageData);
-  });
-
-  if (!filteredImagesData.length) {
-    updatePopupLog({ ...Errors.noThumbnails(imagesTab, options) });
+  if (!imagesData.length) {
+    updatePopupLog({ ...Errors.noThumbnails(imagesTab, pageSettings) });
     return;
   }
 
-  // const combinedOptions = combine(options, previousOptions!);
   await State.set({
     galleryData: {
-      imagesData: filteredImagesData,
-      // options: combinedOptions,
-      options,
-      ...pageRules,
+      imagesData,
+      ...pageSettings,
     },
   });
 

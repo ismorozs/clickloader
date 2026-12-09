@@ -1,22 +1,29 @@
 const browser = require("webextension-polyfill");
 
 import {
-  getPageRules,
+  getPageSettings,
   isDownloadingInProgress,
   isScriptUsed,
 } from "@common/state";
 import Messages from "@common/messages";
+import State from "@common/state";
 import { updatePopup, updatePopupLog } from "./messages";
-import { getFileName, isHTTPUrl, isIncluded } from "@common/helpers";
-import { SCRIPTS, FETCH_FILE_ERRORS } from "@common/consts";
+import {
+  isHTTPUrl,
+  extractExtension,
+  removeForbiddenCharacters,
+  extractOriginalFileName,
+  checkFileForErrors,
+} from "@common/helpers";
+import { SCRIPTS, FETCH_FILE_ERRORS, MAX_FILE_NAME } from "@common/consts";
 import Errors, { FetchFileErrors } from "./errors";
 
 export async function executeScript(tab: ITab, file: string) {
   if (!isHTTPUrl(tab.url || tab.pendingUrl)) {
-    console.error(`Tried to execute script "${file}" on non HTTP tab ${tab.url}`);
+    console.log(`!!! Can't execute script "${file}" on a non-HTTP tab ${tab.url}`);
     return;
   }
-  
+
   try {
     try {
       return await browser.scripting.executeScript({
@@ -75,7 +82,7 @@ export async function fetchContent(
         ...FetchFileErrors[errorName as keyof typeof FetchFileErrors](
           { url: data.downloadUrl, file: file! },
           options,
-          orderedNumber
+          orderedNumber,
         ),
       },
       tab,
@@ -98,10 +105,10 @@ export async function getOriginalUrl(
     return imageData.thumbnail.url;
   }
 
-  const { originalSelector, isFocusOnTabRequired } = getPageRules(
+  const { originalSelector, isFocusOnTabRequired } = getPageSettings(
     imageData.original.href,
   );
-  imageData.original.selector = options?.originalSelector || originalSelector;
+  imageData.original.selector = options?.originalSelector || originalSelector!;
   const { id } = await getCurrentTab();
 
   let originalUrl;
@@ -195,34 +202,44 @@ export async function browserDownload(
   updatePopupLog({ downloadId, text: [filename] }, tab);
 }
 
-export function checkFileForErrors(
-  { url, file }: { url: string; file?: Blob },
+export function getFileName(
+  pictureData: IImageFullData,
   options: IDownloadOptions,
 ) {
-  if (!options) {
-    return;
-  }
+  const defaultRules = State.get();
+  const { thumbnail, original, orderedNumber, downloadUrl } = pictureData;
+  const pageRules = getPageSettings(thumbnail.href);
+  const { suffix, prefix, filenameLength } = options || {};
 
-  const {
-    urlsExclude,
-    urlsInclude,
-    sizeMax,
-    sizeMin,
-    typesExclude,
-    typesInclude,
-  } = options;
+  const fileNaming =
+    options?.fileNaming || pageRules.fileNaming || defaultRules.fileNaming;
+  const saveFolder = options?.saveFolder || pageRules.saveFolder || "";
 
-  if (isIncluded(url, urlsExclude) || urlsInclude.length && !isIncluded(url, urlsInclude)) {
-    return FETCH_FILE_ERRORS.URL;
-  }
+  const longName =
+    fileNaming === "URL"
+      ? thumbnail.href
+      : fileNaming === "Original"
+        ? extractOriginalFileName(original.url || original.href)
+        : thumbnail.title;
 
-  if (file) {
-    if (file.size > sizeMax! || file.size < sizeMin!) {
-      return FETCH_FILE_ERRORS.SIZE;
-    }
+  const namePrefix =
+    fileNaming !== "Original" ? (prefix ? `${orderedNumber}. ` : "") : "";
+  const nameSuffix =
+    fileNaming !== "Original"
+      ? orderedNumber || suffix
+        ? ` (${orderedNumber})`
+        : ""
+      : "";
+  const name = removeForbiddenCharacters(longName).substring(
+    0,
+    filenameLength || MAX_FILE_NAME,
+  );
+  const folderPath = `${defaultRules.saveFolder}/${saveFolder}/`.replace(
+    /\/+/g,
+    "/",
+  );
+  const fileExtension = extractExtension(downloadUrl);
+  const filename = `${namePrefix}${name}${nameSuffix}.${fileExtension}`;
 
-    if (isIncluded(file.type, typesExclude) || typesInclude.length && !isIncluded(file.type, typesInclude)) {
-      return FETCH_FILE_ERRORS.TYPE;
-    }
-  }
+  return { name, filename, folderPath };
 }
