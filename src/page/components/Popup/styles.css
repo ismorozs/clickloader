@@ -47,6 +47,10 @@
   overflow: auto;
 }
 
+.download .log {
+  display: none;
+}
+
 .close {
   width: 18px;
   height: 18px;
@@ -130,7 +134,8 @@
 .download .default-header,
 .download .thumbnail-url-parts,
 .download .original-href,
-.download .find {
+.download .find,
+.download .download-all {
   display: none;
 }
 
@@ -248,6 +253,10 @@
   margin-right: 46px;
 }
 
+.download-all {
+  cursor: pointer;
+}
+
 .settings {
   align-self: flex-end;
   position: relative;
@@ -260,7 +269,8 @@
 .stop:active,
 .close:active,
 .settings:active,
-.show:active {
+.show:active,
+.download-all:active {
   transform: scale(1.02);
 }
 

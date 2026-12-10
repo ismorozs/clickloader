@@ -1602,6 +1602,10 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
   overflow: auto;
 }
 
+.download .log {
+  display: none;
+}
+
 .close {
   width: 18px;
   height: 18px;
@@ -1685,7 +1689,8 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
 .download .default-header,
 .download .thumbnail-url-parts,
 .download .original-href,
-.download .find {
+.download .find,
+.download .download-all {
   display: none;
 }
 
@@ -1803,6 +1808,10 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
   margin-right: 46px;
 }
 
+.download-all {
+  cursor: pointer;
+}
+
 .settings {
   align-self: flex-end;
   position: relative;
@@ -1815,7 +1824,8 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
 .stop:active,
 .close:active,
 .settings:active,
-.show:active {
+.show:active,
+.download-all:active {
   transform: scale(1.02);
 }
 
@@ -2480,9 +2490,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   gatherAllThumbnails: () => (/* binding */ gatherAllThumbnails),
 /* harmony export */   switchClickHandler: () => (/* binding */ switchClickHandler)
 /* harmony export */ });
-/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
-/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _common_consts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @common/consts */ "./src/common/consts.ts");
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @common/messages */ "./src/common/messages/index.ts");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! varstor */ "./node_modules/varstor/dist/varstor.js");
+/* harmony import */ var varstor__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(varstor__WEBPACK_IMPORTED_MODULE_2__);
+
 
 
 const REDUNDANT_ELEMENTS = ["SCRIPT", "IFRAME"];
@@ -2501,8 +2513,8 @@ function sendImageUrl(e) {
     }
     const { thumbUrl, originalHref } = extractSrc(e.target);
     if (thumbUrl || originalHref) {
-        const { pageHref, pageTitle } = varstor__WEBPACK_IMPORTED_MODULE_1___default().get();
-        _common_messages__WEBPACK_IMPORTED_MODULE_0__["default"].saveContent({
+        const { pageHref, pageTitle } = varstor__WEBPACK_IMPORTED_MODULE_2___default().get();
+        _common_messages__WEBPACK_IMPORTED_MODULE_1__["default"].saveContent({
             thumbnail: {
                 title: pageTitle || document.title,
                 url: thumbUrl,
@@ -2534,11 +2546,11 @@ function extractSrc(el) {
         url = el.src;
     }
     const a = el.closest("a");
-    const originalHref = a && a.href;
+    const originalHref = a && a.href || a?.dataset?.[_common_consts__WEBPACK_IMPORTED_MODULE_0__.EXTENSION_TECH_NAME];
     return { thumbUrl: url, originalHref };
 }
 function gatherAllThumbnails({ thumbnailSelector, }) {
-    const { pageHref, pageTitle } = varstor__WEBPACK_IMPORTED_MODULE_1___default().get();
+    const { pageHref, pageTitle } = varstor__WEBPACK_IMPORTED_MODULE_2___default().get();
     const imageSelector = thumbnailSelector || "[src]";
     return Array.from(document.querySelectorAll(imageSelector))
         .filter((el) => {
@@ -2553,7 +2565,7 @@ function gatherAllThumbnails({ thumbnailSelector, }) {
                 title: pageTitle || document.title,
             },
             original: {
-                href: a && a.href,
+                href: a && a.href || a?.dataset?.[_common_consts__WEBPACK_IMPORTED_MODULE_0__.EXTENSION_TECH_NAME],
             },
         };
     });
@@ -4489,11 +4501,11 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function closePopup() {
-  varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ open: false, total: 0, log: [], ..._common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_DOWNLOAD_SETTINGS });
+  varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ open: false, total: 0, log: [] });
 }
 
 function closeSettings() {
-  varstor__WEBPACK_IMPORTED_MODULE_0___default().set(_common_consts__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_DOWNLOAD_SETTINGS);
+  varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ isPreparingDownload: false });
 }
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (simple_els__WEBPACK_IMPORTED_MODULE_1___default()(
@@ -4569,6 +4581,7 @@ function closeSettings() {
     </div>
     <div .lower-controls>
       <div>
+        <p .header @download-all>Download All</p>
         <div .options-buttons>
           <button @start>Start</button>
           <button @cancel>Cancel</button>
@@ -4655,6 +4668,7 @@ function closeSettings() {
       _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.stopDownloading({ id });
       log.length ? varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ total: 0 }) : closePopup();
     },
+    downloadAll_click: () => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ isPreparingDownload: true }),
     onChange: (changes, { set }) => {
       if (changes > 0) {
         set(varstor__WEBPACK_IMPORTED_MODULE_0___default().get());

@@ -13,13 +13,13 @@ export default create(
     <h1 .title>All images for <span @title></span></h1>
     <div .href>URL: <span @href></span></div>
 
-    <div .option .url-filters>
-      ${input("thumbnail-urls-exclude", { placeholder: "comma separated parts of thumbnail URL", label: "Thumbnail URL exclude: " })}
-      ${input("thumbnail-Urls-include", { placeholder: "comma separated parts of thumbnail URL", label: "include: " })}
+    <div .option>
+      ${input("thumbnail-urls-exclude", { placeholder: "comma separated parts", label: "Thumbnail URL exclude: " })}
+      ${input("original-href-exclude", { placeholder: "comma separated parts", label: " link exclude: " })}
     </div>
-    <div .option .link-filters>
-      ${input("original-href-exclude", { placeholder: "comma separated parts of thumbnail link", label: "link exclude: " })}
-      ${input("original-href-include", { placeholder: "comma separated parts of thumbnail link", label: "include: " })}
+    <div .option .bottom-filters>
+      ${input("thumbnail-Urls-include", { placeholder: "of thumbnail URL", label: "include: " })}
+      ${input("original-href-include", { placeholder: "of thumbnail link", label: "include: " })}
     </div>
 
     <div .total>Found total: <span @total></span>, displayed: <span @count></span></div>
@@ -133,12 +133,8 @@ export default create(
       padding-top: 20px;
     }
 
-    .url-filters {
-      margin-bottom: 0;
-    }
-
-    .link-filters {
-      padding-left: 76px;
+    .bottom-filters {
+      padding-left: 134px;
       margin-bottom: 10px;
     }
 
@@ -170,7 +166,7 @@ export default create(
       margin: 0;
       font: inherit;
       color: inherit;
-      width: 370px;
+      width: 300px;
     }
 
     .option-input input:focus {

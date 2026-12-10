@@ -11,11 +11,11 @@ import { input, select } from "@page/helpers";
 import styles from "./styles.css";
 
 function closePopup() {
-  Varstor.set({ open: false, total: 0, log: [], ...DEFAULT_DOWNLOAD_SETTINGS });
+  Varstor.set({ open: false, total: 0, log: [] });
 }
 
 function closeSettings() {
-  Varstor.set(DEFAULT_DOWNLOAD_SETTINGS);
+  Varstor.set({ isPreparingDownload: false });
 }
 
 export default create(
@@ -91,6 +91,7 @@ export default create(
     </div>
     <div .lower-controls>
       <div>
+        <p .header @download-all>Download All</p>
         <div .options-buttons>
           <button @start>Start</button>
           <button @cancel>Cancel</button>
@@ -177,6 +178,7 @@ export default create(
       MessagePopup.stopDownloading({ id });
       log.length ? Varstor.set({ total: 0 }) : closePopup();
     },
+    downloadAll_click: () => Varstor.set({ isPreparingDownload: true }),
     onChange: (changes, { set }) => {
       if (changes > 0) {
         set(Varstor.get());

@@ -1,3 +1,4 @@
+import { EXTENSION_TECH_NAME } from "@common/consts";
 import Messages from "@common/messages";
 import Varstor from 'varstor';
 
@@ -65,7 +66,7 @@ function extractSrc(el: HTMLMediaElement) {
   }
 
   const a = el.closest("a");
-  const originalHref = a && a.href;
+  const originalHref = a && a.href || a?.dataset?.[EXTENSION_TECH_NAME];
 
   return { thumbUrl: url, originalHref };
 }
@@ -90,7 +91,7 @@ export function gatherAllThumbnails({
           title: pageTitle || document.title,
         },
         original: {
-          href: a && a.href,
+          href: a && a.href || a?.dataset?.[EXTENSION_TECH_NAME],
         },
       };
     });

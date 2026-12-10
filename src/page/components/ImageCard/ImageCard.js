@@ -1,16 +1,17 @@
 import Varstor from "varstor";
 import create from "simple-els";
 import Messages from "@common/messages";
+import { EXTENSION_TECH_NAME } from "@common/consts";
 
 export default create(
   `
   <div .card>
     <div .container>
       
-      <a @link target="_blank">
+      <a @link>
         <img @image />
       </a>
-      <button @download></button>
+      <button @download title="Download"></button>
     </div>
     <div .url-containers>
       <span @num></span>
@@ -28,7 +29,7 @@ export default create(
     url_text: (url) => url,
     href_text: (href) => (href ? href : "None"),
     num_text: (num) => `${num + 1}.`,
-    link_attrs: (href) => ({ href }),
+    link_attrs: (href) => ({ [`data-${EXTENSION_TECH_NAME}`]: href }),
     image_attrs: (url) => ({
       src: url,
       title: url,
