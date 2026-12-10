@@ -1,15 +1,17 @@
 const browser = require("webextension-polyfill");
 
-import State, { getPageSettings } from "@common/state";
-import { runUserScript } from "@background/actions";
+import State from "@common/state";
+import { openDownloadAllPopup, runUserScript } from "@background/actions";
 import { setupContextMenu } from "@background/context-menu";
 import "@background/message-answers";
 import { getCurrentTab } from "@background/helpers";
-import { isBackgroundTab, normalizeFolderName } from "@common/helpers";
+import { normalizeFolderName } from "@common/helpers";
 
 browser.tabs.onRemoved.addListener(onTabRemoved);
 browser.tabs.onActivated.addListener(onTabActivated);
 browser.tabs.onUpdated.addListener(onTabUpdated);
+
+browser.browserAction.onClicked.addListener(openDownloadAllPopup);
 
 normalizeFolders();
 setupContextMenu();

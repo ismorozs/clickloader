@@ -30,6 +30,7 @@
   position: relative;
   display: flex;
   margin-bottom: 6px;
+  justify-content: space-between;
 }
 
 .extension-name {
@@ -40,6 +41,7 @@
 .log {
   padding: 0;
   margin: 0;
+  margin-top: 10px;
   margin-bottom: 10px;
   max-height: 66vh;
   overflow: auto;
@@ -98,8 +100,14 @@
   display: inline-block;
 }
 
+.header-right {
+  align-self: flex-end;
+  margin-left: 10px;
+}
+
 .default .download-header,
-.default .gallery-header {
+.default .gallery-header,
+.default .options-buttons {
   display: none;
 }
 
@@ -221,8 +229,6 @@
 .options-buttons {
   display: flex;
   gap: 7px;
-  margin-top: 19px;
-  margin-bottom: 5px;
 }
 
 .start:hover,
@@ -236,11 +242,25 @@
   border-color: rgb(254, 119, 9);
 }
 
+.show, .settings {
+  cursor: pointer;
+  margin-left: 120px;
+  margin-right: 46px;
+}
+
+.settings {
+  align-self: flex-end;
+  position: relative;
+  bottom: 10px;
+}
+
 .start:active,
 .find:active,
 .cancel:active,
 .stop:active,
-.close:active {
+.close:active,
+.settings:active,
+.show:active {
   transform: scale(1.02);
 }
 
@@ -295,4 +315,10 @@
   -webkit-mask-composite: source-out;
   mask-composite: subtract;
   animation: spinnerAnimation 1.5s infinite linear;
+}
+
+.lower-controls {
+  display: flex;
+  margin-top: 19px;
+  justify-content: space-between;
 }

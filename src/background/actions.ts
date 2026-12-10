@@ -6,7 +6,7 @@ import State, {
   isDownloadingInProgress,
   isScriptUsed,
 } from "@common/state";
-import { SCRIPTS, PAGES } from "@common/consts";
+import { SCRIPTS, PAGES, DEFAULT_DOWNLOAD_SETTINGS } from "@common/consts";
 import {
   executeScript,
   getCurrentTab,
@@ -230,4 +230,18 @@ export function showDownload({ downloadId }: IMessageShowDownload) {
 
 export function openDownload({ downloadId }: IMessageShowDownload) {
   browser.downloads.open(downloadId);
+}
+
+export async function openDownloadAllPopup () {
+  const currentTab = await getCurrentTab();
+  const pageRules = getPageSettings(currentTab.url);
+  updatePopup(
+    {
+      ...DEFAULT_DOWNLOAD_SETTINGS,
+      isPreparingDownload: true,
+      log: [],
+      ...pageRules,
+    },
+    currentTab,
+  );
 }

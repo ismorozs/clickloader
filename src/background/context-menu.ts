@@ -2,11 +2,10 @@ const browser = require("webextension-polyfill");
 import createContextMenu from "webextension-contextmenu";
 
 import State, { getPageSettings } from "@common/state";
-import { openSettings, openGalleryPage } from "./actions";
+import { openSettings, openGalleryPage, openDownloadAllPopup } from "./actions";
 import { getCurrentTab } from "./helpers";
-import { updatePopup } from "./messages";
-import { DEFAULT_DOWNLOAD_SETTINGS } from "@common/consts";
 import { normalizeFolderName } from "@common/helpers";
+import { OPEN_IMAGES_IN_SEPARATE_TAB } from "@common/consts";
 
 const EVENT_MEANINGS = {
   contextmenu: "Right-click",
@@ -29,7 +28,7 @@ const TITLE = {
   DOWNLOAD_ALL_SUBMENU: "Download all from the page",
   TRY_DOWNLOAD_ORIGINAL: (isTryOriginal: boolean) =>
     `Try download original ${isTryOriginal ? "(+)" : ""}`,
-  SHOW_PICTURES_GALERY: "View images on a separate tab",
+  SHOW_PICTURES_GALERY: OPEN_IMAGES_IN_SEPARATE_TAB,
   SETTINGS: "Settings",
 };
 
@@ -88,7 +87,7 @@ export async function setupContextMenu(currentTab?: ITab) {
       [TITLE.NAMING_SUBMENU(currentSaveNaming)]: saveNamingSubmenu,
       [TITLE.METHOD_SUBMENU(saveMethod)]: saveMehodSubmenu,
       [separator(1)]: null,
-      [TITLE.DOWNLOAD_ALL_SUBMENU]: downloadAll,
+      [TITLE.DOWNLOAD_ALL_SUBMENU]: openDownloadAllPopup,
       [TITLE.SHOW_PICTURES_GALERY]: openGalleryPage,
       [separator(2)]: null,
       [TITLE.SETTINGS]: openSettings,
@@ -110,18 +109,4 @@ function changeSaveMethod(saveMethod: string) {
 
 function changeSaveNaming(fileNaming: string) {
   State.set({ fileNaming });
-}
-
-async function downloadAll() {
-  const currentTab = await getCurrentTab();
-  const pageRules = getPageSettings(currentTab.url);
-  updatePopup(
-    {
-      ...DEFAULT_DOWNLOAD_SETTINGS,
-      isPreparingDownload: true,
-      log: [],
-      ...pageRules,
-    },
-    currentTab,
-  );
 }

@@ -21,6 +21,8 @@ export const DELIMITER = {
   V: "\n",
 };
 
+export const OPEN_IMAGES_IN_SEPARATE_TAB = "Open images in a separate tab";
+
 export const DEFAULT_DOWNLOAD_SETTINGS = {
   isPreparingDownload: false,
   isPreparingGallery: false,

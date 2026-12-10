@@ -1,7 +1,11 @@
 import Varstor from "varstor";
 import create from "simple-els";
 import { MessagePopup } from "@common/messages/popup";
-import { DEFAULT_DOWNLOAD_SETTINGS, EXTENSION_NAME } from "@common/consts";
+import {
+  DEFAULT_DOWNLOAD_SETTINGS,
+  EXTENSION_NAME,
+  OPEN_IMAGES_IN_SEPARATE_TAB,
+} from "@common/consts";
 import LogItem from "../LogItem/LogItem";
 import { input, select } from "@page/helpers";
 import styles from "./styles.css";
@@ -25,8 +29,8 @@ export default create(
           <option value="">Raw</option>
         </select>
       </p>
-      <p .header .gallery-header>Find and show images in a separate page</p>
       <p .header .default-header>${EXTENSION_NAME}</p>
+      <p .header .header-right @show >${OPEN_IMAGES_IN_SEPARATE_TAB}</p>
       <div @close title="Close"></div>
     </div>
     <ul @log>
@@ -73,11 +77,6 @@ export default create(
           ${input("filename-length", { placeholder: "100", type: "number", label: "Max filename length:" })}
         </div>
       </div>
-      <div .options-buttons>
-        <button @start>Start</button>
-        <button @find>Show</button>
-        <button @cancel>Cancel</button>
-      </div>
     </div>
     <div @progress-container>
       <span @current-file></span>
@@ -89,6 +88,15 @@ export default create(
       </p>
       
       <button @stop>Stop</button>
+    </div>
+    <div .lower-controls>
+      <div>
+        <div .options-buttons>
+          <button @start>Start</button>
+          <button @cancel>Cancel</button>
+        </div>
+      </div>
+      <p .header @settings>Settings</p>
     </div>
   </div>`,
   {
@@ -151,15 +159,8 @@ export default create(
     thumbnailSelector_keyup: (e) =>
       Varstor.set({ thumbnailSelector: e.target.value }),
     saveFolder_keyup: (e) => Varstor.set({ saveFolder: e.target.value }),
-    find_click: (e, { get }) => {
-      const { options, imagesData } = Varstor.get();
-      MessagePopup.openGalleryPage({
-        ...get(),
-        options,
-        imagesData,
-      });
-      closePopup();
-    },
+    show_click: () => MessagePopup.openGalleryPage(),
+    settings_click: () => MessagePopup.openSettings(),
     start_click: (e, { get }) => {
       MessagePopup.downloadAllOriginalImages({
         ...get(),

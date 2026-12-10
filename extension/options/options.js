@@ -1585,6 +1585,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
   position: relative;
   display: flex;
   margin-bottom: 6px;
+  justify-content: space-between;
 }
 
 .extension-name {
@@ -1595,6 +1596,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
 .log {
   padding: 0;
   margin: 0;
+  margin-top: 10px;
   margin-bottom: 10px;
   max-height: 66vh;
   overflow: auto;
@@ -1653,8 +1655,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
   display: inline-block;
 }
 
+.header-right {
+  align-self: flex-end;
+  margin-left: 10px;
+}
+
 .default .download-header,
-.default .gallery-header {
+.default .gallery-header,
+.default .options-buttons {
   display: none;
 }
 
@@ -1776,8 +1784,6 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
 .options-buttons {
   display: flex;
   gap: 7px;
-  margin-top: 19px;
-  margin-bottom: 5px;
 }
 
 .start:hover,
@@ -1791,11 +1797,25 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
   border-color: rgb(254, 119, 9);
 }
 
+.show, .settings {
+  cursor: pointer;
+  margin-left: 120px;
+  margin-right: 46px;
+}
+
+.settings {
+  align-self: flex-end;
+  position: relative;
+  bottom: 10px;
+}
+
 .start:active,
 .find:active,
 .cancel:active,
 .stop:active,
-.close:active {
+.close:active,
+.settings:active,
+.show:active {
   transform: scale(1.02);
 }
 
@@ -1851,7 +1871,12 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.container {
   mask-composite: subtract;
   animation: spinnerAnimation 1.5s infinite linear;
 }
-`, ""]);
+
+.lower-controls {
+  display: flex;
+  margin-top: 19px;
+  justify-content: space-between;
+}`, ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -1984,6 +2009,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   EXTENSION_TECH_NAME: () => (/* binding */ EXTENSION_TECH_NAME),
 /* harmony export */   FETCH_FILE_ERRORS: () => (/* binding */ FETCH_FILE_ERRORS),
 /* harmony export */   MAX_FILE_NAME: () => (/* binding */ MAX_FILE_NAME),
+/* harmony export */   OPEN_IMAGES_IN_SEPARATE_TAB: () => (/* binding */ OPEN_IMAGES_IN_SEPARATE_TAB),
 /* harmony export */   PAGES: () => (/* binding */ PAGES),
 /* harmony export */   SCRIPTS: () => (/* binding */ SCRIPTS)
 /* harmony export */ });
@@ -2005,6 +2031,7 @@ const DELIMITER = {
     H: "\t",
     V: "\n",
 };
+const OPEN_IMAGES_IN_SEPARATE_TAB = "Open images in a separate tab";
 const DEFAULT_DOWNLOAD_SETTINGS = {
     isPreparingDownload: false,
     isPreparingGallery: false,
@@ -4480,8 +4507,8 @@ function closeSettings() {
           <option value="">Raw</option>
         </select>
       </p>
-      <p .header .gallery-header>Find and show images in a separate page</p>
       <p .header .default-header>${_common_consts__WEBPACK_IMPORTED_MODULE_3__.EXTENSION_NAME}</p>
+      <p .header .header-right @show >${_common_consts__WEBPACK_IMPORTED_MODULE_3__.OPEN_IMAGES_IN_SEPARATE_TAB}</p>
       <div @close title="Close"></div>
     </div>
     <ul @log>
@@ -4528,11 +4555,6 @@ function closeSettings() {
           ${(0,_page_helpers__WEBPACK_IMPORTED_MODULE_5__.input)("filename-length", { placeholder: "100", type: "number", label: "Max filename length:" })}
         </div>
       </div>
-      <div .options-buttons>
-        <button @start>Start</button>
-        <button @find>Show</button>
-        <button @cancel>Cancel</button>
-      </div>
     </div>
     <div @progress-container>
       <span @current-file></span>
@@ -4544,6 +4566,15 @@ function closeSettings() {
       </p>
       
       <button @stop>Stop</button>
+    </div>
+    <div .lower-controls>
+      <div>
+        <div .options-buttons>
+          <button @start>Start</button>
+          <button @cancel>Cancel</button>
+        </div>
+      </div>
+      <p .header @settings>Settings</p>
     </div>
   </div>`,
   {
@@ -4606,15 +4637,8 @@ function closeSettings() {
     thumbnailSelector_keyup: (e) =>
       varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ thumbnailSelector: e.target.value }),
     saveFolder_keyup: (e) => varstor__WEBPACK_IMPORTED_MODULE_0___default().set({ saveFolder: e.target.value }),
-    find_click: (e, { get }) => {
-      const { options, imagesData } = varstor__WEBPACK_IMPORTED_MODULE_0___default().get();
-      _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.openGalleryPage({
-        ...get(),
-        options,
-        imagesData,
-      });
-      closePopup();
-    },
+    show_click: () => _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.openGalleryPage(),
+    settings_click: () => _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.openSettings(),
     start_click: (e, { get }) => {
       _common_messages_popup__WEBPACK_IMPORTED_MODULE_2__.MessagePopup.downloadAllOriginalImages({
         ...get(),
